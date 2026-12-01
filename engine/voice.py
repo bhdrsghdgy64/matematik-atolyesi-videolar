@@ -1,6 +1,6 @@
 """Seslendirme: her sahne metni için birkaç çekim üretir, Whisper ile anlaşılırlığı ve
 referans sese benzerliği ölçer, en iyisini seçer. Motor: chatterbox (varsayılan) veya elevenlabs."""
-import os, re, json, difflib, subprocess, numpy as np, librosa, soundfile as sf
+import os, sys, re, json, difflib, subprocess, numpy as np, librosa, soundfile as sf
 from num2words import num2words
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,13 +77,21 @@ def gen_elevenlabs(text, out, seed):
 
 def narrate(scenes, outdir, takes=2, engine="chatterbox", log=print):
     """scenes: [{'say': ...}] -> [{'path','dur','sim','spk','hyp'}] (sahne sırasıyla). Var olan çekimler yeniden üretilmez."""
-    os.makedirs(outdir, exist_ok=True); gen = gen_chatterbox if engine == "chatterbox" else gen_elevenlabs
+    os.makedirs(outdir, exist_ok=True)
+    jobs = [[sc["say"], f"{outdir}/s{i}_t{k}_raw.wav", 1000 * k + i] for i, sc in enumerate(scenes) for k in range(takes)]
+    if engine == "chatterbox":
+        jf = f"{outdir}/jobs.json"; json.dump(jobs, open(jf, "w"), ensure_ascii=False)
+        for _ in range(40):  # bellek dolunca işçi çıkar, kaldığı yerden yeniden başlatılır
+            if all(os.path.exists(j[1]) for j in jobs): break
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice_worker.py"), jf])
+    else:
+        for text, out, seed in jobs:
+            if not os.path.exists(out): gen_elevenlabs(text, out, seed)
     ref = embed(REF) if engine == "chatterbox" else None; res = []
     for i, sc in enumerate(scenes):
         text = sc["say"]; cands = []
         for k in range(takes):
             raw = f"{outdir}/s{i}_t{k}_raw.wav"; tr = f"{outdir}/s{i}_t{k}.wav"
-            if not os.path.exists(raw): gen(text, raw, 1000 * k + i)
             dur = trim(raw, tr); hyp = transcribe(tr)
             sim = difflib.SequenceMatcher(None, norm(text), norm(hyp)).ratio()
             spk = float(ref @ embed(tr)) if ref is not None else 1.0

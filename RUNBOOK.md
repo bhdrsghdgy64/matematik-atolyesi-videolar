@@ -18,8 +18,11 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
 ## Adımlar
 1. **Depoyu al:** depoyu push erişimiyle oturuma ekle ve klonla. `config.json` dosyasını oku.
 2. **Kurulum (arka planda başlat):** `bash engine/setup.sh` (~8-10 dk; Chatterbox modeli Hugging Face'ten iner).
-3. **Konu seç:** `topics/plan.md` içindeki ilk `bekliyor` konusu. Bölüm klasörü: `episodes/NNN-kisa-ad/`.
-4. **Senaryo yaz:** `episodes/001-aciortay/spec.py` örnek alınarak yeni `spec.py` yazılır.
+3. **Bugün zaten planlı mı?** Buffer `list_posts` ile bugün 16:00 için planlanmış gönderi varsa yeni video üretme;
+   kullanıcıya bugünkü videonun zaten planlı olduğunu kısaca yaz ve bitir. Ayrıca `topics/plan.md`'de durumu
+   `onay bekliyor` olan bir bölüm varsa önce onu kullanıcıya hatırlat.
+4. **Konu seç:** `topics/plan.md` içindeki ilk `bekliyor` konusu. Bölüm klasörü: `episodes/NNN-kisa-ad/`.
+5. **Senaryo yaz:** `episodes/001-aciortay/spec.py` örnek alınarak yeni `spec.py` yazılır.
    - Tam olarak 5 kural, 1 mini soru, 1 cevap, giriş ve çıkış sahnesi.
    - Kurallar müfredata uygun, doğru ve TYT/AYT'de gerçekten soru çıkan kurallar olmalı.
    - Bütün şekil koordinatları `engine/geo.py` ile hesaplanır; her kuralın ve mini sorunun geometrisi
@@ -29,19 +32,19 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
      ("a be bölü a ce", "be de", "e ce"). Ton: enerjik ama doğal öğretmen.
    - Çıkış sahnesinde `next` = plan listesindeki bir sonraki konu.
    - `caption` ve `hashtags` doldurulur.
-5. **Önizleme:** `python3 engine/build.py episodes/NNN-... --preview` → `out/preview.png` dosyasını Read ile aç ve bak:
+6. **Önizleme:** `python3 engine/build.py episodes/NNN-... --preview` → `out/preview.png` dosyasını Read ile aç ve bak:
    yazı taşması, üst üste binen etiket, şeklin alan dışına çıkması, yanlış renk/etiket var mı? Düzelt ve tekrarla.
-6. **Üret:** `MODELS=~/models python3 engine/build.py episodes/NNN-...` (arka planda; ~15 dk). Bitince `out/report.json`:
+7. **Üret:** `MODELS=~/models python3 engine/build.py episodes/NNN-...` (arka planda; ~15 dk). Bitince `out/report.json`:
    `min_clarity` 0.85'in altındaysa o sahnenin `out/voice/sN_t*` dosyalarını sil, `TAKES=3` ile yeniden çalıştır.
-7. **Görsel kontrol:** final.mp4'ten saniyede 1 karelik bir kontak sayfası çıkar ve bak (boş kare, kayma, kesik yazı).
+8. **Görsel kontrol:** final.mp4'ten saniyede 1 karelik bir kontak sayfası çıkar ve bak (boş kare, kayma, kesik yazı).
    Ayrıca mini sorunun cevabını bir kez daha elle çöz.
-8. **Kaydet:** `spec.py`, `spec.json`, `out/preview.png`, `out/report.json`, `out/timing.json` ve plan güncellemesini
-   (`üretildi`) commit'leyip `main`'e gönder.
-9. **Yükle:** `bash engine/publish.sh episodes/NNN-...` → herkese açık video linki. `curl -sIL` ile 200 döndüğünü doğrula.
+9. **Kaydet:** `spec.py`, `spec.json`, `out/preview.png`, `out/report.json`, `out/timing.json` ve plan güncellemesini
+   (`onay bekliyor`) commit'leyip `main`'e gönder.
 10. **Onaya gönder:** final.mp4'ü SendUserFile ile gönder; SendUserMessage ile konu, açıklama metni (caption) ve
     "Onaylıyorsan **onay** yaz; bugün 16:00'da Instagram, YouTube ve TikTok'ta yayınlanacak. Değişiklik istersen yaz." mesajı.
     Telefona bildirim gönder (PushNotification varsa).
-11. **Onay gelirse:** Buffer `create_post` ile 3 kanala `mode: customScheduled`, `dueAt: <bugün>T16:00:00+03:00`,
+11. **Onay gelirse:** önce `bash engine/publish.sh episodes/NNN-...` ile videoyu yükle (herkese açık link; `curl -sIL` ile 200
+    döndüğünü doğrula; onaydan önce asla yükleme). Sonra Buffer `create_post` ile 3 kanala `mode: customScheduled`, `dueAt: <bugün>T16:00:00+03:00`,
     `schedulingType: automatic`, video asset = Release linki. Saat 16:00 geçtiyse kullanıcıya sor (hemen mi, yarın mı).
     - Instagram: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: <config>}`
     - YouTube: `metadata.youtube = {type: "short", title: <en fazla 100 karakter, #shorts ile>, categoryId: "27", isAiGenerated: <config>, madeForKids: false}`

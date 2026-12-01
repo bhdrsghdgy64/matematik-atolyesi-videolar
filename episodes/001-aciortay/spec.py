@@ -145,7 +145,7 @@ spec = {
        {"type": "text", "at": [ptsq["I"][0], ptsq["I"][1] - 26], "text": "I", "color": "gray", "step": 2},
        {"type": "angle", "at": "I", "from": "B", "to": "C", "color": "magenta", "r": 50, "label": "x", "label_r": 88}],
      "note": "B ve C'den çizilenler açıortay",
-     "say": "Şimdi sıra sende! Be ve ce'den çizilen açıortaylar I noktasında kesişiyor. x kaç derece? Cevabını yorumlara yaz!"},
+     "say": "Şimdi sıra sende! x kaç derece? Cevabını yorumlara yaz!"},
     {"kind": "answer", "title": "x kaç derece?", "subtitle": "Cevap", "points": P_(ptsq),
      "items": "SAME_AS_QUESTION",
      "formula": [["x = ", "white"], ["110°", "green"]], "formula_size": 96,

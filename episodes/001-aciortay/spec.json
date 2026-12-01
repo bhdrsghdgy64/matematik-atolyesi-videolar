@@ -871,7 +871,7 @@
     }
    ],
    "note": "B ve C'den çizilenler açıortay",
-   "say": "Şimdi sıra sende! Be ve ce'den çizilen açıortaylar I noktasında kesişiyor. x kaç derece? Cevabını yorumlara yaz!"
+   "say": "Şimdi sıra sende! x kaç derece? Cevabını yorumlara yaz!"
   },
   {
    "kind": "answer",

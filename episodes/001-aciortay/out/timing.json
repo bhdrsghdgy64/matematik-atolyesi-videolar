@@ -1,0 +1,60 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 4.411,
+   "voice_at": 0.35,
+   "anim_end": 2.309
+  },
+  {
+   "start": 4.411,
+   "dur": 9.237,
+   "voice_at": 4.761,
+   "anim_end": 4.578
+  },
+  {
+   "start": 13.648,
+   "dur": 8.21,
+   "voice_at": 13.998,
+   "anim_end": 4.013
+  },
+  {
+   "start": 21.858,
+   "dur": 8.091,
+   "voice_at": 22.208,
+   "anim_end": 3.948
+  },
+  {
+   "start": 29.949,
+   "dur": 9.003,
+   "voice_at": 30.299,
+   "anim_end": 4.449
+  },
+  {
+   "start": 38.952,
+   "dur": 8.324,
+   "voice_at": 39.302,
+   "anim_end": 4.076
+  },
+  {
+   "start": 47.277,
+   "dur": 9.792,
+   "voice_at": 47.627,
+   "anim_end": 3.563,
+   "countdown_start": 6.492
+  },
+  {
+   "start": 57.068,
+   "dur": 6.714,
+   "voice_at": 57.418,
+   "anim_end": 3.3
+  },
+  {
+   "start": 63.782,
+   "dur": 5.466,
+   "voice_at": 64.132,
+   "anim_end": 2.614
+  }
+ ],
+ "total": 69.248
+}
