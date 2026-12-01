@@ -21,6 +21,18 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
 3. **Bugün zaten planlı mı?** Buffer `list_posts` ile bugün 16:00 için planlanmış gönderi varsa yeni video üretme;
    kullanıcıya bugünkü videonun zaten planlı olduğunu kısaca yaz ve bitir. Ayrıca `topics/plan.md`'de durumu
    `onay bekliyor` olan bir bölüm varsa önce onu kullanıcıya hatırlat.
+3b. **Günün formatı:** `config.json` → `weekly_formats` (bugünün gününe göre, İstanbul saati):
+   - `kural` (pzt, sal, per, cmt, paz): 5 kural + mini soru (`episodes/001-aciortay/spec.py` örnek).
+   - `hata` (çarşamba): "Bu hatayı yapma!" — giriş → SORU → YANLIŞ (✗, `badge_color: "red"`) → DOĞRU (✓, `"green"`) → KURAL →
+     mini soru → çıkış; `rule_count: 4`, `"format": "hata"`. Örnek: `episodes/_ornek-hata/spec.py`. Konu, plandaki sıradaki
+     konunun öğrencilerin en sık yaptığı hatası olur (konu sırası ilerlemez; plandaki konuya "+ hata" notu düş).
+   - `zor` (cuma): "Zor soru cuması" — giriş (`hook: "Zor soru cuması!"`, `big: "ÇÖZEBİLİR MİSİN?"`, `accent: "ÇÖZEBİLİR"`,
+     `button: "KAYDET"`) → `rule` sahnesi `badge: "ZOR SORU"`, `badge_color: "red"` (soruyu kur) → `rule` sahnesi `badge: "İPUCU"`
+     (çözümü vermeden yol göster) → `question` sahnesi (`countdown: true`, `countdown_secs: 5`, `title: "Düşünme süresi!"`) → çıkış.
+     `rule_count: 2`, `"format": "zor"`. Soru bu haftanın konularından, TYT/AYT'nin zor sorusu düzeyinde, tek sayısal cevaplı, `assert` ile doğrulanmış.
+   Hata ve zor formatında da cevap videoda gösterilmez; `answer` alanına yazılır.
+   - **YKS geri sayımı** otomatik: giriş ve çıkış sahnesinde "YKS'ye N gün" (config `yks_date`, TYT günü). `spec.publish_date`
+     yayın gününe (bugün) ayarlanır.
 4. **Konu seç:** `topics/plan.md` içindeki ilk `bekliyor` konusu. Bölüm klasörü: `episodes/NNN-kisa-ad/`.
 5. **Senaryo yaz:** `episodes/001-aciortay/spec.py` örnek alınarak yeni `spec.py` yazılır.
    - Tam olarak 5 kural, 1 mini soru, giriş ve çıkış sahnesi. **Cevap sahnesi YOK** (kullanıcı isteği, 2 Aralık'tan itibaren):
@@ -79,6 +91,7 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
       her linkin 200 döndüğünü doğrula. Buffer Instagram kanalına `customScheduled` `<bugün>T19:00:00+03:00`,
       `metadata.instagram = {type: "post", shouldShareToFeed: true}`, assets = kartlar sırayla
       (`{image: {url, metadata: {altText: "<kart başlığı>"}}}`), metin: "<konu>: 5 kural tek yerde 📌 Kaydet, sınavdan önce bak! ..." + hashtag'ler.
+    Ardından formül arşivini güncelle: `python3 engine/archive.py` (docs/index.html), commit + push.
     Gönderiler yayınlanınca (`get_post` ile `externalLink` alınır) bölümü `comments/answers.json`'a ekle (cevap, kabul edilen yazımlar,
     kısa çözüm, 3 platform linki, tarih, kart serisinin Buffer gönderi kimliği `carousel_buffer_post_id`, `hook_style`, video süresi `duration`). Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
 12. **Değişiklik istenirse:** senaryoyu düzelt, 5-11 arası adımları tekrarla. **Onay gelmezse hiçbir şey paylaşma.**
