@@ -91,9 +91,8 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
       her linkin 200 döndüğünü doğrula. Buffer Instagram kanalına `customScheduled` `<bugün>T19:00:00+03:00`,
       `metadata.instagram = {type: "post", shouldShareToFeed: true}`, assets = kartlar sırayla
       (`{image: {url, metadata: {altText: "<kart başlığı>"}}}`), metin: "<konu>: 5 kural tek yerde 📌 Kaydet, sınavdan önce bak! ..." + hashtag'ler.
-    Ardından formül arşivini güncelle: `python3 engine/archive.py` (docs/index.html), commit + push.
     Gönderiler yayınlanınca (`get_post` ile `externalLink` alınır) bölümü `comments/answers.json`'a ekle (cevap, kabul edilen yazımlar,
-    kısa çözüm, 3 platform linki, tarih, kart serisinin Buffer gönderi kimliği `carousel_buffer_post_id`, `hook_style`, video süresi `duration`). Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
+    kısa çözüm, 3 platform linki, tarih, kart serisinin Buffer gönderi kimliği `carousel_buffer_post_id`, `hook_style`, video süresi `duration`). Sonra formül arşivini güncelle (`python3 engine/archive.py` → docs/index.html) ve planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
 12. **Değişiklik istenirse:** senaryoyu düzelt, 5-11 arası adımları tekrarla. **Onay gelmezse hiçbir şey paylaşma.**
 
 ## Sorun çıkarsa
