@@ -6,7 +6,7 @@ Format: 5 kural + mini soru + cevap. Çıkış ekranında "Sıradaki video" bir 
 | # | Konu | Durum |
 |---|------|-------|
 | 0 | Üçgende Açılar | yayınlandı (kullanıcının kendi videosu) |
-| 1 | Üçgende Açıortay | onay bekliyor |
+| 1 | Üçgende Açıortay | yayına planlandı (2026-12-02 16:00) |
 | 2 | Kenarortay | bekliyor |
 | 3 | Dik Üçgen ve Pisagor | bekliyor |
 | 4 | Özel Dik Üçgenler (30-60-90, 45-45-90) | bekliyor |
