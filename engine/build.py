@@ -17,7 +17,7 @@ def timing_for(spec, voices):
         d = v["dur"] if v else 2.5; k = sc["kind"]
         if k == "intro": D = max(3.0, LEAD + d + 0.5)
         elif k == "rule": D = max(4.2, LEAD + d + 1.2)
-        elif k == "question": D = LEAD + d + 0.3 + 3.3
+        elif k == "question": D = LEAD + d + 0.3 + (3.3 if sc.get("countdown", True) else 1.4)
         elif k == "answer": D = max(3.2, LEAD + d + 1.0)
         else: D = max(3.5, LEAD + d + 1.0)
         tm = {"start": round(t, 3), "dur": round(D, 3), "voice_at": round(t + LEAD, 3),

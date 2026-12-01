@@ -23,7 +23,12 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
    `onay bekliyor` olan bir bölüm varsa önce onu kullanıcıya hatırlat.
 4. **Konu seç:** `topics/plan.md` içindeki ilk `bekliyor` konusu. Bölüm klasörü: `episodes/NNN-kisa-ad/`.
 5. **Senaryo yaz:** `episodes/001-aciortay/spec.py` örnek alınarak yeni `spec.py` yazılır.
-   - Tam olarak 5 kural, 1 mini soru, 1 cevap, giriş ve çıkış sahnesi.
+   - Tam olarak 5 kural, 1 mini soru, giriş ve çıkış sahnesi. **Cevap sahnesi YOK** (kullanıcı isteği, 2 Aralık'tan itibaren):
+     cevap videoda, açıklama metninde ve hashtag'lerde asla gösterilmez/söylenmez.
+     Mini soru sahnesi: `"countdown": false`, `subtitle: "Cevabını yorumlara yaz!"`, `note: "Cevaplar yorumlarda!"`,
+     `say`: "Şimdi sıra sende! iks kaç derece? Cevabını yorumlara yaz, doğru bilenleri tebrik edeceğiz!"
+     Doğru cevap spec'te yalnızca `"answer": {"value": ..., "accept": [kabul edilecek yazımlar], "solution": "kısa çözüm"}`
+     alanında tutulur (yorum yanıtlamada kullanılır). Açıklama metni "Cevabını yorumlara yaz, doğru bilenleri tebrik edeceğiz!" ile biter.
    - Kurallar müfredata uygun, doğru ve TYT/AYT'de gerçekten soru çıkan kurallar olmalı.
    - Bütün şekil koordinatları `engine/geo.py` ile hesaplanır; her kuralın ve mini sorunun geometrisi
      `assert` ile doğrulanır (ör. açıortay oranı, çizilen açının gerçekten sorudaki değer olması).

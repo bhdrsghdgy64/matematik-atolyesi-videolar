@@ -302,7 +302,7 @@ def draw_scene(x, sc, spec, t, D):
     if sc.get("note"):
         en = ease((t - (win1 if kind != "answer" else 0.3) - 0.35) / 0.45)
         pill(x, sc["note"], 540, fy + 85, 32, "white", en * fade)
-    if kind == "question":
+    if kind == "question" and sc.get("countdown", True):
         cd0 = sc.get("_countdown_start", D - 3.3); left = D - 0.3 - t
         if t >= cd0 and left > 0:
             n = min(3, int(math.ceil(left / ((D - 0.3 - cd0) / 3))))
