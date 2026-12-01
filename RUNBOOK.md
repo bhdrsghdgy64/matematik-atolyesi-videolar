@@ -1,0 +1,56 @@
+# Günlük çalışma talimatı (Matematik Atölyesi)
+
+Bu dosya, her gün zamanlanmış görevle açılan Claude oturumunun izleyeceği adımlardır.
+Amaç: günün geometri videosunu üretmek, kullanıcıya onaya göndermek ve onay gelirse
+saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yayınlamak.
+
+## Sabitler
+- Depo: `bhdrsghdgy64/matematik-atolyesi-videolar` (herkese açık; videolar Release olarak yüklenir)
+- Buffer organizasyonu: `6b0ec1ff2adf254c826fae01` ("My organization")
+- Buffer kanalları:
+  - YouTube "Matematik Atölyesi": `6b0ec4258541f09ecb08902f`
+  - TikTok "matematik.atolyesi_": `6b0ec3ce8541f09ecb088daf`
+  - Instagram (işletme) "matematik.atolyesi_": `6b0ec2ed8541f09ecb088730`
+- Yayın saati: her gün 16:00 (+03:00)
+- Onay: **her video yayından önce kullanıcı onayı gerekir** (kullanıcı aksini söyleyene kadar).
+- Ayarlar: `config.json` (ses motoru, yapay zekâ etiketi vb.)
+
+## Adımlar
+1. **Depoyu al:** depoyu push erişimiyle oturuma ekle ve klonla. `config.json` dosyasını oku.
+2. **Kurulum (arka planda başlat):** `bash engine/setup.sh` (~8-10 dk; Chatterbox modeli Hugging Face'ten iner).
+3. **Konu seç:** `topics/plan.md` içindeki ilk `bekliyor` konusu. Bölüm klasörü: `episodes/NNN-kisa-ad/`.
+4. **Senaryo yaz:** `episodes/001-aciortay/spec.py` örnek alınarak yeni `spec.py` yazılır.
+   - Tam olarak 5 kural, 1 mini soru, 1 cevap, giriş ve çıkış sahnesi.
+   - Kurallar müfredata uygun, doğru ve TYT/AYT'de gerçekten soru çıkan kurallar olmalı.
+   - Bütün şekil koordinatları `engine/geo.py` ile hesaplanır; her kuralın ve mini sorunun geometrisi
+     `assert` ile doğrulanır (ör. açıortay oranı, çizilen açının gerçekten sorudaki değer olması).
+   - Mini soru yalnızca o günün kurallarıyla çözülebilmeli, tek sayısal cevabı olmalı; cevap `assert` ile kontrol edilir.
+   - `say` metinleri: kısa (en fazla ~15 kelime), sayılar yazıyla ("yüz on derece"), nokta adları okunuşla
+     ("a be bölü a ce", "be de", "e ce"). Ton: enerjik ama doğal öğretmen.
+   - Çıkış sahnesinde `next` = plan listesindeki bir sonraki konu.
+   - `caption` ve `hashtags` doldurulur.
+5. **Önizleme:** `python3 engine/build.py episodes/NNN-... --preview` → `out/preview.png` dosyasını Read ile aç ve bak:
+   yazı taşması, üst üste binen etiket, şeklin alan dışına çıkması, yanlış renk/etiket var mı? Düzelt ve tekrarla.
+6. **Üret:** `MODELS=~/models python3 engine/build.py episodes/NNN-...` (arka planda; ~15 dk). Bitince `out/report.json`:
+   `min_clarity` 0.85'in altındaysa o sahnenin `out/voice/sN_t*` dosyalarını sil, `TAKES=3` ile yeniden çalıştır.
+7. **Görsel kontrol:** final.mp4'ten saniyede 1 karelik bir kontak sayfası çıkar ve bak (boş kare, kayma, kesik yazı).
+   Ayrıca mini sorunun cevabını bir kez daha elle çöz.
+8. **Kaydet:** `spec.py`, `spec.json`, `out/preview.png`, `out/report.json`, `out/timing.json` ve plan güncellemesini
+   (`üretildi`) commit'leyip `main`'e gönder.
+9. **Yükle:** `bash engine/publish.sh episodes/NNN-...` → herkese açık video linki. `curl -sIL` ile 200 döndüğünü doğrula.
+10. **Onaya gönder:** final.mp4'ü SendUserFile ile gönder; SendUserMessage ile konu, açıklama metni (caption) ve
+    "Onaylıyorsan **onay** yaz; bugün 16:00'da Instagram, YouTube ve TikTok'ta yayınlanacak. Değişiklik istersen yaz." mesajı.
+    Telefona bildirim gönder (PushNotification varsa).
+11. **Onay gelirse:** Buffer `create_post` ile 3 kanala `mode: customScheduled`, `dueAt: <bugün>T16:00:00+03:00`,
+    `schedulingType: automatic`, video asset = Release linki. Saat 16:00 geçtiyse kullanıcıya sor (hemen mi, yarın mı).
+    - Instagram: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: <config>}`
+    - YouTube: `metadata.youtube = {type: "short", title: <en fazla 100 karakter, #shorts ile>, categoryId: "27", isAiGenerated: <config>, madeForKids: false}`
+    - TikTok: `metadata.tiktok = {title: <kısa başlık>, isAiGenerated: <config>}`
+    - Metin: caption + hashtag'ler.
+    Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
+12. **Değişiklik istenirse:** senaryoyu düzelt, 5-11 arası adımları tekrarla. **Onay gelmezse hiçbir şey paylaşma.**
+
+## Sorun çıkarsa
+- Model indirilemezse (Hugging Face erişimi): kullanıcıya Ayarlar → Yetenekler'de `huggingface.co` ve `*.hf.co` izni olduğunu kontrol etmesini söyle.
+- Buffer hatası: hatayı kullanıcıya olduğu gibi bildir; aynı gönderiyi iki kez oluşturma (önce `list_posts` ile kontrol et).
+- Hiçbir durumda onaysız paylaşım yapma.

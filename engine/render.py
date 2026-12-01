@@ -1,0 +1,343 @@
+"""Matematik Atölyesi video motoru.
+Senaryo (spec.json) + sahne zamanlaması (timing.json) -> sessiz dikey video (1080x1920, 30 fps).
+
+Kullanım:
+  python3 render.py spec.json timing.json out.mp4
+  python3 render.py spec.json timing.json --preview preview.png   # her sahnenin son halini tek resimde gösterir
+"""
+import sys, json, math, subprocess, cairo
+
+W, H, FPS = 1080, 1920, 30
+FONT = "Poppins"
+COL = {
+    "white": (1, 1, 1), "gray": (0.55, 0.58, 0.69), "cyan": (0.16, 0.77, 0.96),
+    "magenta": (1.0, 0.24, 0.6), "yellow": (1.0, 0.76, 0.2), "green": (0.24, 0.86, 0.52),
+    "orange": (1.0, 0.55, 0.2), "purple": (0.66, 0.5, 1.0), "blue": (0.35, 0.55, 1.0),
+    "dim": (0.35, 0.39, 0.52),
+}
+DIAG_X, DIAG_Y = 40, 470  # diyagram alanı sol üst köşesi (1000x760)
+
+
+def c(name, a=1.0):
+    r, g, b = COL.get(name, COL["white"]) if isinstance(name, str) else name
+    return (r, g, b, a)
+
+
+def ease(t):
+    t = max(0.0, min(1.0, t)); return 1 - (1 - t) ** 3
+
+
+# ---------------------------------------------------------------- arka plan
+def make_background():
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); x = cairo.Context(s)
+    g = cairo.RadialGradient(540, 760, 50, 540, 900, 1250)
+    g.add_color_stop_rgb(0, 0.08, 0.13, 0.31); g.add_color_stop_rgb(0.55, 0.04, 0.07, 0.17); g.add_color_stop_rgb(1, 0.02, 0.03, 0.08)
+    x.set_source(g); x.paint()
+    x.set_line_width(1)
+    for gx in range(0, W, 60):
+        x.set_source_rgba(1, 1, 1, 0.03); x.move_to(gx + 0.5, 0); x.line_to(gx + 0.5, H); x.stroke()
+    for gy in range(0, H, 60):
+        x.set_source_rgba(1, 1, 1, 0.03); x.move_to(0, gy + 0.5); x.line_to(W, gy + 0.5); x.stroke()
+    return s
+
+
+# ---------------------------------------------------------------- yazı yardımcıları
+def font(x, size, bold=True):
+    _cur["size"] = size; _cur["bold"] = bold
+    x.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    x.set_font_size(size)
+
+
+from fontTools.ttLib import TTFont
+_CMAP = set(TTFont("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf")["cmap"].getBestCmap().keys())
+FALLBACK = "DejaVu Sans"
+_cur = {}
+
+
+def _runs(s):
+    runs = []
+    for ch in s:
+        fb = ord(ch) not in _CMAP
+        if runs and runs[-1][1] == fb: runs[-1][0] += ch
+        else: runs.append([ch, fb])
+    return runs
+
+
+def _set(x, fb):
+    size, bold = _cur.get("size", 40), _cur.get("bold", True)
+    x.select_font_face(FALLBACK if fb else FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    x.set_font_size(size)
+
+
+def text_w(x, s):
+    w = 0
+    for r, fb in _runs(s): _set(x, fb); w += x.text_extents(r).x_advance
+    _set(x, False); return w
+
+
+def show(x, s):
+    for r, fb in _runs(s): _set(x, fb); x.show_text(r)
+    _set(x, False)
+
+
+def draw_text(x, s, cx, y, size, color="white", a=1.0, bold=True, align="center"):
+    font(x, size, bold); w = text_w(x, s)
+    sx = cx - w / 2 if align == "center" else (cx - w if align == "right" else cx)
+    x.new_path(); x.set_source_rgba(*c(color, a)); x.move_to(sx, y); show(x, s); x.new_path()
+    return w
+
+
+def wrap(x, s, size, maxw):
+    font(x, size); words = s.split(); lines = []; cur = ""
+    for wd in words:
+        t = (cur + " " + wd).strip()
+        if text_w(x, t) <= maxw or not cur: cur = t
+        else: lines.append(cur); cur = wd
+    lines.append(cur); return lines
+
+
+def rounded(x, X, Y, w, h, r):
+    x.new_sub_path(); x.arc(X + w - r, Y + r, r, -math.pi / 2, 0); x.arc(X + w - r, Y + h - r, r, 0, math.pi / 2)
+    x.arc(X + r, Y + h - r, r, math.pi / 2, math.pi); x.arc(X + r, Y + r, r, math.pi, 1.5 * math.pi); x.close_path()
+
+
+def pill(x, s, cx, cy, size=32, color="white", a=1.0, fill=(1, 1, 1, 0.07), border=(1, 1, 1, 0.16), bold=False, padx=26, pady=14, align="center"):
+    font(x, size, bold); w = text_w(x, s); h = size + pady * 2
+    X = cx - (w + 2 * padx) / 2 if align == "center" else cx
+    rounded(x, X, cy - h / 2, w + 2 * padx, h, h / 2)
+    x.set_source_rgba(fill[0], fill[1], fill[2], fill[3] * a); x.fill_preserve()
+    x.set_source_rgba(border[0], border[1], border[2], border[3] * a); x.set_line_width(2); x.stroke()
+    x.set_source_rgba(*c(color, a)); x.move_to(X + padx, cy + size * 0.36); show(x, s); x.new_path()
+
+
+def colored_line(x, tokens, cy, size, a=1.0):
+    """tokens: [[metin, renk], ...] ortalanmış tek satır."""
+    font(x, size); total = sum(text_w(x, t) for t, _ in tokens); sx = 540 - total / 2
+    for t, col in tokens:
+        x.set_source_rgba(*c(col, a)); w_ = text_w(x, t); x.move_to(sx, cy); show(x, t); x.new_path(); sx += w_
+
+
+# ---------------------------------------------------------------- diyagram öğeleri
+def pt(spec_pts, p):
+    if isinstance(p, str): p = spec_pts[p]
+    return (p[0] + DIAG_X, p[1] + DIAG_Y)
+
+
+def glow_stroke(x, color, width, a, glow):
+    if glow:
+        for k, al in ((4.0, 0.06), (2.6, 0.1), (1.7, 0.16)):
+            x.set_source_rgba(*c(color, al * a)); x.set_line_width(width * k); x.stroke_preserve()
+    x.set_source_rgba(*c(color, a)); x.set_line_width(width); x.stroke()
+
+
+def draw_item(x, it, pts, p, labels_done):
+    """p: 0..1 animasyon ilerlemesi."""
+    if p <= 0: return
+    x.new_path(); e = ease(p); typ = it["type"]; col = it.get("color", "white"); a = it.get("alpha", 1.0)
+    x.set_line_cap(cairo.LINE_CAP_ROUND); x.set_line_join(cairo.LINE_JOIN_ROUND)
+    if typ in ("seg", "ray"):
+        A, B = pt(pts, it["from"]), pt(pts, it["to"])
+        E = (A[0] + (B[0] - A[0]) * e, A[1] + (B[1] - A[1]) * e)
+        if it.get("dashed"): x.set_dash([14, 12])
+        x.move_to(*A); x.line_to(*E)
+        glow_stroke(x, col, it.get("width", 5), a * (0.55 if it.get("faint") else 1), it.get("glow", False))
+        x.set_dash([])
+    elif typ == "poly":
+        P_ = [pt(pts, q) for q in it["pts"]] + ([pt(pts, it["pts"][0])] if it.get("closed", True) else [])
+        L = [math.dist(P_[i], P_[i + 1]) for i in range(len(P_) - 1)]; tot = sum(L) * e
+        x.move_to(*P_[0])
+        for i, l in enumerate(L):
+            if tot <= 0: break
+            f = min(1, tot / l); A, B = P_[i], P_[i + 1]
+            x.line_to(A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f); tot -= l
+        glow_stroke(x, col, it.get("width", 5), a, it.get("glow", False))
+    elif typ == "points":
+        for name in it.get("names", list(pts.keys())):
+            Q = pt(pts, name); r = 8 * e
+            x.new_path(); x.arc(Q[0], Q[1], r, 0, 2 * math.pi); x.set_source_rgba(1, 1, 1, a); x.fill()
+            if it.get("labels", True):
+                off = it.get("off", {}).get(name, [0, -34])
+                if off is not None:
+                    draw_text(x, name, Q[0] + off[0], Q[1] + off[1] + 12, 36, "gray", e)
+    elif typ == "angle":
+        V = pt(pts, it["at"]); A = pt(pts, it["from"]); B = pt(pts, it["to"]); r = it.get("r", 62)
+        a1 = math.atan2(A[1] - V[1], A[0] - V[0]); a2 = math.atan2(B[1] - V[1], B[0] - V[0])
+        d = (a2 - a1) % (2 * math.pi)
+        if d > math.pi and not it.get("reflex"): a1, a2 = a2, a1; d = 2 * math.pi - d
+        end = a1 + d * e
+        x.move_to(*V); x.arc(V[0], V[1], r, a1, end); x.close_path()
+        x.set_source_rgba(*c(col, 0.32 * a)); x.fill()
+        x.new_path(); x.arc(V[0], V[1], r, a1, end); x.set_source_rgba(*c(col, a)); x.set_line_width(4); x.stroke()
+        if it.get("label"):
+            mid = a1 + d / 2; lr = it.get("label_r", r + 34)
+            if it.get("label_in"): lr = r * 0.55
+            draw_text(x, it["label"], V[0] + lr * math.cos(mid), V[1] + lr * math.sin(mid) + 13, it.get("size", 38), it.get("label_color", col), e)
+    elif typ == "right":
+        V = pt(pts, it["at"]); A = pt(pts, it["from"]); B = pt(pts, it["to"]); s = 28
+        u = ((A[0] - V[0]), (A[1] - V[1])); n = math.hypot(*u); u = (u[0] / n * s, u[1] / n * s)
+        v = ((B[0] - V[0]), (B[1] - V[1])); n = math.hypot(*v); v = (v[0] / n * s, v[1] / n * s)
+        x.move_to(V[0] + u[0], V[1] + u[1]); x.line_to(V[0] + u[0] + v[0], V[1] + u[1] + v[1]); x.line_to(V[0] + v[0], V[1] + v[1])
+        x.set_source_rgba(*c(col, a * e)); x.set_line_width(3.5); x.stroke()
+    elif typ == "circle":
+        O = pt(pts, it["center"]); r = it["r"]
+        x.new_path(); x.arc(O[0], O[1], r, -math.pi / 2, -math.pi / 2 + 2 * math.pi * e)
+        glow_stroke(x, col, it.get("width", 4), a, it.get("glow", False))
+    elif typ == "arc":  # çember yayı vurgusu; derece, matematiksel yön
+        O = pt(pts, it["center"]); r = it["r"]; s0 = -math.radians(it["a0"]); s1 = -math.radians(it["a1"])
+        if s1 > s0: s1 -= 2 * math.pi
+        x.arc_negative(O[0], O[1], r, s0, s0 + (s1 - s0) * e)
+        glow_stroke(x, col, it.get("width", 8), a, it.get("glow", True))
+    elif typ == "tick":  # eşit uzunluk işareti
+        A, B = pt(pts, it["from"]), pt(pts, it["to"]); M = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)
+        d = (B[0] - A[0], B[1] - A[1]); n = math.hypot(*d); u = (d[0] / n, d[1] / n); nrm = (-u[1], u[0])
+        for k in range(it.get("n", 1)):
+            o = (k - (it.get("n", 1) - 1) / 2) * 12; Cn = (M[0] + u[0] * o, M[1] + u[1] * o)
+            x.move_to(Cn[0] - nrm[0] * 14, Cn[1] - nrm[1] * 14); x.line_to(Cn[0] + nrm[0] * 14, Cn[1] + nrm[1] * 14)
+        x.set_source_rgba(*c(col, a * e)); x.set_line_width(4); x.stroke()
+    elif typ == "text":
+        Q = pt(pts, it["at"]); draw_text(x, it["text"], Q[0], Q[1], it.get("size", 36), col, e * a, it.get("bold", True))
+    elif typ == "dot":
+        Q = pt(pts, it["at"]); x.new_path(); x.arc(Q[0], Q[1], it.get("r", 9) * e, 0, 2 * math.pi); x.set_source_rgba(*c(col, a)); x.fill()
+
+
+def item_steps(items):
+    """Her öğenin adım numarası (aynı 'step' değerine sahip öğeler birlikte çizilir)."""
+    steps = []; cur = -1
+    for it in items:
+        if "step" in it: s = it["step"]
+        else: cur += 1; s = cur
+        cur = max(cur, s); steps.append(s)
+    return steps
+
+
+# ---------------------------------------------------------------- sahneler
+def header(x, sc, spec, a):
+    n = spec.get("rule_count", 5); idx = sc.get("rule_index", 0)
+    segw = (900 - 12 * (n - 1)) / n
+    for i in range(n):
+        X = 90 + i * (segw + 12); rounded(x, X, 222, segw, 7, 3.5)
+        x.set_source_rgba(1, 1, 1, 0.13); x.fill()
+        fill = 1.0 if i < idx - 1 or sc["kind"] in ("question", "answer", "outro") else (sc.get("_bar", 0) if i == idx - 1 else 0)
+        if fill > 0:
+            rounded(x, X, 222, max(7, segw * fill), 7, 3.5); x.set_source_rgba(*c("yellow")); x.fill()
+    if sc["kind"] in ("intro", "outro"): return
+    badge = sc.get("badge", f"KURAL {idx}/{n}" if sc["kind"] == "rule" else "MİNİ SORU")
+    bc = "green" if sc["kind"] in ("question", "answer") else "yellow"
+    col = COL[bc]
+    pill(x, badge, 90, 300, 28, bc, a, fill=(col[0], col[1], col[2], 0.12), border=(col[0], col[1], col[2], 0.9), bold=True, padx=18, pady=10, align="left")
+    font(x, 26); draw_text(x, spec["topic"].upper(), 990, 310, 26, "gray", a, align="right")
+
+
+def scene_title(x, sc, a):
+    lines = wrap(x, sc["title"], 58, 920)
+    for i, l in enumerate(lines): draw_text(x, l, 540, 420 + i * 70, 58, "white", a)
+    return len(lines)
+
+
+def draw_scene(x, sc, spec, t, D):
+    """t: sahne içi zaman (sn), D: sahne süresi."""
+    fade = min(1, t / 0.25, max(0, (D - t) / 0.25))
+    kind = sc["kind"]
+    sc["_bar"] = ease(t / max(D - 0.3, 0.1))
+    header(x, sc, spec, fade)
+    if kind == "intro":
+        e1, e2, e3, e4 = (ease((t - d) / 0.5) for d in (0.0, 0.35, 0.7, 1.0))
+        x.save(); x.new_path(); x.set_source_rgba(0.45, 0.45, 1, 0.25 * fade)
+        x.move_to(540, 610); x.line_to(820, 1180); x.line_to(260, 1180); x.close_path(); x.set_line_width(3); x.stroke(); x.restore()
+        draw_text(x, sc["hook"], 540, 760, 52, "white", e1 * fade)
+        big = sc.get("big", "BU 5 KURALI"); acc = sc.get("accent", "5")
+        font(x, 112); parts = big.split(acc, 1)
+        toks = [[parts[0], "white"], [acc, "yellow"], [parts[1] if len(parts) > 1 else "", "white"]]
+        x.save(); x.translate(0, (1 - e2) * 30); colored_line(x, toks, 900, 112, e2 * fade); x.restore()
+        btn = sc.get("button", "KAYDET"); font(x, 104); bw = text_w(x, btn) + 90
+        sc_ = 0.6 + 0.4 * e3 + 0.04 * math.sin(max(0, t - 1.3) * 5) * (1 if t > 1.3 else 0)
+        x.save(); x.translate(540, 1030); x.rotate(math.radians(-3)); x.scale(sc_, sc_)
+        for k, al in ((1.18, 0.05), (1.08, 0.09)):
+            rounded(x, -bw / 2 * k, -78 * k, bw * k, 156 * k, 26 * k); x.set_source_rgba(*c("yellow", al * e3 * fade)); x.fill()
+        rounded(x, -bw / 2, -78, bw, 156, 26); x.set_source_rgba(*c("yellow", e3 * fade)); x.fill()
+        draw_text(x, btn, 0, 38, 104, (0.07, 0.08, 0.15), e3 * fade); x.restore()
+        pill(x, sc.get("sub", "TYT • AYT Geometri"), 540, 1200, 32, "white", e4 * fade * 0.9)
+        return
+    if kind == "outro":
+        e1 = ease(t / 0.5)
+        draw_text(x, sc.get("title", "Sınavdan önce tekrar etmek için"), 540, 820, 50, "white", e1 * fade)
+        for i, (lab, colr, icon) in enumerate((("KAYDET", "yellow", "bookmark"), ("PAYLAŞ", "cyan", "send"), ("TAKİP ET", "magenta", "user"))):
+            ei = ease((t - 0.3 - i * 0.2) / 0.45); X = 300 + i * 240; Y = 1000
+            x.new_path(); x.arc(X, Y, 78 * (0.7 + 0.3 * ei), 0, 2 * math.pi); x.set_source_rgba(*c(colr, 0.13 * ei * fade)); x.fill_preserve()
+            x.set_source_rgba(*c(colr, ei * fade)); x.set_line_width(4); x.stroke()
+            x.set_line_width(6); x.set_line_join(cairo.LINE_JOIN_ROUND); x.set_line_cap(cairo.LINE_CAP_ROUND)
+            x.new_path()
+            if icon == "bookmark":
+                x.move_to(X - 20, Y - 30); x.line_to(X + 20, Y - 30); x.line_to(X + 20, Y + 32); x.line_to(X, Y + 16); x.line_to(X - 20, Y + 32); x.close_path()
+            elif icon == "send":
+                x.move_to(X - 30, Y + 2); x.line_to(X + 30, Y - 26); x.line_to(X + 6, Y + 32); x.line_to(X - 2, Y + 6); x.close_path()
+            else:
+                x.new_sub_path(); x.arc(X - 6, Y - 14, 15, 0, 2 * math.pi); x.move_to(X - 34, Y + 34); x.curve_to(X - 30, Y + 4, X + 18, Y + 4, X + 22, Y + 34)
+                x.move_to(X + 28, Y - 20); x.line_to(X + 28, Y + 4); x.move_to(X + 16, Y - 8); x.line_to(X + 40, Y - 8)
+            x.stroke()
+            draw_text(x, lab, X, Y + 130, 30, "white", ei * fade)
+        if sc.get("next"):
+            pill(x, "Sıradaki video: " + sc["next"], 540, 1290, 30, "yellow", ease((t - 1.0) / 0.5) * fade,
+                 fill=(1, 0.76, 0.2, 0.08), border=(1, 0.76, 0.2, 0.5))
+        return
+    # kural / soru / cevap
+    nl = scene_title(x, sc, fade)
+    off = (nl - 1) * 70
+    if kind in ("question", "answer"):
+        pill(x, sc.get("subtitle", "Cevabını yorumlara yaz!"), 540, 480 + off, 30, "white", fade * 0.9); off += 50
+    items = sc.get("items", []); pts = sc.get("points", {}); steps = item_steps(items); ns = max(steps) + 1 if steps else 1
+    win0 = 0.35; win1 = sc.get("_anim_end", max(1.6, D * 0.55))
+    if kind == "answer": win1 = win0 + 0.01  # cevap sahnesinde diyagram hazır gelir
+    dur = min(0.7, max(0.35, (win1 - win0) / ns * 1.3))
+    x.save(); x.translate(0, off)
+    for it, s in zip(items, steps):
+        st = win0 + (win1 - win0) * (s / ns)
+        p = 1.0 if kind == "answer" else (t - st) / dur
+        x.save(); x.push_group(); draw_item(x, it, pts, p, None); x.pop_group_to_source(); x.paint_with_alpha(fade); x.restore()
+    x.restore()
+    fy = sc.get("formula_y", 1310) + off
+    if sc.get("formula"):
+        ef = ease((t - (win1 if kind != "answer" else 0.3)) / 0.45)
+        x.save(); x.translate(0, (1 - ef) * 20); colored_line(x, sc["formula"], fy, sc.get("formula_size", 78), ef * fade); x.restore()
+    if sc.get("note"):
+        en = ease((t - (win1 if kind != "answer" else 0.3) - 0.35) / 0.45)
+        pill(x, sc["note"], 540, fy + 85, 32, "white", en * fade)
+    if kind == "question":
+        cd0 = sc.get("_countdown_start", D - 3.3); left = D - 0.3 - t
+        if t >= cd0 and left > 0:
+            n = min(3, int(math.ceil(left / ((D - 0.3 - cd0) / 3))))
+            frac = (left % ((D - 0.3 - cd0) / 3)) / ((D - 0.3 - cd0) / 3)
+            cy = fy - 20
+            x.new_path(); x.arc(540, cy, 46, 0, 2 * math.pi); x.set_source_rgba(1, 1, 1, 0.12 * fade); x.set_line_width(6); x.stroke()
+            x.new_path(); x.arc(540, cy, 46, -math.pi / 2, -math.pi / 2 + 2 * math.pi * frac); x.set_source_rgba(*c("yellow", fade)); x.stroke()
+            draw_text(x, str(n), 540, cy + 17, 48, "white", fade)
+
+
+def render(spec, timing, out=None, preview=None):
+    bg = make_background(); scenes = spec["scenes"]
+    for sc, tm in zip(scenes, timing["scenes"]):
+        sc["_anim_end"] = tm.get("anim_end", max(1.6, tm["dur"] * 0.55))
+        if sc["kind"] == "question": sc["_countdown_start"] = tm.get("countdown_start", tm["dur"] - 3.3)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); x = cairo.Context(surf)
+    if preview:
+        cols = min(5, len(scenes)); rows = math.ceil(len(scenes) / cols); s = 0.3
+        sheet = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(W * s * cols), int(H * s * rows)); sx = cairo.Context(sheet)
+        for i, (sc, tm) in enumerate(zip(scenes, timing["scenes"])):
+            x.set_source_surface(bg); x.paint(); draw_scene(x, sc, spec, tm["dur"] - 0.35, tm["dur"])
+            sx.save(); sx.translate((i % cols) * W * s, (i // cols) * H * s); sx.scale(s, s); sx.set_source_surface(surf); sx.paint(); sx.restore()
+        sheet.write_to_png(preview); return
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+    for sc, tm in zip(scenes, timing["scenes"]):
+        nf = int(round(tm["dur"] * FPS))
+        for f in range(nf):
+            x.set_source_surface(bg); x.paint(); draw_scene(x, sc, spec, f / FPS, tm["dur"])
+            surf.flush(); ff.stdin.write(bytes(surf.get_data()))
+    ff.stdin.close(); ff.wait()
+    if ff.returncode: raise SystemExit("ffmpeg hata verdi")
+
+
+if __name__ == "__main__":
+    spec = json.load(open(sys.argv[1])); timing = json.load(open(sys.argv[2]))
+    if "--preview" in sys.argv: render(spec, timing, preview=sys.argv[sys.argv.index("--preview") + 1])
+    else: render(spec, timing, out=sys.argv[3])

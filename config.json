@@ -1,0 +1,8 @@
+{
+  "voice_engine": "chatterbox",
+  "takes": 2,
+  "publish_time": "16:00",
+  "timezone": "Europe/Istanbul",
+  "require_approval": true,
+  "ai_label": true
+}

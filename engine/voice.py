@@ -1,0 +1,94 @@
+"""Seslendirme: her sahne metni için birkaç çekim üretir, Whisper ile anlaşılırlığı ve
+referans sese benzerliği ölçer, en iyisini seçer. Motor: chatterbox (varsayılan) veya elevenlabs."""
+import os, re, json, difflib, subprocess, numpy as np, librosa, soundfile as sf
+from num2words import num2words
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M = os.environ.get("MODELS", os.path.expanduser("~/models"))
+REF = os.path.join(ROOT, "assets/voice_ref.wav")
+_rec = _spk = _tts = None
+
+
+def recognizer():
+    global _rec
+    if _rec is None:
+        import sherpa_onnx
+        d = f"{M}/sherpa-onnx-whisper-small"
+        _rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=f"{d}/small-encoder.int8.onnx", decoder=f"{d}/small-decoder.int8.onnx",
+                                                          tokens=f"{d}/small-tokens.txt", language="tr", task="transcribe")
+    return _rec
+
+
+def speaker():
+    global _spk
+    if _spk is None:
+        import sherpa_onnx
+        _spk = sherpa_onnx.SpeakerEmbeddingExtractor(sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=f"{M}/spk.onnx", num_threads=2))
+    return _spk
+
+
+def norm(t):
+    t = re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="tr"), t)
+    t = t.replace("İ", "i").replace("I", "ı").lower()
+    return re.sub(r"[^a-zçğıöşü]", "", t)
+
+
+def transcribe(path):
+    y, _ = librosa.load(path, sr=16000)
+    y = np.concatenate([np.zeros(8000, np.float32), y, np.zeros(16000, np.float32)])
+    r = recognizer(); s = r.create_stream(); s.accept_waveform(16000, y); r.decode_stream(s); return s.result.text
+
+
+def embed(path):
+    y, _ = librosa.load(path, sr=16000); ex = speaker(); s = ex.create_stream(); s.accept_waveform(16000, y); s.input_finished()
+    e = np.array(ex.compute(s)); return e / np.linalg.norm(e)
+
+
+def trim(src, dst):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af",
+                    "silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.03,areverse,"
+                    "silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.2,areverse", dst], check=True)
+    return sf.info(dst).duration
+
+
+def gen_chatterbox(text, out, seed, exaggeration=0.6, cfg=0.5):
+    global _tts
+    import torch, torchaudio as ta
+    if _tts is None:
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        torch.set_num_threads(os.cpu_count() or 2)
+        _tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu"); _tts.prepare_conditionals(REF, exaggeration=exaggeration)
+    torch.manual_seed(seed)
+    wav = _tts.generate(text, language_id="tr", exaggeration=exaggeration, cfg_weight=cfg, temperature=0.8)
+    ta.save(out, wav, _tts.sr)
+
+
+def gen_elevenlabs(text, out, seed):
+    """ELEVENLABS_API_KEY ve ELEVENLABS_VOICE_ID ortam değişkenleri gerekir."""
+    import urllib.request
+    vid = os.environ["ELEVENLABS_VOICE_ID"]
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
+                                 data=json.dumps({"text": text, "model_id": os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2"),
+                                                  "language_code": "tr", "seed": seed}).encode(),
+                                 headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"})
+    mp3 = out.replace(".wav", ".mp3"); open(mp3, "wb").write(urllib.request.urlopen(req, timeout=120).read())
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "24000", "-ac", "1", out], check=True)
+
+
+def narrate(scenes, outdir, takes=2, engine="chatterbox", log=print):
+    """scenes: [{'say': ...}] -> [{'path','dur','sim','spk','hyp'}] (sahne sırasıyla). Var olan çekimler yeniden üretilmez."""
+    os.makedirs(outdir, exist_ok=True); gen = gen_chatterbox if engine == "chatterbox" else gen_elevenlabs
+    ref = embed(REF) if engine == "chatterbox" else None; res = []
+    for i, sc in enumerate(scenes):
+        text = sc["say"]; cands = []
+        for k in range(takes):
+            raw = f"{outdir}/s{i}_t{k}_raw.wav"; tr = f"{outdir}/s{i}_t{k}.wav"
+            if not os.path.exists(raw): gen(text, raw, 1000 * k + i)
+            dur = trim(raw, tr); hyp = transcribe(tr)
+            sim = difflib.SequenceMatcher(None, norm(text), norm(hyp)).ratio()
+            spk = float(ref @ embed(tr)) if ref is not None else 1.0
+            cands.append(dict(path=tr, dur=dur, sim=sim, spk=spk, hyp=hyp))
+        best = max(cands, key=lambda x: (round(x["sim"], 2), round(x["spk"], 2), -x["dur"]))
+        log(f"sahne {i}: anlaşılırlık {best['sim']:.2f} ses-benzerliği {best['spk']:.2f} süre {best['dur']:.2f}s | {best['hyp']}")
+        res.append(best)
+    return res

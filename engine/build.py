@@ -1,0 +1,78 @@
+"""Bir bölümü baştan sona üretir.
+  python3 engine/build.py episodes/001-aciortay            # ses + video + miks + kontrol
+  python3 engine/build.py episodes/001-aciortay --preview  # yalnızca senaryo önizlemesi (ses üretmeden)
+Çıktılar: <bölüm>/out/final.mp4, preview.png, report.json
+"""
+import os, sys, json, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import render
+
+LEAD = 0.35
+
+
+def timing_for(spec, voices):
+    out = []; t = 0.0
+    for sc, v in zip(spec["scenes"], voices):
+        d = v["dur"] if v else 2.5; k = sc["kind"]
+        if k == "intro": D = max(3.0, LEAD + d + 0.5)
+        elif k == "rule": D = max(4.2, LEAD + d + 0.8)
+        elif k == "question": D = LEAD + d + 0.3 + 3.3
+        elif k == "answer": D = max(3.2, LEAD + d + 1.0)
+        else: D = max(3.5, LEAD + d + 1.0)
+        tm = {"start": round(t, 3), "dur": round(D, 3), "voice_at": round(t + LEAD, 3),
+              "anim_end": round(min(D - 0.8, LEAD + max(1.6, 0.85 * d)), 3)}
+        if k == "question": tm["countdown_start"] = round(LEAD + d + 0.3, 3)
+        out.append(tm); t += D
+    return {"scenes": out, "total": round(t, 3)}
+
+
+def mix(silent, voices, timing, out):
+    total = timing["total"]; inp = ["-i", silent, "-stream_loop", "-1", "-i", os.path.join(ROOT, "assets/music.m4a")]
+    fc = []
+    for i, (v, tm) in enumerate(zip(voices, timing["scenes"])):
+        inp += ["-i", v["path"]]; fc.append(f"[{i+2}]adelay={int(tm['voice_at']*1000)}:all=1[a{i}]")
+    n = len(voices)
+    fc.append("".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n}:normalize=0:duration=longest,aresample=48000,highpass=f=70,"
+              "equalizer=f=4500:t=q:w=1.2:g=1.5,acompressor=threshold=0.125:ratio=2.5:attack=5:release=100,aformat=channel_layouts=stereo,"
+              f"loudnorm=I=-14:TP=-1.5,aresample=48000,apad=whole_dur={total},asplit=2[vo][sc]")
+    fc.append(f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total},afade=t=out:st={total-1.0}:d=1.0,volume=0.65[bg]")
+    fc.append("[bg][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[duck]")
+    fc.append("[duck][vo]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[aout]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[aout]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(total), out], check=True)
+
+
+def main():
+    ep = os.path.abspath(sys.argv[1]); out = os.path.join(ep, "out"); os.makedirs(out, exist_ok=True)
+    if os.path.exists(os.path.join(ep, "spec.py")): subprocess.run([sys.executable, os.path.join(ep, "spec.py")], check=True)
+    spec = json.load(open(os.path.join(ep, "spec.json")))
+    if "--preview" in sys.argv:
+        tm = timing_for(spec, [None] * len(spec["scenes"]))
+        render.render(json.loads(json.dumps(spec)), tm, preview=os.path.join(out, "preview.png")); print(os.path.join(out, "preview.png")); return
+    import voice
+    engine = os.environ.get("VOICE_ENGINE", "chatterbox")
+    voices = voice.narrate(spec["scenes"], os.path.join(out, "voice"), takes=int(os.environ.get("TAKES", 2)), engine=engine)
+    tm = timing_for(spec, voices); json.dump(tm, open(os.path.join(out, "timing.json"), "w"), indent=1)
+    render.render(json.loads(json.dumps(spec)), tm, preview=os.path.join(out, "preview.png"))
+    silent = os.path.join(out, "silent.mp4"); render.render(json.loads(json.dumps(spec)), tm, out=silent)
+    final = os.path.join(out, "final.mp4"); mix(silent, voices, tm, final)
+    # son kontrol: bitmiş videonun sesini sahne sahne yazıya dök
+    wav = os.path.join(out, "check.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-ac", "1", "-ar", "16000", wav], check=True)
+    import librosa, difflib
+    y, _ = librosa.load(wav, sr=16000); rep = []
+    for sc, s, v in zip(spec["scenes"], tm["scenes"], voices):
+        a, b = s["voice_at"] - 0.1, s["voice_at"] + v["dur"] + 0.3
+        seg = y[int(a * 16000):int(b * 16000)]
+        r = voice.recognizer(); st = r.create_stream(); st.accept_waveform(16000, seg); r.decode_stream(st)
+        sim = difflib.SequenceMatcher(None, voice.norm(sc["say"]), voice.norm(st.result.text)).ratio()
+        rep.append({"say": sc["say"], "heard": st.result.text, "clarity": round(sim, 3), "voice_similarity": round(v["spk"], 3)})
+    report = {"duration": tm["total"], "min_clarity": min(r["clarity"] for r in rep), "scenes": rep}
+    json.dump(report, open(os.path.join(out, "report.json"), "w"), ensure_ascii=False, indent=1)
+    os.remove(silent); os.remove(wav)
+    print(json.dumps({"final": final, "duration": tm["total"], "min_clarity": report["min_clarity"]}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
