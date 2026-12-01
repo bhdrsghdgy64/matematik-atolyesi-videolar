@@ -35,12 +35,24 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
    - Mini soru yalnızca o günün kurallarıyla çözülebilmeli, tek sayısal cevabı olmalı; cevap `assert` ile kontrol edilir.
    - `say` metinleri: kısa (en fazla ~15 kelime), sayılar yazıyla ("yüz on derece"), nokta adları okunuşla
      ("a be bölü a ce", "be de", "e ce"), x harfi "iks" yazılır. Ton: enerjik ama doğal öğretmen.
+   - **Kısa ve hızlı (hedef ≤ 45 sn, config `target_max_seconds`):** giriş `say` en fazla 8 kelime; her kural `say` en fazla
+     10 kelime (kuralın özü, gerisi ekrandaki formül ve notta); soru `say` en fazla 12 kelime; çıkış en fazla 7 kelime.
+     İlk 2 saniyedeki kanca güçlü ve merak uyandırıcı olmalı.
+   - **Altyazı:** her sahnenin konuşması ekrana kelime kelime yazılır. `say` içinde okunuş yazımı varsa ("a be bölü a ce",
+     "yüz on derece", "iks") ekranda doğru görünmesi için aynı cümlenin yazılı halini `sub_text` alanına koy
+     ("AB / AC = BD / DC", "110°", "x"). Kelime sayısı mümkünse `say` ile yakın olsun.
+   - **Kanca testi (hook_style):** giriş sahnesine `"hook_style"` yaz ve sırayla dön: `soru` ("Açıortay sorusu mu?"),
+     `tuzak` ("Bu soruda herkes yanılıyor!"), `meydan` ("3 saniyede çözebilir misin?"), `vaat` ("Bu 5 kuralla soru kaçmaz!").
+     Bir önceki bölümün stilini `comments/answers.json`'dan oku ve sıradakini seç; stil `answers.json`'a da yazılır.
+     Haftalık rapor stilleri karşılaştırır.
    - Çıkış sahnesinde `next` = plan listesindeki bir sonraki konu.
    - `caption` ve `hashtags` doldurulur.
 6. **Önizleme:** `python3 engine/build.py episodes/NNN-... --preview` → `out/preview.png` dosyasını Read ile aç ve bak:
    yazı taşması, üst üste binen etiket, şeklin alan dışına çıkması, yanlış renk/etiket var mı? Düzelt ve tekrarla.
 7. **Üret:** `MODELS=~/models python3 engine/build.py episodes/NNN-...` (arka planda; ~15 dk). Bitince `out/report.json`:
    `min_clarity` 0.85'in altındaysa o sahnenin `out/voice/sN_t*` dosyalarını sil, `TAKES=3` ile yeniden çalıştır.
+7a. **Süre kontrolü:** `out/report.json` → `duration` 48 sn'yi geçiyorsa en uzun sahnelerin `say`/`sub_text`'ini kısalt,
+    yalnızca değişen sahnelerin `out/voice/sN_*` dosyalarını sil ve 7. adımı tekrarla (en fazla 2 tur).
 7b. **Kart serisi ve kapak:** `python3 engine/cards.py episodes/NNN-...` → `out/cards/01.jpg...` (Instagram carousel:
     kapak + 5 kural + soru kartı, 1080x1350) ve `out/cover_youtube.jpg`. Kartlara Read ile bak (taşma/çakışma).
     Soru kartında cevap OLMAMALI.
@@ -57,7 +69,9 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
     `schedulingType: automatic`, video asset = Release linki. Saat 16:00 geçtiyse kullanıcıya sor (hemen mi, yarın mı).
     - Video asset'i: `{video: {url: <raw link>, metadata: {thumbnailOffset: 1800}}}` (Instagram ve TikTok'ta kapak = "BU 5 KURALI KAYDET" karesi;
       YouTube'da thumbnailOffset gönderme).
-    - Instagram: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: <config>}`
+    - Instagram: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: <config>, firstComment: <ilk yorum>}`
+      İlk yorum her gün biraz farklı, soruya yönlendiren ve cevabı vermeyen kısa bir cümle; örn. "Cevabın kaç? 👇 Doğru bilenleri
+      her akşam tebrik ediyoruz 🎯" / "Sen kaç buldun? Yaz bakalım 👇". Kart serisi gönderisine de benzer bir `firstComment` ekle.
     - YouTube: `metadata.youtube = {type: "short", title: <en fazla 100 karakter, #shorts ile>, categoryId: "27", isAiGenerated: <config>, madeForKids: false}`
     - TikTok: `metadata.tiktok = {title: <kısa başlık>, isAiGenerated: <config>}`
     - Metin: caption + hashtag'ler.
@@ -66,7 +80,7 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
       `metadata.instagram = {type: "post", shouldShareToFeed: true}`, assets = kartlar sırayla
       (`{image: {url, metadata: {altText: "<kart başlığı>"}}}`), metin: "<konu>: 5 kural tek yerde 📌 Kaydet, sınavdan önce bak! ..." + hashtag'ler.
     Gönderiler yayınlanınca (`get_post` ile `externalLink` alınır) bölümü `comments/answers.json`'a ekle (cevap, kabul edilen yazımlar,
-    kısa çözüm, 3 platform linki, tarih, kart serisinin Buffer gönderi kimliği `carousel_buffer_post_id`). Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
+    kısa çözüm, 3 platform linki, tarih, kart serisinin Buffer gönderi kimliği `carousel_buffer_post_id`, `hook_style`, video süresi `duration`). Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
 12. **Değişiklik istenirse:** senaryoyu düzelt, 5-11 arası adımları tekrarla. **Onay gelmezse hiçbir şey paylaşma.**
 
 ## Sorun çıkarsa

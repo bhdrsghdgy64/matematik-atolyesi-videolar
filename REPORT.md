@@ -12,6 +12,9 @@ Amaç: geçen haftanın sonuçlarını kullanıcıya kısa ve anlaşılır biçi
    - Haftanın özeti: toplam görüntülenme, etkileşim, takipçi değişimi (varsa), en iyi ve en zayıf video ve platform.
    - Video başına tablo (konu × platform × görüntülenme/beğeni/yorum/kaydetme).
    - Kart serilerinin (carousel) performansı.
+   - **Kanca testi:** `hook_style`'a göre ortalama görüntülenme / izlenme süresi / yorum (stil başına en az 2 video yoksa
+     "henüz erken" de). Hangi stil öndeyse sıradaki haftalarda onu daha sık kullanmayı öner.
+   - **Süre ve tamamlanma:** video süresi ile ortalama izlenme süresi/oranı arasındaki ilişki (veri varsa).
    - Yorum tebrikleri: kaç doğru cevap, kaç kişi tebrik edildi.
    - **Konu istekleri:** `comments/requests.md`'deki istekleri grupla (kaç kişi hangi konuyu istedi).
    - **Öneriler (en fazla 3):** konu sırası değişikliği (iyi giden konunun devamını öne al, çok istenen konuyu ekle),

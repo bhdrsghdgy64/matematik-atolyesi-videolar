@@ -313,10 +313,33 @@ def draw_scene(x, sc, spec, t, D):
             draw_text(x, str(n), 540, cy + 17, 48, "white", fade)
 
 
+SUB_Y = 1600
+
+
+def draw_subs(x, sc, t):
+    """Kelime kelime altyazı: o an söylenen kelimenin bulunduğu 2-4 kelimelik grup, aktif kelime sarı."""
+    words = sc.get("_subs")
+    if not words: return
+    cur = next((i for i, w in enumerate(words) if w[0] <= t < w[1]), None)
+    if cur is None:
+        if t < words[0][0] or t > words[-1][1] + 0.4: return
+        cur = max(i for i, w in enumerate(words) if w[0] <= t)
+    g = words[cur][3]; grp = [w for w in words if w[3] == g]
+    font(x, 54); toks = []
+    for w in grp: toks.append([w[2], "yellow" if w is words[cur] else "white"]); toks.append([" ", "white"])
+    toks = toks[:-1]; total = sum(text_w(x, t_) for t_, _ in toks)
+    rounded(x, 540 - total / 2 - 28, SUB_Y - 54, total + 56, 82, 22); x.set_source_rgba(0.02, 0.03, 0.09, 0.72); x.fill()
+    sx = 540 - total / 2
+    for t_, col in toks:
+        w_ = text_w(x, t_); x.new_path()
+        x.set_source_rgba(*c(col, 1.0)); x.move_to(sx, SUB_Y); show(x, t_); x.new_path(); sx += w_
+
+
 def render(spec, timing, out=None, preview=None):
     bg = make_background(); scenes = spec["scenes"]
     for sc, tm in zip(scenes, timing["scenes"]):
         sc["_anim_end"] = tm.get("anim_end", max(1.6, tm["dur"] * 0.55))
+        sc["_subs"] = tm.get("subs")
         if sc["kind"] == "question": sc["_countdown_start"] = tm.get("countdown_start", tm["dur"] - 3.3)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); x = cairo.Context(surf)
     if preview:
@@ -331,7 +354,7 @@ def render(spec, timing, out=None, preview=None):
     for sc, tm in zip(scenes, timing["scenes"]):
         nf = int(round(tm["dur"] * FPS))
         for f in range(nf):
-            x.set_source_surface(bg); x.paint(); draw_scene(x, sc, spec, f / FPS, tm["dur"])
+            x.set_source_surface(bg); x.paint(); draw_scene(x, sc, spec, f / FPS, tm["dur"]); draw_subs(x, sc, f / FPS)
             surf.flush(); ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close(); ff.wait()
     if ff.returncode: raise SystemExit("ffmpeg hata verdi")

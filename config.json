@@ -4,5 +4,7 @@
   "publish_time": "16:00",
   "timezone": "Europe/Istanbul",
   "require_approval": true,
-  "ai_label": true
+  "ai_label": true,
+  "voice_tempo": 1.07,
+  "target_max_seconds": 45
 }

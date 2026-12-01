@@ -9,6 +9,24 @@ sys.path.insert(0, HERE)
 import render
 
 LEAD = 0.35
+import re
+VOW = re.compile("[aeıioöuüâîûAEIİOÖUÜÂÎÛ]")
+
+
+def word_timing(text, start, dur):
+    """Ekranda gösterilecek metnin kelimelerini konuşma süresine hece sayısına göre dağıtır; noktalama duraklama sayılır.
+    Döner: [(t0, t1, kelime, grup_no)]"""
+    words = text.split(); wts = []
+    for w in words:
+        syl = max(1, len(VOW.findall(w))) if VOW.search(w) else max(1, len(re.sub(r"[^\w]", "", w)) // 2 or 1)
+        pause = 1.0 if re.search(r"[.!?]$", w) else (0.6 if re.search(r"[,:;]$", w) else 0.0)
+        wts.append((syl, pause))
+    tot = sum(a + b for a, b in wts) or 1; k = dur / tot; t = start; out = []; grp = 0; n_in = 0; chars = 0
+    for w, (syl, pause) in zip(words, wts):
+        if n_in >= 3 or chars + len(w) > 20: grp += 1; n_in = 0; chars = 0
+        out.append((round(t, 3), round(t + syl * k, 3), w, grp)); t += (syl + pause) * k; n_in += 1; chars += len(w) + 1
+        if pause >= 1.0: grp += 1; n_in = 0; chars = 0
+    return out
 
 
 def timing_for(spec, voices):
@@ -16,13 +34,15 @@ def timing_for(spec, voices):
     for sc, v in zip(spec["scenes"], voices):
         d = v["dur"] if v else 2.5; k = sc["kind"]
         if k == "intro": D = max(3.0, LEAD + d + 0.5)
-        elif k == "rule": D = max(4.2, LEAD + d + 1.2)
+        elif k == "rule": D = max(3.6, LEAD + d + 0.9)
         elif k == "question": D = LEAD + d + 0.3 + (3.3 if sc.get("countdown", True) else 1.4)
         elif k == "answer": D = max(3.2, LEAD + d + 1.0)
         else: D = max(3.5, LEAD + d + 1.0)
         tm = {"start": round(t, 3), "dur": round(D, 3), "voice_at": round(t + LEAD, 3),
               "anim_end": round(min(D - 1.8, LEAD + max(1.6, 0.55 * d)), 3)}
         if k == "question": tm["countdown_start"] = round(LEAD + d + 0.3, 3)
+        if v and sc.get("subtitles", True):
+            tm["subs"] = word_timing(sc.get("sub_text", sc.get("say", "")), LEAD, d)
         out.append(tm); t += D
     return {"scenes": out, "total": round(t, 3)}
 

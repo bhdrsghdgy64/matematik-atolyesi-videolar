@@ -1,60 +1,60 @@
 {
- "duration": 69.248,
- "min_clarity": 0.904,
+ "duration": 64.473,
+ "min_clarity": 0.926,
  "scenes": [
   {
    "say": "Açıortay sorusu mu? Bu beş kuralı hemen kaydet!",
-   "heard": "Aç-i Ortay sorusu mu? Bu beş kuralı hemen kaydet.",
-   "clarity": 0.974,
-   "voice_similarity": 0.785
+   "heard": "Aça ortayı sorusu mu bu beş kuralı hemen kaydet.",
+   "clarity": 0.961,
+   "voice_similarity": 0.828
   },
   {
    "say": "Birinci kural, iç açıortay teoremi: a be bölü a ce, be de bölü de ce'ye eşittir.",
-   "heard": "Birinci kural, iç açı ortay teoremi A B Bülü, A C B B Bülü de C'ye eşittir.",
-   "clarity": 0.904,
-   "voice_similarity": 0.871
+   "heard": "Birinci kural, iç açı ortaiteoremi AB bölü AC, B de bölü de C'ye eşittir.",
+   "clarity": 0.948,
+   "voice_similarity": 0.857
   },
   {
    "say": "İkinci kural, dış açıortay teoremi: a be bölü a ce, e be bölü e ce'ye eşittir.",
-   "heard": "İkinci kural, dış açı ortaite oremi ab bölü ac, eb bölü eceye işittir.",
-   "clarity": 0.938,
-   "voice_similarity": 0.832
+   "heard": "İkinci kural, dış açı ortay teoremi A, B, B, L, A, C, E, B, B, L, E, C'ye eşittir.",
+   "clarity": 0.926,
+   "voice_similarity": 0.854
   },
   {
    "say": "Üçüncü kural: açıortay üzerindeki her nokta, açının kollarına eşit uzaklıktadır.",
    "heard": "Üçüncü kural, açı orta üzerindeki her nokta, açının kollarına eşit uzaklıktadır.",
    "clarity": 0.993,
-   "voice_similarity": 0.852
-  },
-  {
-   "say": "Dördüncü kural: iç açıortaylar tek noktada kesişir. Bu nokta, iç teğet çemberin merkezidir.",
-   "heard": "4. kural, iç açı ortaylar tek noktada kesişir. Bu nokta, içteye Çember'in merkezidir.",
-   "clarity": 0.938,
    "voice_similarity": 0.857
   },
   {
+   "say": "Dördüncü kural: iç açıortaylar tek noktada kesişir. Bu nokta, iç teğet çemberin merkezidir.",
+   "heard": "4. Kural, iç açı ortaylar tek noktada kesişir. Bu nokta, iç teye çemberin merkezidir.",
+   "clarity": 0.938,
+   "voice_similarity": 0.85
+  },
+  {
    "say": "Ve beşinci kural: iki iç açıortay arasındaki açı, doksan derece artı a bölü ikidir.",
-   "heard": "Ve 5. kural, iki iç açı ortaya arasındaki açı 90 derece artıa bölü 2'dir.",
-   "clarity": 0.962,
-   "voice_similarity": 0.874
+   "heard": "Ve beşinci kural, iki iç aç ortaya arasındaki açı 90 derece artığa bölü ikidir.",
+   "clarity": 0.978,
+   "voice_similarity": 0.845
   },
   {
    "say": "Şimdi sıra sende! x kaç derece? Cevabını yorumlara yaz!",
-   "heard": "Şimdi sıra sende. Kukksu kaç derece? Cevabını yorumlara yaz.",
-   "clarity": 0.925,
-   "voice_similarity": 0.846
+   "heard": "Şimdi sıra sende. Okskaç derece. Cevabını yorumlara yaz.",
+   "clarity": 0.956,
+   "voice_similarity": 0.839
   },
   {
    "say": "Cevap: yüz on derece! Doksan artı kırkın yarısı.",
-   "heard": "cevap 110 derece 90 artık 40'in yarısı",
-   "clarity": 0.961,
-   "voice_similarity": 0.782
+   "heard": "Cevap 110 derece 90 artık 40'ın yarısı.",
+   "clarity": 0.987,
+   "voice_similarity": 0.857
   },
   {
    "say": "Sınavdan önce tekrar için kaydet, paylaş, takip et!",
    "heard": "Sınavdan önce tekrar için kaydet, paylaş, takip et.",
    "clarity": 1.0,
-   "voice_similarity": 0.854
+   "voice_similarity": 0.85
   }
  ]
 }

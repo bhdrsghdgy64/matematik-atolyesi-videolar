@@ -181,7 +181,8 @@
    ],
    "formula_size": 70,
    "note": "Açıortay, karşı kenarı komşu kenarlar oranında böler",
-   "say": "Birinci kural, iç açıortay teoremi: a be bölü a ce, be de bölü de ce'ye eşittir."
+   "say": "Birinci kural, iç açıortay teoremi: a be bölü a ce, be de bölü de ce'ye eşittir.",
+   "sub_text": "Birinci kural, iç açıortay teoremi: AB / AC = BD / DC"
   },
   {
    "kind": "rule",
@@ -347,7 +348,8 @@
    ],
    "formula_size": 70,
    "note": "Dış açıortay, kenarı dıştan aynı oranda böler",
-   "say": "İkinci kural, dış açıortay teoremi: a be bölü a ce, e be bölü e ce'ye eşittir."
+   "say": "İkinci kural, dış açıortay teoremi: a be bölü a ce, e be bölü e ce'ye eşittir.",
+   "sub_text": "İkinci kural, dış açıortay teoremi: AB / AC = EB / EC"
   },
   {
    "kind": "rule",
@@ -769,7 +771,8 @@
    ],
    "formula_size": 70,
    "note": "Dış açıortaylar için: 90° − A/2",
-   "say": "Ve beşinci kural: iki iç açıortay arasındaki açı, doksan derece artı a bölü ikidir."
+   "say": "Ve beşinci kural: iki iç açıortay arasındaki açı, doksan derece artı a bölü ikidir.",
+   "sub_text": "Ve beşinci kural: iki iç açıortay arasındaki açı, 90° + A/2"
   },
   {
    "kind": "question",
@@ -985,7 +988,8 @@
    ],
    "formula_size": 96,
    "note": "90° + 40°/2 = 110°",
-   "say": "Cevap: yüz on derece! Doksan artı kırkın yarısı."
+   "say": "Cevap: yüz on derece! Doksan artı kırkın yarısı.",
+   "sub_text": "Cevap: 110°! 90 + 40'ın yarısı."
   },
   {
    "kind": "outro",

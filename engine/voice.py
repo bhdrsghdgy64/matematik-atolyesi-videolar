@@ -44,8 +44,11 @@ def embed(path):
     e = np.array(ex.compute(s)); return e / np.linalg.norm(e)
 
 
+TEMPO = float(json.load(open(os.path.join(ROOT, "config.json"))).get("voice_tempo", 1.0))
+
+
 def trim(src, dst):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", (f"atempo={TEMPO}," if TEMPO != 1.0 else "") +
                     "silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.03,areverse,"
                     "silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.2,areverse", dst], check=True)
     return sf.info(dst).duration

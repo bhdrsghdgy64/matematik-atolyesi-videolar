@@ -76,7 +76,7 @@ spec = {
        {"type": "seg", "from": "D", "to": "C", "color": "magenta", "width": 7, "glow": True, "step": 4}],
      "formula": [["|AB|", "cyan"], [" : ", "white"], ["|AC|", "magenta"], [" = ", "white"], ["|BD|", "cyan"], [" : ", "white"], ["|DC|", "magenta"]], "formula_size": 70,
      "note": "Açıortay, karşı kenarı komşu kenarlar oranında böler",
-     "say": "Birinci kural, iç açıortay teoremi: a be bölü a ce, be de bölü de ce'ye eşittir."},
+     "say": "Birinci kural, iç açıortay teoremi: a be bölü a ce, be de bölü de ce'ye eşittir.", "sub_text": "Birinci kural, iç açıortay teoremi: AB / AC = BD / DC"},
     {"kind": "rule", "rule_index": 2, "title": "Dış açıortay teoremi", "points": P_(pts2),
      "items": [
        {"type": "poly", "pts": ["A", "B", "C"]},
@@ -91,7 +91,7 @@ spec = {
        {"type": "seg", "from": "A", "to": "C", "color": "magenta", "width": 7, "glow": True, "step": 4}],
      "formula": [["|AB|", "cyan"], [" : ", "white"], ["|AC|", "magenta"], [" = ", "white"], ["|EB|", "white"], [" : ", "white"], ["|EC|", "white"]], "formula_size": 70,
      "note": "Dış açıortay, kenarı dıştan aynı oranda böler",
-     "say": "İkinci kural, dış açıortay teoremi: a be bölü a ce, e be bölü e ce'ye eşittir."},
+     "say": "İkinci kural, dış açıortay teoremi: a be bölü a ce, e be bölü e ce'ye eşittir.", "sub_text": "İkinci kural, dış açıortay teoremi: AB / AC = EB / EC"},
     {"kind": "rule", "rule_index": 3, "title": "Açıortay üzerindeki nokta", "points": P_(pts3),
      "items": [
        {"type": "seg", "from": "O", "to": "R1", "width": 5},
@@ -134,7 +134,7 @@ spec = {
        {"type": "angle", "at": "I", "from": "B", "to": "C", "color": "yellow", "r": 50, "label": "?", "label_r": 90}],
      "formula": [["m(BIC)", "yellow"], [" = 90° + ", "white"], ["A", "cyan"], ["/2", "white"]], "formula_size": 70,
      "note": "Dış açıortaylar için: 90° − A/2",
-     "say": "Ve beşinci kural: iki iç açıortay arasındaki açı, doksan derece artı a bölü ikidir."},
+     "say": "Ve beşinci kural: iki iç açıortay arasındaki açı, doksan derece artı a bölü ikidir.", "sub_text": "Ve beşinci kural: iki iç açıortay arasındaki açı, 90° + A/2"},
     {"kind": "question", "title": "x kaç derece?", "points": P_(ptsq),
      "items": [
        {"type": "poly", "pts": ["A", "B", "C"]},
@@ -150,7 +150,7 @@ spec = {
      "items": "SAME_AS_QUESTION",
      "formula": [["x = ", "white"], ["110°", "green"]], "formula_size": 96,
      "note": "90° + 40°/2 = 110°",
-     "say": "Cevap: yüz on derece! Doksan artı kırkın yarısı."},
+     "say": "Cevap: yüz on derece! Doksan artı kırkın yarısı.", "sub_text": "Cevap: 110°! 90 + 40'ın yarısı."},
     {"kind": "outro", "next": "Kenarortay", "say": "Sınavdan önce tekrar için kaydet, paylaş, takip et!"}
   ]
 }
