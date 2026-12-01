@@ -100,11 +100,11 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
     `schedulingType: automatic`, video asset = Release linki. Saat 16:00 geçtiyse kullanıcıya sor (hemen mi, yarın mı).
     - Video asset'i: `{video: {url: <raw link>, metadata: {thumbnailOffset: 1800}}}` (Instagram ve TikTok'ta kapak = "BU 5 KURALI KAYDET" karesi;
       YouTube'da thumbnailOffset gönderme).
-    - Instagram: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: <config>, firstComment: <ilk yorum>}`
+    - Instagram: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: <config; ispat formatında false>, firstComment: <ilk yorum>}`
       İlk yorum her gün biraz farklı, soruya yönlendiren ve cevabı vermeyen kısa bir cümle; örn. "Cevabın kaç? 👇 Doğru bilenleri
       her akşam tebrik ediyoruz 🎯" / "Sen kaç buldun? Yaz bakalım 👇". Kart serisi gönderisine de benzer bir `firstComment` ekle.
-    - YouTube: `metadata.youtube = {type: "short", title: <en fazla 100 karakter, #shorts ile>, categoryId: "27", isAiGenerated: <config>, madeForKids: false}`
-    - TikTok: `metadata.tiktok = {title: <kısa başlık>, isAiGenerated: <config>}`
+    - YouTube: `metadata.youtube = {type: "short", title: <en fazla 100 karakter, #shorts ile>, categoryId: "27", isAiGenerated: <config; ispat formatında false>, madeForKids: false}`
+    - TikTok: `metadata.tiktok = {title: <kısa başlık>, isAiGenerated: <config; ispat formatında false>}`
     - Metin: caption + hashtag'ler.
     - **Kart serisi (carousel):** kartları `videos/cards/NNN-.../` altına koyup push et (publish.sh ile aynı mantık; raw linkler),
       her linkin 200 döndüğünü doğrula. Buffer Instagram kanalına `customScheduled` `<bugün>T19:00:00+03:00`,
