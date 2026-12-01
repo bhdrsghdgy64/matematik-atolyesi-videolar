@@ -21,21 +21,39 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
 3. **Bugün zaten planlı mı?** Buffer `list_posts` ile bugün 16:00 için planlanmış gönderi varsa yeni video üretme;
    kullanıcıya bugünkü videonun zaten planlı olduğunu kısaca yaz ve bitir. Ayrıca `topics/plan.md`'de durumu
    `onay bekliyor` olan bir bölüm varsa önce onu kullanıcıya hatırlat.
-3b. **Günün formatı:** `config.json` → `weekly_formats` (bugünün gününe göre, İstanbul saati):
-   - `kural` (pzt, sal, per, cmt, paz): 5 kural + mini soru (`episodes/001-aciortay/spec.py` örnek).
-   - `hata` (çarşamba): "Bu hatayı yapma!" — giriş → SORU → YANLIŞ (✗, `badge_color: "red"`) → DOĞRU (✓, `"green"`) → KURAL →
-     mini soru → çıkış; `rule_count: 4`, `"format": "hata"`. Örnek: `episodes/_ornek-hata/spec.py`. Konu, plandaki sıradaki
-     konunun öğrencilerin en sık yaptığı hatası olur (konu sırası ilerlemez; plandaki konuya "+ hata" notu düş).
-   - `zor` (cuma): "Zor soru cuması" — giriş (`hook: "Zor soru cuması!"`, `big: "ÇÖZEBİLİR MİSİN?"`, `accent: "ÇÖZEBİLİR"`,
-     `button: "KAYDET"`) → `rule` sahnesi `badge: "ZOR SORU"`, `badge_color: "red"` (soruyu kur) → `rule` sahnesi `badge: "İPUCU"`
-     (çözümü vermeden yol göster) → `question` sahnesi (`countdown: true`, `countdown_secs: 5`, `title: "Düşünme süresi!"`) → çıkış.
-     `rule_count: 2`, `"format": "zor"`. Soru bu haftanın konularından, TYT/AYT'nin zor sorusu düzeyinde, tek sayısal cevaplı, `assert` ile doğrulanmış.
-   Hata ve zor formatında da cevap videoda gösterilmez; `answer` alanına yazılır.
-   - **YKS geri sayımı** otomatik: giriş ve çıkış sahnesinde "YKS'ye N gün" (config `yks_date`, TYT günü). `spec.publish_date`
-     yayın gününe (bugün) ayarlanır.
+3b. **Günün formatı:** `config.json` → `weekly_formats` (bugünün gününe göre, İstanbul saati). Fikir bankası:
+   `topics/fikirler.md`; kullanılan fikirleri `topics/kullanilan.md`'ye yaz, aynı fikri 60 gün içinde tekrarlama.
+   Bütün formatlarda: ilk 1-2 saniyede güçlü kanca, YKS geri sayımı otomatik, cevap videoda GÖSTERİLMEZ (varsa `answer`
+   alanına yazılır), hedef süre aşağıda. Her formatta matematik `assert` ile doğrulanır.
+   - **Pzt `tuzak` — Tuzak soru (15-20 sn):** giriş (kanca: "Bu soruda herkes yanılıyor!") → `question` sahnesi
+     (`badge: "TUZAK SORU"`, `badge_color: "red"`, 5 şık `options`, `countdown_secs: 5`, `note: "Cevabını yorumlara yaz!"`)
+     → kısa çıkış. Çeldiricilerden biri öğrencilerin en sık yaptığı hata olmalı. Örnek: `episodes/_ornek-tuzak/spec.py`.
+     `answer.value` = doğru şık harfi; `accept`'e harf ve sayısal değer yazılır.
+   - **Sal `ispat` — Görsel ispat (18-25 sn, KONUŞMASIZ, müzikli):** bütün sahnelerde `"silent": true` ve `"dur"`.
+     Hareketli parçalar (`type: "piece"`, `t0/t1`, `from/to`), `show/hide` ile beliren etiketler. Bir formül/teoremin
+     "neden doğru olduğunu" gösterir (Pisagor, üçgenin iç açıları 180°, (a+b)², 1+3+5+…=n², daire alanı, trapez alanı…).
+     Çıkış: "Arkadaşına gönder, kaydet!". Örnek: `episodes/_ornek-ispat/spec.py`. Soru/cevap yok.
+     Yapay ses olmadığı için `isAiGenerated: false` gönderilir (müzik ve animasyon yapay zekâ ile üretilmiş gerçekçi içerik değil).
+   - **Çar `hile` — Hızlı hesap hilesi (20-30 sn):** giriş ("Bunu okulda öğretmediler!") → 2-3 `rule` sahnesi
+     (`badge: "HİLE"`, adım adım, formül satırlarıyla örnek) → `question` (`badge: "SEN DENE"`, `countdown: false`, tek
+     deneme sorusu, `note: "Cevabını yorumlara yaz!"`) → çıkış. Örnek fikirler: 11 ile çarpma, 5 ile biten sayının karesi,
+     %'yi tersine çevirme (%8'i 25 = %25'i 8), 9 ile bölünebilme. `answer` = deneme sorusunun cevabı.
+   - **Per `paradoks` — Sezgiye ters gerçek (20-30 sn):** giriş (kanca: "Bu imkânsız gibi ama doğru") → iddia → 1-2 `rule`
+     sahnesinde kısa ve doğru açıklama (0,999…=1, doğum günü paradoksu, Monty Hall, sonsuz otel, kâğıdı 42 kez katlamak…)
+     → `question` (`badge: "SENCE?"`, `countdown: false`, "Buna inanıyor musun? Yorumlara yaz!") → çıkış. Soru/cevap yok
+     (tebrik yapılmaz). Açıklama matematiksel olarak doğru olmalı; olasılıkları kodla hesapla.
+   - **Cum `hiz` — Hız testi (20-25 sn):** giriş (`big: "5 SANİYEDE ÇÖZ"`) → 3 `question` sahnesi, her biri tek soru
+     (`badge: "1/3"`, `"2/3"`, `"3/3"`, `countdown_secs: 4`, şıksız, işlem/mantık sorusu, kolaydan zora) → çıkış
+     ("Kaçını bildin? Yorumlara yaz!"). `answer.value` = üç cevap sırayla (ör. [12, 45, 7]); tebrik, üçünü de doğru yazanlara.
+   - **Cmt `gunluk` — Günlük hayat matematiği (20-30 sn):** giriş (kanca: "Günde 1 çay parası 10 yılda ne eder?") → 2-3
+     `rule` sahnesi (büyük sayılar formülle, hesap adım adım) → `question` (`badge: "SEN HESAPLA"`, kısa soru) → çıkış.
+     Bütün rakamları kodla hesapla, varsayımları ekranda yaz (ör. "faiz yok", "yıllık %40"). Güncel fiyat kullanma, yuvarlak varsayım kullan.
+   - **Paz `kural` — 5 kural + mini soru (≤ 45 sn):** `topics/plan.md`'deki sıradaki konu; bu günün kart serisi (19:00) var.
+     Örnek: `episodes/001-aciortay/spec.py`.
+   - **Kart serisi:** yalnızca `kural`, `hile` ve `gunluk` günlerinde (en az 3 `rule` sahnesi varsa) üretilir ve 19:00'da paylaşılır.
 4. **Konu seç:** `topics/plan.md` içindeki ilk `bekliyor` konusu. Bölüm klasörü: `episodes/NNN-kisa-ad/`.
 5. **Senaryo yaz:** `episodes/001-aciortay/spec.py` örnek alınarak yeni `spec.py` yazılır.
-   - Tam olarak 5 kural, 1 mini soru, giriş ve çıkış sahnesi. **Cevap sahnesi YOK** (kullanıcı isteği, 2 Aralık'tan itibaren):
+   - (`kural` formatı için) tam olarak 5 kural, 1 mini soru, giriş ve çıkış sahnesi. **Cevap sahnesi YOK** (kullanıcı isteği, 2 Aralık'tan itibaren):
      cevap videoda, açıklama metninde ve hashtag'lerde asla gösterilmez/söylenmez.
      Mini soru sahnesi: `"countdown": false`, `subtitle: "Cevabını yorumlara yaz!"`, `note: "Cevaplar yorumlarda!"`,
      `say`: "Şimdi sıra sende! iks kaç derece? Cevabını yorumlara yaz, doğru bilenleri tebrik edeceğiz!"

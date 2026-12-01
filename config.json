@@ -9,12 +9,12 @@
   "target_max_seconds": 45,
   "yks_date": "2027-06-19",
   "weekly_formats": {
-    "Mon": "kural",
-    "Tue": "kural",
-    "Wed": "hata",
-    "Thu": "kural",
-    "Fri": "zor",
-    "Sat": "kural",
+    "Mon": "tuzak",
+    "Tue": "ispat",
+    "Wed": "hile",
+    "Thu": "paradoks",
+    "Fri": "hiz",
+    "Sat": "gunluk",
     "Sun": "kural"
   }
 }

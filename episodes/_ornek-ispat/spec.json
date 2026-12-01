@@ -1,0 +1,305 @@
+{
+ "topic": "Görsel İspat",
+ "rule_count": 1,
+ "format": "ispat",
+ "countdown": true,
+ "caption": "Pisagor teoremi neden doğru? 4 üçgen yer değiştirince her şey ortada 🤯 Arkadaşına gönder 👇",
+ "hashtags": [
+  "#matematik",
+  "#geometri",
+  "#yks",
+  "#tyt",
+  "#ayt",
+  "#kpss",
+  "#lgs",
+  "#reels",
+  "#keşfet",
+  "#pisagor",
+  "#görselispat"
+ ],
+ "scenes": [
+  {
+   "kind": "intro",
+   "silent": true,
+   "dur": 2.6,
+   "hook": "Okulda bunu göstermediler",
+   "big": "PİSAGOR NEDEN DOĞRU?",
+   "accent": "PİSAGOR",
+   "button": "İZLE",
+   "hook_style": "merak",
+   "sub": "Görsel ispat"
+  },
+  {
+   "kind": "rule",
+   "rule_index": 1,
+   "badge": "GÖRSEL İSPAT",
+   "title": "Aynı kare, aynı 4 üçgen",
+   "silent": true,
+   "dur": 14.5,
+   "anim_end": 11.0,
+   "points": {
+    "Q1": [
+     180,
+     50
+    ],
+    "Q2": [
+     820,
+     50
+    ],
+    "Q3": [
+     820,
+     690
+    ],
+    "Q4": [
+     180,
+     690
+    ]
+   },
+   "items": [
+    {
+     "type": "poly",
+     "pts": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "color": "white",
+     "width": 4,
+     "t0": 0.4,
+     "t1": 1.2
+    },
+    {
+     "type": "piece",
+     "pts": [
+      [
+       180,
+       50
+      ],
+      [
+       410,
+       50
+      ],
+      [
+       180,
+       460
+      ]
+     ],
+     "fill": "cyan",
+     "alpha": 0.5,
+     "from": {
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "x": 0,
+      "y": 230
+     },
+     "t0": 6.4,
+     "t1": 8.9,
+     "show": 1.4
+    },
+    {
+     "type": "piece",
+     "pts": [
+      [
+       820,
+       50
+      ],
+      [
+       820,
+       280
+      ],
+      [
+       410,
+       50
+      ]
+     ],
+     "fill": "magenta",
+     "alpha": 0.5,
+     "from": {
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "x": 0,
+      "y": 0
+     },
+     "t0": 6.4,
+     "t1": 8.9,
+     "show": 1.9
+    },
+    {
+     "type": "piece",
+     "pts": [
+      [
+       820,
+       690
+      ],
+      [
+       590,
+       690
+      ],
+      [
+       820,
+       280
+      ]
+     ],
+     "fill": "cyan",
+     "alpha": 0.5,
+     "from": {
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "x": -410,
+      "y": 0
+     },
+     "t0": 6.4,
+     "t1": 8.9,
+     "show": 2.4
+    },
+    {
+     "type": "piece",
+     "pts": [
+      [
+       180,
+       690
+      ],
+      [
+       180,
+       460
+      ],
+      [
+       590,
+       690
+      ]
+     ],
+     "fill": "magenta",
+     "alpha": 0.5,
+     "from": {
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "x": 230,
+      "y": -410
+     },
+     "t0": 6.4,
+     "t1": 8.9,
+     "show": 2.9
+    },
+    {
+     "type": "piece",
+     "pts": [
+      [
+       410,
+       50
+      ],
+      [
+       820,
+       280
+      ],
+      [
+       590,
+       690
+      ],
+      [
+       180,
+       460
+      ]
+     ],
+     "fill": "yellow",
+     "alpha": 0.28,
+     "label": "c²",
+     "size": 64,
+     "show": 3.6,
+     "hide": 6.4
+    },
+    {
+     "type": "piece",
+     "pts": [
+      [
+       180,
+       50
+      ],
+      [
+       410,
+       50
+      ],
+      [
+       410,
+       280
+      ],
+      [
+       180,
+       280
+      ]
+     ],
+     "fill": "yellow",
+     "alpha": 0.28,
+     "label": "a²",
+     "size": 56,
+     "show": 9.200000000000001
+    },
+    {
+     "type": "piece",
+     "pts": [
+      [
+       410,
+       280
+      ],
+      [
+       820,
+       280
+      ],
+      [
+       820,
+       690
+      ],
+      [
+       410,
+       690
+      ]
+     ],
+     "fill": "yellow",
+     "alpha": 0.28,
+     "label": "b²",
+     "size": 64,
+     "show": 9.5
+    }
+   ],
+   "formula": [
+    [
+     "a²",
+     "yellow"
+    ],
+    [
+     " + ",
+     "white"
+    ],
+    [
+     "b²",
+     "yellow"
+    ],
+    [
+     " = ",
+     "white"
+    ],
+    [
+     "c²",
+     "yellow"
+    ]
+   ],
+   "formula_size": 110,
+   "note": "Üçgenler yer değiştirdi, boş alan değişmedi"
+  },
+  {
+   "kind": "outro",
+   "silent": true,
+   "dur": 3.4,
+   "title": "Arkadaşına gönder, kaydet!",
+   "next": "Hızlı hesap hilesi"
+  }
+ ]
+}

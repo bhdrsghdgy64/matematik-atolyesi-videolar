@@ -1,0 +1,23 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 2.6,
+   "voice_at": 0.35,
+   "anim_end": 0.8
+  },
+  {
+   "start": 2.6,
+   "dur": 14.5,
+   "voice_at": 2.95,
+   "anim_end": 11.0
+  },
+  {
+   "start": 17.1,
+   "dur": 3.4,
+   "voice_at": 17.45,
+   "anim_end": 1.6
+  }
+ ],
+ "total": 20.5
+}

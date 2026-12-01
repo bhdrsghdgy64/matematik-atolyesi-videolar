@@ -133,6 +133,8 @@ def glow_stroke(x, color, width, a, glow):
 
 def draw_item(x, it, pts, p, labels_done):
     """p: 0..1 animasyon ilerlemesi."""
+    if it["type"] == "piece":
+        draw_piece(x, it, pts, p); return
     if p <= 0: return
     x.new_path(); e = ease(p); typ = it["type"]; col = it.get("color", "white"); a = it.get("alpha", 1.0)
     x.set_line_cap(cairo.LINE_CAP_ROUND); x.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -206,6 +208,26 @@ def draw_item(x, it, pts, p, labels_done):
         x.stroke()
     elif typ == "dot":
         Q = pt(pts, it["at"]); x.new_path(); x.arc(Q[0], Q[1], it.get("r", 9) * e, 0, 2 * math.pi); x.set_source_rgba(*c(col, a)); x.fill()
+
+
+def draw_piece(x, it, pts, p):
+    """Hareketli dolu çokgen. it: pts (yerel koordinatlar), from/to: {x, y, rot}, fill, alpha, stroke.
+    p: 0..1 hareket ilerlemesi (p<0 iken başlangıç konumunda durur)."""
+    if p < 0 and it.get("hidden_before", False): return
+    e = ease(max(0.0, min(1.0, p))); f = it.get("from", {}); g = it.get("to", f)
+    X = f.get("x", 0) + (g.get("x", f.get("x", 0)) - f.get("x", 0)) * e
+    Y = f.get("y", 0) + (g.get("y", f.get("y", 0)) - f.get("y", 0)) * e
+    R = math.radians(f.get("rot", 0) + (g.get("rot", f.get("rot", 0)) - f.get("rot", 0)) * e)
+    cr, sr = math.cos(R), math.sin(R); x.new_path()
+    for i, (u, v) in enumerate(it["pts"]):
+        Q = (DIAG_X + X + u * cr - v * sr, DIAG_Y + Y + u * sr + v * cr)
+        (x.move_to if i == 0 else x.line_to)(*Q)
+    x.close_path(); col = it.get("fill", "cyan")
+    x.set_source_rgba(*c(col, it.get("alpha", 0.55))); x.fill_preserve()
+    x.set_source_rgba(*c(it.get("stroke", col), 1.0)); x.set_line_width(it.get("width", 3)); x.stroke()
+    if it.get("label"):
+        cx = sum(u for u, _ in it["pts"]) / len(it["pts"]); cy = sum(v for _, v in it["pts"]) / len(it["pts"])
+        draw_text(x, it["label"], DIAG_X + X + cx * cr - cy * sr, DIAG_Y + Y + cx * sr + cy * cr + 14, it.get("size", 40), "white")
 
 
 def item_steps(items):
@@ -315,8 +337,11 @@ def draw_scene(x, sc, spec, t, D):
     dur = min(0.7, max(0.35, (win1 - win0) / ns * 1.3))
     x.save(); x.translate(0, off)
     for it, s in zip(items, steps):
+        if "hide" in it and t >= it["hide"]: continue
+        if "show" in it and t < it["show"]: continue
         st = win0 + (win1 - win0) * (s / ns)
         p = 1.0 if kind == "answer" else (t - st) / dur
+        if "t0" in it: p = (t - it["t0"]) / max(0.01, it["t1"] - it["t0"])
         x.save(); x.push_group(); draw_item(x, it, pts, p, None); x.pop_group_to_source(); x.paint_with_alpha(fade); x.restore()
     x.restore()
     fy = sc.get("formula_y", 1310) + off
@@ -325,13 +350,26 @@ def draw_scene(x, sc, spec, t, D):
         x.save(); x.translate(0, (1 - ef) * 20); colored_line(x, sc["formula"], fy, sc.get("formula_size", 78), ef * fade); x.restore()
     if sc.get("note"):
         en = ease((t - (win1 if kind != "answer" else 0.3) - 0.35) / 0.45)
-        pill(x, sc["note"], 540, fy + 85, 32, "white", en * fade)
+        ny = fy + 85
+        if sc.get("options"):
+            ny = sc.get("options_y", 1290) + off + (2 if len(sc["options"]) > 3 else 1) * 96 + 10
+        pill(x, sc["note"], 540, ny, 32, "white", en * fade)
+    if sc.get("options"):
+        eo = ease((t - sc.get("options_at", win1)) / 0.4); opts = sc["options"]; oy = sc.get("options_y", 1290) + off
+        rows = [opts[:3], opts[3:]] if len(opts) > 3 else [opts]
+        for ri, row in enumerate(rows):
+            font(x, 40); ws = [text_w(x, o) + 70 for o in row]; tot = sum(ws) + 24 * (len(row) - 1); sx = 540 - tot / 2
+            for o, w_ in zip(row, ws):
+                hl = sc.get("_highlight") == o[:1]
+                pill(x, o, sx, oy + ri * 96, 40, "yellow" if hl else "white", eo * fade, bold=True, padx=35, pady=16, align="left",
+                     fill=(1, 1, 1, 0.08), border=(1, 0.76, 0.2, 0.9) if hl else (1, 1, 1, 0.25))
+                sx += w_ + 24
     if kind == "question" and sc.get("countdown", True):
         cd0 = sc.get("_countdown_start", D - 3.3); left = D - 0.3 - t
         if t >= cd0 and left > 0:
             n = min(3, int(math.ceil(left / ((D - 0.3 - cd0) / 3))))
             frac = (left % ((D - 0.3 - cd0) / 3)) / ((D - 0.3 - cd0) / 3)
-            cy = fy - 20
+            cy = fy - 20 if not sc.get("options") else sc.get("options_y", 1290) + off - 115
             x.new_path(); x.arc(540, cy, 46, 0, 2 * math.pi); x.set_source_rgba(1, 1, 1, 0.12 * fade); x.set_line_width(6); x.stroke()
             x.new_path(); x.arc(540, cy, 46, -math.pi / 2, -math.pi / 2 + 2 * math.pi * frac); x.set_source_rgba(*c("yellow", fade)); x.stroke()
             draw_text(x, str(n), 540, cy + 17, 48, "white", fade)

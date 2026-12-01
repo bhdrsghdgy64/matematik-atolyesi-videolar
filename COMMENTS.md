@@ -21,7 +21,9 @@ Kullanıcı kararı: yanıtlar **onay beklemeden doğrudan** gönderilir.
    `externalLink`'i al (ilk seferde `posts.instagram_carousel` olarak kaydet).
    Her platform için yorumları oku; yalnızca bu bölümlerin linklerine (permalink / video kimliği) ait yorumlara bak.
    Hesabın kendi yorumlarını ve hesabın zaten @kullanıcıadı ile yanıt verdiği kişileri atla (başka bir sistem de yanıt veriyor olabilir).
-3. Doğruluk kararı: yorumdaki sayıyı/ifadeyi çıkar (rakam, yazıyla sayı, "derece", "°" vb.). Yorumun verdiği nihai cevap
+3. `answer` alanı olmayan bölümleri (ispat, paradoks) atla. Şıklı sorularda (`value` bir harfse) yorumdaki şık harfi
+   ya da `accept`'teki sayısal değer doğru sayılır. Hız testinde (`value` liste) üç cevabın hepsi doğru sırayla verilmişse doğrudur.
+   Doğruluk kararı: yorumdaki sayıyı/ifadeyi çıkar (rakam, yazıyla sayı, "derece", "°" vb.). Yorumun verdiği nihai cevap
    `value` ile eşleşiyorsa doğru. Birden fazla farklı cevap yazan, emin olmayan ("110 mu?") ya da yalnızca başkasını etiketleyen
    yorumlar → yanıt verme. Yanlış cevaplara hiçbir şey yazma.
 4. Doğru cevaplara yanıt: kısa, Türkçe, enerjik ve her seferinde biraz farklı; kullanıcı adını an (Instagram'da @kullanıcıadı).
