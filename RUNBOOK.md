@@ -58,7 +58,8 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
      Bir önceki bölümün stilini `comments/answers.json`'dan oku ve sıradakini seç; stil `answers.json`'a da yazılır.
      Haftalık rapor stilleri karşılaştırır.
    - Çıkış sahnesinde `next` = plan listesindeki bir sonraki konu.
-   - `caption` ve `hashtags` doldurulur.
+   - `caption` ve `hashtags` doldurulur. Hashtag'ler her zaman şunları içerir: #matematik #geometri #yks #tyt #ayt #kpss #lgs
+     #reels #keşfet + konuya özel 1-2 etiket (ör. #açıortay). En fazla 12 hashtag.
 6. **Önizleme:** `python3 engine/build.py episodes/NNN-... --preview` → `out/preview.png` dosyasını Read ile aç ve bak:
    yazı taşması, üst üste binen etiket, şeklin alan dışına çıkması, yanlış renk/etiket var mı? Düzelt ve tekrarla.
 7. **Üret:** `MODELS=~/models python3 engine/build.py episodes/NNN-...` (arka planda; ~15 dk). Bitince `out/report.json`:
