@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Bitmiş videoyu GitHub Release olarak yükler ve herkese açık doğrudan linki yazdırır.
+# YALNIZCA KULLANICI ONAYINDAN SONRA çalıştır. Bitmiş videoyu depodaki videos/ klasörüne koyar,
+# main'e gönderir ve Buffer'ın çekeceği herkese açık doğrudan linki yazdırır.
 #   engine/publish.sh episodes/001-aciortay
 set -e
-EP=${1%/}; ID=$(basename "$EP"); TAG="v-$ID"; FILE="$EP/out/final.mp4"
-REPO=bhdrsghdgy64/matematik-atolyesi-videolar
-NAME="$ID.mp4"; cp "$FILE" "/tmp/$NAME"
-if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-  gh release upload "$TAG" "/tmp/$NAME" --repo "$REPO" --clobber
-else
-  gh release create "$TAG" "/tmp/$NAME" --repo "$REPO" --title "$ID" --notes "Matematik Atölyesi — $ID"
-fi
-echo "https://github.com/$REPO/releases/download/$TAG/$NAME"
+cd "$(dirname "$0")/.."
+EP=${1%/}; ID=$(basename "$EP"); mkdir -p videos
+cp "$EP/out/final.mp4" "videos/$ID.mp4"
+git add -f "videos/$ID.mp4"
+git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "Video: $ID" || true
+git -c push.negotiate=true push -q origin HEAD:main 2>&1 | grep -v "negotiat\|acknowledg" || true
+URL="https://raw.githubusercontent.com/bhdrsghdgy64/matematik-atolyesi-videolar/main/videos/$ID.mp4"
+for i in 1 2 3 4 5 6; do
+  code=$(curl -s -o /dev/null -w "%{http_code}" -IL "$URL"); [ "$code" = 200 ] && break; sleep 10
+done
+echo "$URL"

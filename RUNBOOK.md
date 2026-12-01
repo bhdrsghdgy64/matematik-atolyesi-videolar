@@ -5,7 +5,7 @@ Amaç: günün geometri videosunu üretmek, kullanıcıya onaya göndermek ve on
 saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yayınlamak.
 
 ## Sabitler
-- Depo: `bhdrsghdgy64/matematik-atolyesi-videolar` (herkese açık; videolar Release olarak yüklenir)
+- Depo: `bhdrsghdgy64/matematik-atolyesi-videolar` (herkese açık; onaylanan videolar `videos/` klasörüne konur)
 - Buffer organizasyonu: `6b0ec1ff2adf254c826fae01` ("My organization")
 - Buffer kanalları:
   - YouTube "Matematik Atölyesi": `6b0ec4258541f09ecb08902f`
@@ -43,7 +43,7 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
 10. **Onaya gönder:** final.mp4'ü SendUserFile ile gönder; SendUserMessage ile konu, açıklama metni (caption) ve
     "Onaylıyorsan **onay** yaz; bugün 16:00'da Instagram, YouTube ve TikTok'ta yayınlanacak. Değişiklik istersen yaz." mesajı.
     Telefona bildirim gönder (PushNotification varsa).
-11. **Onay gelirse:** önce `bash engine/publish.sh episodes/NNN-...` ile videoyu yükle (herkese açık link; `curl -sIL` ile 200
+11. **Onay gelirse:** önce `bash engine/publish.sh episodes/NNN-...` ile videoyu depoya yükle (herkese açık raw linki; `curl -sIL` ile 200
     döndüğünü doğrula; onaydan önce asla yükleme). Sonra Buffer `create_post` ile 3 kanala `mode: customScheduled`, `dueAt: <bugün>T16:00:00+03:00`,
     `schedulingType: automatic`, video asset = Release linki. Saat 16:00 geçtiyse kullanıcıya sor (hemen mi, yarın mı).
     - Instagram: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: <config>}`

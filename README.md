@@ -6,7 +6,7 @@ TYT/AYT geometri konularında her gün "5 kural + mini soru" formatında dikey v
 - `engine/geo.py` — şekil koordinatlarını gerçek geometriyle hesaplayan yardımcılar
 - `engine/voice.py` — seslendirme (Chatterbox, referans sesle) + Whisper ile anlaşılırlık kontrolü
 - `engine/build.py` — ses + video + müzik + kontrol raporu
-- `engine/publish.sh` — videoyu GitHub Release olarak yükler (Buffer bu linkten çeker)
+- `engine/publish.sh` — onaydan sonra videoyu `videos/` klasörüne koyar; Buffer herkese açık raw linkten çeker
 - `episodes/` — her günün senaryosu, önizlemesi ve raporu
 - `topics/plan.md` — konu sırası
 - `RUNBOOK.md` — günlük otomatik çalışmanın adımları
