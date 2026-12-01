@@ -29,7 +29,7 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
      `assert` ile doğrulanır (ör. açıortay oranı, çizilen açının gerçekten sorudaki değer olması).
    - Mini soru yalnızca o günün kurallarıyla çözülebilmeli, tek sayısal cevabı olmalı; cevap `assert` ile kontrol edilir.
    - `say` metinleri: kısa (en fazla ~15 kelime), sayılar yazıyla ("yüz on derece"), nokta adları okunuşla
-     ("a be bölü a ce", "be de", "e ce"). Ton: enerjik ama doğal öğretmen.
+     ("a be bölü a ce", "be de", "e ce"), x harfi "iks" yazılır. Ton: enerjik ama doğal öğretmen.
    - Çıkış sahnesinde `next` = plan listesindeki bir sonraki konu.
    - `caption` ve `hashtags` doldurulur.
 6. **Önizleme:** `python3 engine/build.py episodes/NNN-... --preview` → `out/preview.png` dosyasını Read ile aç ve bak:
