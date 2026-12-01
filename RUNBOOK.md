@@ -66,7 +66,7 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
       `metadata.instagram = {type: "post", shouldShareToFeed: true}`, assets = kartlar sırayla
       (`{image: {url, metadata: {altText: "<kart başlığı>"}}}`), metin: "<konu>: 5 kural tek yerde 📌 Kaydet, sınavdan önce bak! ..." + hashtag'ler.
     Gönderiler yayınlanınca (`get_post` ile `externalLink` alınır) bölümü `comments/answers.json`'a ekle (cevap, kabul edilen yazımlar,
-    kısa çözüm, 3 platform linki, tarih). Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
+    kısa çözüm, 3 platform linki, tarih, kart serisinin Buffer gönderi kimliği `carousel_buffer_post_id`). Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
 12. **Değişiklik istenirse:** senaryoyu düzelt, 5-11 arası adımları tekrarla. **Onay gelmezse hiçbir şey paylaşma.**
 
 ## Sorun çıkarsa

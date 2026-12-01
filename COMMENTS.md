@@ -17,7 +17,9 @@ Kullanıcı kararı: yanıtlar **onay beklemeden doğrudan** gönderilir.
 
 ## Adımlar
 1. Depoyu klonla; `comments/answers.json` ve `comments/replied.json` oku. Son 7 gün içinde yayınlanmış bölümleri al.
-2. Her platform için yorumları oku; yalnızca bu bölümlerin linklerine (permalink / video kimliği) ait yorumlara bak.
+2. Bölümün Instagram kart serisi gönderisi de kapsama dahildir: `carousel_buffer_post_id` varsa Buffer `get_post` ile
+   `externalLink`'i al (ilk seferde `posts.instagram_carousel` olarak kaydet).
+   Her platform için yorumları oku; yalnızca bu bölümlerin linklerine (permalink / video kimliği) ait yorumlara bak.
    Hesabın kendi yorumlarını ve hesabın zaten @kullanıcıadı ile yanıt verdiği kişileri atla (başka bir sistem de yanıt veriyor olabilir).
 3. Doğruluk kararı: yorumdaki sayıyı/ifadeyi çıkar (rakam, yazıyla sayı, "derece", "°" vb.). Yorumun verdiği nihai cevap
    `value` ile eşleşiyorsa doğru. Birden fazla farklı cevap yazan, emin olmayan ("110 mu?") ya da yalnızca başkasını etiketleyen
