@@ -55,7 +55,8 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
     - YouTube: `metadata.youtube = {type: "short", title: <en fazla 100 karakter, #shorts ile>, categoryId: "27", isAiGenerated: <config>, madeForKids: false}`
     - TikTok: `metadata.tiktok = {title: <kısa başlık>, isAiGenerated: <config>}`
     - Metin: caption + hashtag'ler.
-    Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
+    Gönderiler yayınlanınca (`get_post` ile `externalLink` alınır) bölümü `comments/answers.json`'a ekle (cevap, kabul edilen yazımlar,
+    kısa çözüm, 3 platform linki, tarih). Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
 12. **Değişiklik istenirse:** senaryoyu düzelt, 5-11 arası adımları tekrarla. **Onay gelmezse hiçbir şey paylaşma.**
 
 ## Sorun çıkarsa

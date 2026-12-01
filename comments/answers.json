@@ -1,0 +1,19 @@
+{
+ "001-aciortay": {
+  "value": 110,
+  "accept": [
+   "110",
+   "110°",
+   "110 derece",
+   "yüz on",
+   "yüzon"
+  ],
+  "solution": "90° + 40°/2 = 110°",
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgaL_8_pFNH/",
+   "youtube": "https://www.youtube.com/watch?v=Eq0a3_Pt6hk",
+   "tiktok": "https://tiktok.com/@matematik.atolyesi_/video/7714341397477838098"
+  },
+  "published": "2026-12-01"
+ }
+}
