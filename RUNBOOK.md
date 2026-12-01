@@ -41,20 +41,30 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
    yazı taşması, üst üste binen etiket, şeklin alan dışına çıkması, yanlış renk/etiket var mı? Düzelt ve tekrarla.
 7. **Üret:** `MODELS=~/models python3 engine/build.py episodes/NNN-...` (arka planda; ~15 dk). Bitince `out/report.json`:
    `min_clarity` 0.85'in altındaysa o sahnenin `out/voice/sN_t*` dosyalarını sil, `TAKES=3` ile yeniden çalıştır.
+7b. **Kart serisi ve kapak:** `python3 engine/cards.py episodes/NNN-...` → `out/cards/01.jpg...` (Instagram carousel:
+    kapak + 5 kural + soru kartı, 1080x1350) ve `out/cover_youtube.jpg`. Kartlara Read ile bak (taşma/çakışma).
+    Soru kartında cevap OLMAMALI.
 8. **Görsel kontrol:** final.mp4'ten saniyede 1 karelik bir kontak sayfası çıkar ve bak (boş kare, kayma, kesik yazı).
    Ayrıca mini sorunun cevabını bir kez daha elle çöz.
 9. **Kaydet:** `spec.py`, `spec.json`, `out/preview.png`, `out/report.json`, `out/timing.json` ve plan güncellemesini
    (`onay bekliyor`) commit'leyip `main`'e gönder.
-10. **Onaya gönder:** final.mp4'ü SendUserFile ile gönder; SendUserMessage ile konu, açıklama metni (caption) ve
-    "Onaylıyorsan **onay** yaz; bugün 16:00'da Instagram, YouTube ve TikTok'ta yayınlanacak. Değişiklik istersen yaz." mesajı.
+10. **Onaya gönder:** final.mp4'ü ve kartları (tek bir kontak sayfası resmi yeterli) SendUserFile ile gönder; SendUserMessage ile konu, açıklama metni (caption) ve
+    "Onaylıyorsan **onay** yaz; video bugün 16:00'da Instagram, YouTube ve TikTok'ta, kart serisi 19:00'da Instagram'da
+    yayınlanacak. Değişiklik istersen yaz." mesajı.
     Telefona bildirim gönder (PushNotification varsa).
 11. **Onay gelirse:** önce `bash engine/publish.sh episodes/NNN-...` ile videoyu depoya yükle (herkese açık raw linki; `curl -sIL` ile 200
     döndüğünü doğrula; onaydan önce asla yükleme). Sonra Buffer `create_post` ile 3 kanala `mode: customScheduled`, `dueAt: <bugün>T16:00:00+03:00`,
     `schedulingType: automatic`, video asset = Release linki. Saat 16:00 geçtiyse kullanıcıya sor (hemen mi, yarın mı).
+    - Video asset'i: `{video: {url: <raw link>, metadata: {thumbnailOffset: 1800}}}` (Instagram ve TikTok'ta kapak = "BU 5 KURALI KAYDET" karesi;
+      YouTube'da thumbnailOffset gönderme).
     - Instagram: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: <config>}`
     - YouTube: `metadata.youtube = {type: "short", title: <en fazla 100 karakter, #shorts ile>, categoryId: "27", isAiGenerated: <config>, madeForKids: false}`
     - TikTok: `metadata.tiktok = {title: <kısa başlık>, isAiGenerated: <config>}`
     - Metin: caption + hashtag'ler.
+    - **Kart serisi (carousel):** kartları `videos/cards/NNN-.../` altına koyup push et (publish.sh ile aynı mantık; raw linkler),
+      her linkin 200 döndüğünü doğrula. Buffer Instagram kanalına `customScheduled` `<bugün>T19:00:00+03:00`,
+      `metadata.instagram = {type: "post", shouldShareToFeed: true}`, assets = kartlar sırayla
+      (`{image: {url, metadata: {altText: "<kart başlığı>"}}}`), metin: "<konu>: 5 kural tek yerde 📌 Kaydet, sınavdan önce bak! ..." + hashtag'ler.
     Gönderiler yayınlanınca (`get_post` ile `externalLink` alınır) bölümü `comments/answers.json`'a ekle (cevap, kabul edilen yazımlar,
     kısa çözüm, 3 platform linki, tarih). Sonra planı `yayınlandı (TARİH)` yap, commit + push. Kullanıcıya hangi kanallara hangi saatte planlandığını yaz.
 12. **Değişiklik istenirse:** senaryoyu düzelt, 5-11 arası adımları tekrarla. **Onay gelmezse hiçbir şey paylaşma.**

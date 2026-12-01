@@ -10,3 +10,7 @@ TYT/AYT geometri konularında her gün "5 kural + mini soru" formatında dikey v
 - `episodes/` — her günün senaryosu, önizlemesi ve raporu
 - `topics/plan.md` — konu sırası
 - `RUNBOOK.md` — günlük otomatik çalışmanın adımları
+- `engine/cards.py` — Instagram kart serisi (carousel) ve YouTube kapak görseli
+- `engine/weekly.py` — haftalık tekrar videosu
+- `COMMENTS.md` — her akşam: doğru cevaplara tebrik, konu isteklerini toplama
+- `WEEKLY.md` — pazar: haftalık tekrar videosu · `REPORT.md` — pazartesi: performans raporu

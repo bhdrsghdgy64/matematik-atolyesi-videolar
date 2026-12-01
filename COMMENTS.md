@@ -25,5 +25,7 @@ Kullanıcı kararı: yanıtlar **onay beklemeden doğrudan** gönderilir.
 4. Doğru cevaplara yanıt: kısa, Türkçe, enerjik ve her seferinde biraz farklı; kullanıcı adını an (Instagram'da @kullanıcıadı).
    Örnek tonlar: "@ali Tam isabet! 110° 🎯 Tebrikler!", "Süpersin! Doğru cevap 110° 👏". Cevabı yazmak serbesttir (yorum zaten doğru).
    Hakaret/spam/uygunsuz yorumlara yanıt verme.
-5. Her başarılı yanıttan sonra kimliği `replied.json`'a ekle. Sonunda commit + push.
-6. Kullanıcıya kısa özet (SendUserMessage): platform başına kaç doğru cevap tebrik edildi; hata varsa açıkça yaz.
+5. **Konu istekleri:** "şunu da anlatır mısınız", "X konusu gelsin" gibi bir konu isteyen yorumları `comments/requests.md`
+   dosyasına ekle (tarih | platform | kullanıcı | istenen konu | yorum kimliği). Bunlara yanıt verme; haftalık rapor değerlendirir.
+6. Her başarılı yanıttan sonra kimliği `replied.json`'a ekle. Sonunda commit + push.
+7. Kullanıcıya kısa özet (SendUserMessage): platform başına kaç doğru cevap tebrik edildi; hata varsa açıkça yaz.
