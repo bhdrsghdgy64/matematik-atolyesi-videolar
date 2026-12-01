@@ -35,7 +35,7 @@ def timing_for(spec, voices):
         d = v["dur"] if v else 2.5; k = sc["kind"]
         if k == "intro": D = max(3.0, LEAD + d + 0.5)
         elif k == "rule": D = max(3.6, LEAD + d + 0.9)
-        elif k == "question": D = LEAD + d + 0.3 + (3.3 if sc.get("countdown", True) else 1.4)
+        elif k == "question": D = LEAD + d + 0.3 + ((sc.get("countdown_secs", 3) + 0.3) if sc.get("countdown", True) else 1.4)
         elif k == "answer": D = max(3.2, LEAD + d + 1.0)
         else: D = max(3.5, LEAD + d + 1.0)
         tm = {"start": round(t, 3), "dur": round(D, 3), "voice_at": round(t + LEAD, 3),
@@ -63,10 +63,20 @@ def mix(silent, voices, timing, out):
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(total), out], check=True)
 
 
+def yks_days(spec):
+    import datetime
+    cfg = json.load(open(os.path.join(ROOT, "config.json")))
+    exam = datetime.date.fromisoformat(cfg.get("yks_date", "2027-06-19"))
+    pub = datetime.date.fromisoformat(spec.get("publish_date", datetime.date.today().isoformat()))
+    d = (exam - pub).days
+    return d if d > 0 else None
+
+
 def main():
     ep = os.path.abspath(sys.argv[1]); out = os.path.join(ep, "out"); os.makedirs(out, exist_ok=True)
     if os.path.exists(os.path.join(ep, "spec.py")): subprocess.run([sys.executable, os.path.join(ep, "spec.py")], check=True)
     spec = json.load(open(os.path.join(ep, "spec.json")))
+    if spec.get("countdown", True): spec["_yks_days"] = yks_days(spec)
     if "--preview" in sys.argv:
         tm = timing_for(spec, [None] * len(spec["scenes"]))
         render.render(json.loads(json.dumps(spec)), tm, preview=os.path.join(out, "preview.png")); print(os.path.join(out, "preview.png")); return

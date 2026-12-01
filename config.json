@@ -6,5 +6,15 @@
   "require_approval": true,
   "ai_label": true,
   "voice_tempo": 1.07,
-  "target_max_seconds": 45
+  "target_max_seconds": 45,
+  "yks_date": "2027-06-19",
+  "weekly_formats": {
+    "Mon": "kural",
+    "Tue": "kural",
+    "Wed": "hata",
+    "Thu": "kural",
+    "Fri": "zor",
+    "Sat": "kural",
+    "Sun": "kural"
+  }
 }

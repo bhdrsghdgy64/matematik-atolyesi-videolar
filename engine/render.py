@@ -14,6 +14,7 @@ COL = {
     "magenta": (1.0, 0.24, 0.6), "yellow": (1.0, 0.76, 0.2), "green": (0.24, 0.86, 0.52),
     "orange": (1.0, 0.55, 0.2), "purple": (0.66, 0.5, 1.0), "blue": (0.35, 0.55, 1.0),
     "dim": (0.35, 0.39, 0.52),
+    "red": (1.0, 0.3, 0.3),
 }
 DIAG_X, DIAG_Y = 40, 470  # diyagram alanı sol üst köşesi (1000x760)
 
@@ -196,6 +197,13 @@ def draw_item(x, it, pts, p, labels_done):
         x.set_source_rgba(*c(col, a * e)); x.set_line_width(4); x.stroke()
     elif typ == "text":
         Q = pt(pts, it["at"]); draw_text(x, it["text"], Q[0], Q[1], it.get("size", 36), col, e * a, it.get("bold", True))
+    elif typ == "mark":  # büyük ✓ (ok) / ✗ (wrong) işareti, daire içinde
+        Q = pt(pts, it["at"]); r = it.get("r", 46); ok = it.get("ok", True); colr = "green" if ok else (1.0, 0.3, 0.3)
+        x.new_path(); x.arc(Q[0], Q[1], r * (0.6 + 0.4 * e), 0, 2 * math.pi); x.set_source_rgba(*c(colr, 0.18 * a)); x.fill_preserve()
+        x.set_source_rgba(*c(colr, a)); x.set_line_width(5); x.stroke(); x.set_line_width(9)
+        if ok: x.move_to(Q[0] - r * .45, Q[1]); x.line_to(Q[0] - r * .1, Q[1] + r * .35); x.line_to(Q[0] + r * .5, Q[1] - r * .4)
+        else: x.move_to(Q[0] - r * .38, Q[1] - r * .38); x.line_to(Q[0] + r * .38, Q[1] + r * .38); x.move_to(Q[0] + r * .38, Q[1] - r * .38); x.line_to(Q[0] - r * .38, Q[1] + r * .38)
+        x.stroke()
     elif typ == "dot":
         Q = pt(pts, it["at"]); x.new_path(); x.arc(Q[0], Q[1], it.get("r", 9) * e, 0, 2 * math.pi); x.set_source_rgba(*c(col, a)); x.fill()
 
@@ -218,11 +226,12 @@ def header(x, sc, spec, a):
         X = 90 + i * (segw + 12); rounded(x, X, 222, segw, 7, 3.5)
         x.set_source_rgba(1, 1, 1, 0.13); x.fill()
         fill = 1.0 if i < idx - 1 or sc["kind"] in ("question", "answer", "outro") else (sc.get("_bar", 0) if i == idx - 1 else 0)
+        if sc["kind"] == "intro": fill = 0
         if fill > 0:
             rounded(x, X, 222, max(7, segw * fill), 7, 3.5); x.set_source_rgba(*c("yellow")); x.fill()
     if sc["kind"] in ("intro", "outro"): return
     badge = sc.get("badge", f"KURAL {idx}/{n}" if sc["kind"] == "rule" else "MİNİ SORU")
-    bc = "green" if sc["kind"] in ("question", "answer") else "yellow"
+    bc = sc.get("badge_color") or ("green" if sc["kind"] in ("question", "answer") else "yellow")
     col = COL[bc]
     pill(x, badge, 90, 300, 28, bc, a, fill=(col[0], col[1], col[2], 0.12), border=(col[0], col[1], col[2], 0.9), bold=True, padx=18, pady=10, align="left")
     font(x, 26); draw_text(x, spec["topic"].upper(), 990, 310, 26, "gray", a, align="right")
@@ -246,17 +255,30 @@ def draw_scene(x, sc, spec, t, D):
         x.move_to(540, 610); x.line_to(820, 1180); x.line_to(260, 1180); x.close_path(); x.set_line_width(3); x.stroke(); x.restore()
         draw_text(x, sc["hook"], 540, 760, 52, "white", e1 * fade)
         big = sc.get("big", "BU 5 KURALI"); acc = sc.get("accent", "5")
-        font(x, 112); parts = big.split(acc, 1)
+        parts = big.split(acc, 1)
         toks = [[parts[0], "white"], [acc, "yellow"], [parts[1] if len(parts) > 1 else "", "white"]]
-        x.save(); x.translate(0, (1 - e2) * 30); colored_line(x, toks, 900, 112, e2 * fade); x.restore()
-        btn = sc.get("button", "KAYDET"); font(x, 104); bw = text_w(x, btn) + 90
+        bs = 112
+        while bs > 60:
+            font(x, bs)
+            if sum(text_w(x, t_) for t_, _ in toks) <= 960: break
+            bs -= 4
+        x.save(); x.translate(0, (1 - e2) * 30); colored_line(x, toks, 900, bs, e2 * fade); x.restore()
+        btn = sc.get("button", "KAYDET"); btn_s = 104
+        while btn_s > 56:
+            font(x, btn_s)
+            if text_w(x, btn) <= 820: break
+            btn_s -= 4
+        bw = text_w(x, btn) + 90
         sc_ = 0.6 + 0.4 * e3 + 0.04 * math.sin(max(0, t - 1.3) * 5) * (1 if t > 1.3 else 0)
         x.save(); x.translate(540, 1030); x.rotate(math.radians(-3)); x.scale(sc_, sc_)
         for k, al in ((1.18, 0.05), (1.08, 0.09)):
             rounded(x, -bw / 2 * k, -78 * k, bw * k, 156 * k, 26 * k); x.set_source_rgba(*c("yellow", al * e3 * fade)); x.fill()
         rounded(x, -bw / 2, -78, bw, 156, 26); x.set_source_rgba(*c("yellow", e3 * fade)); x.fill()
-        draw_text(x, btn, 0, 38, 104, (0.07, 0.08, 0.15), e3 * fade); x.restore()
+        draw_text(x, btn, 0, btn_s * 0.36, btn_s, (0.07, 0.08, 0.15), e3 * fade); x.restore()
         pill(x, sc.get("sub", "TYT • AYT Geometri"), 540, 1200, 32, "white", e4 * fade * 0.9)
+        if spec.get("_yks_days"):
+            pill(x, f"YKS'ye {spec['_yks_days']} gün", 540, 1290, 34, "yellow", e4 * fade,
+                 fill=(1, 0.76, 0.2, 0.1), border=(1, 0.76, 0.2, 0.7), bold=True)
         return
     if kind == "outro":
         e1 = ease(t / 0.5)
@@ -276,6 +298,8 @@ def draw_scene(x, sc, spec, t, D):
                 x.move_to(X + 28, Y - 20); x.line_to(X + 28, Y + 4); x.move_to(X + 16, Y - 8); x.line_to(X + 40, Y - 8)
             x.stroke()
             draw_text(x, lab, X, Y + 130, 30, "white", ei * fade)
+        if spec.get("_yks_days"):
+            draw_text(x, f"YKS'ye {spec['_yks_days']} gün kaldı", 540, 700, 40, "yellow", e1 * fade)
         if sc.get("next"):
             pill(x, "Sıradaki video: " + sc["next"], 540, 1290, 30, "yellow", ease((t - 1.0) / 0.5) * fade,
                  fill=(1, 0.76, 0.2, 0.08), border=(1, 0.76, 0.2, 0.5))

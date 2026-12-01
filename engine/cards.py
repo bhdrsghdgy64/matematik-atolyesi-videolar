@@ -33,6 +33,7 @@ def footer(x, text=HANDLE):
 
 def make(ep):
     spec = json.load(open(os.path.join(ep, "spec.json"))); out = os.path.join(ep, "out", "cards"); os.makedirs(out, exist_ok=True)
+    import build; spec["_yks_days"] = build.yks_days(spec) if spec.get("countdown", True) else None
     for f in os.listdir(out): os.remove(os.path.join(out, f))
     n = 1
     intro = next(s for s in spec["scenes"] if s["kind"] == "intro")
@@ -41,7 +42,7 @@ def make(ep):
     R.draw_text(x, "Kaydır →", 540, 1410, 36, "yellow", 1.0); footer(x)
     save_jpg(s, f"{out}/{n:02d}.jpg", crop=(0, CROP_Y, 1080, 1350)); n += 1
     for sc in spec["scenes"]:
-        if sc["kind"] != "rule": continue
+        if sc["kind"] != "rule" or sc.get("card", True) is False: continue
         s = frame(spec, sc); x = cairo.Context(s); footer(x)
         save_jpg(s, f"{out}/{n:02d}.jpg", crop=(0, CROP_Y, 1080, 1350)); n += 1
     # son kart: soruya yönlendirme
