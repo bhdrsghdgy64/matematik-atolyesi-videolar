@@ -19,5 +19,25 @@
   "carousel_buffer_post_id": "6b0edd4bc4b03d54f5fddd8e",
   "hook_style": "soru",
   "duration": 69.2
+ },
+ "002-on-bir-ile-carpma": {
+  "value": 836,
+  "accept": [
+   "836",
+   "sekiz yüz otuz altı",
+   "sekizyüzotuzaltı"
+  ],
+  "solution": "7 + 6 = 13 → 3 ortaya, 1 elde: 7 + 1 = 8 → 836 (76 × 11 = 760 + 76 = 836)",
+  "format": "hile",
+  "posts": {},
+  "buffer_post_ids": {
+   "instagram": "6b10077ad81ea3f70eb95f76",
+   "youtube": "6b100768ea64aeeb7a28e343",
+   "tiktok": "6b100769d81ea3f70eb954a2"
+  },
+  "published": "2026-12-02",
+  "carousel_buffer_post_id": "6b10077ad81ea3f70eb95fbf",
+  "hook_style": "okul",
+  "duration": 32.7
  }
 }
