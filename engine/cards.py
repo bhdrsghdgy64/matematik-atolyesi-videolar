@@ -38,8 +38,9 @@ def make(ep):
     n = 1
     intro = next(s for s in spec["scenes"] if s["kind"] == "intro")
     s = frame(spec, intro); x = cairo.Context(s)
-    R.draw_text(x, spec["topic"], 540, 1330, 44, "white", 0.95)
-    R.draw_text(x, "Kaydır →", 540, 1410, 36, "yellow", 1.0); footer(x)
+    ty = 1390 if spec.get("_yks_days") else 1330  # YKS sayacı hapı (y=1290) ile çakışmasın
+    R.draw_text(x, spec["topic"], 540, ty, 44, "white", 0.95)
+    R.draw_text(x, "Kaydır →", 540, ty + 70, 36, "yellow", 1.0); footer(x)
     save_jpg(s, f"{out}/{n:02d}.jpg", crop=(0, CROP_Y, 1080, 1350)); n += 1
     for sc in spec["scenes"]:
         if sc["kind"] != "rule" or sc.get("card", True) is False: continue
@@ -59,11 +60,11 @@ def make(ep):
     fr = frame(spec, rule1); x.save(); x.translate(980, -260); x.scale(0.78, 0.78)
     m = cairo.RadialGradient(540, 900, 250, 540, 900, 560); m.add_color_stop_rgba(0, 0, 0, 0, 1); m.add_color_stop_rgba(1, 0, 0, 0, 0)
     x.rectangle(0, 470, 1080, 900); x.clip(); x.set_source_surface(fr, 0, 0); x.mask(m); x.restore()
-    R.draw_text(x, spec["topic"].upper(), 90, 330, 96, "white", align="left")
+    R.draw_text(x, R.tr_upper(spec["topic"]), 90, 330, 96, "white", align="left")
     R.colored_line(x, [["5 KURAL", "yellow"]], 0, 10)  # font ayarı için
-    R.draw_text(x, "5 KURAL", 90, 470, 150, "yellow", align="left")
-    R.draw_text(x, "+ MİNİ SORU", 90, 590, 80, "white", align="left")
-    R.pill(x, "TYT • AYT Geometri", 90, 720, 40, "white", 1.0, align="left")
+    R.draw_text(x, spec.get("cover_big", "5 KURAL"), 90, 470, 150, "yellow", align="left")
+    R.draw_text(x, spec.get("cover_sub", "+ MİNİ SORU"), 90, 590, 80, "white", align="left")
+    R.pill(x, spec.get("cover_pill", "TYT • AYT Geometri"), 90, 720, 40, "white", 1.0, align="left")
     save_jpg(cov, os.path.join(ep, "out", "cover_youtube.jpg"), size=(1280, 720))
     print(json.dumps({"cards": sorted(os.listdir(out)), "cover": "out/cover_youtube.jpg"}))
 

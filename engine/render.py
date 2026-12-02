@@ -241,6 +241,11 @@ def item_steps(items):
 
 
 # ---------------------------------------------------------------- sahneler
+def tr_upper(s):
+    """Türkçe büyük harf: i → İ, ı → I."""
+    return s.replace("i", "İ").replace("ı", "I").upper()
+
+
 def header(x, sc, spec, a):
     n = spec.get("rule_count", 5); idx = sc.get("rule_index", 0)
     segw = (900 - 12 * (n - 1)) / n
@@ -256,7 +261,7 @@ def header(x, sc, spec, a):
     bc = sc.get("badge_color") or ("green" if sc["kind"] in ("question", "answer") else "yellow")
     col = COL[bc]
     pill(x, badge, 90, 300, 28, bc, a, fill=(col[0], col[1], col[2], 0.12), border=(col[0], col[1], col[2], 0.9), bold=True, padx=18, pady=10, align="left")
-    font(x, 26); draw_text(x, spec["topic"].upper(), 990, 310, 26, "gray", a, align="right")
+    font(x, 26); draw_text(x, tr_upper(spec["topic"]), 990, 310, 26, "gray", a, align="right")
 
 
 def scene_title(x, sc, a):

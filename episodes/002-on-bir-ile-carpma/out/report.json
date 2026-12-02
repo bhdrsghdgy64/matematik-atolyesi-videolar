@@ -1,0 +1,42 @@
+{
+ "duration": 32.719,
+ "min_clarity": 0.926,
+ "scenes": [
+  {
+   "say": "Bunu okulda öğretmediler! On birle çarpmanın hilesi.",
+   "heard": "Bunu okulda öğretmediler. 11 ile çarpmanın hilesi.",
+   "clarity": 0.989,
+   "voice_similarity": 0.836
+  },
+  {
+   "say": "Rakamları topla, ortaya yaz: iki yüz elli üç!",
+   "heard": "Rakamları topla. Ortaya yaz 253.",
+   "clarity": 1.0,
+   "voice_similarity": 0.811
+  },
+  {
+   "say": "Toplam iki basamaklıysa, biri soldakine ekle: sekiz yüz elli sekiz!",
+   "heard": "Toplam 2 basamaklı ise 1 soldakine ekle 858.",
+   "clarity": 0.954,
+   "voice_similarity": 0.789
+  },
+  {
+   "say": "Neden mi? Çünkü on bir, on artı birdir.",
+   "heard": "Neden mi? Çünkü 11, 10 + 1'dir.",
+   "clarity": 0.926,
+   "voice_similarity": 0.82
+  },
+  {
+   "say": "Sıra sende! Yetmiş altı çarpı on bir kaç? Yorumlara yaz!",
+   "heard": "Sıra sende 76 çarpı 11 kaç yorumlara yaz.",
+   "clarity": 1.0,
+   "voice_similarity": 0.847
+  },
+  {
+   "say": "Kaydet, paylaş, takip et!",
+   "heard": "Kaydet, Paylaş, Takip et.",
+   "clarity": 1.0,
+   "voice_similarity": 0.807
+  }
+ ]
+}

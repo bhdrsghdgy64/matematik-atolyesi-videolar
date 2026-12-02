@@ -1,0 +1,342 @@
+{
+ "topic": "11 ile Çarpma Hilesi",
+ "rule_count": 3,
+ "format": "hile",
+ "publish_date": "2026-12-02",
+ "caption": "11 ile çarpmanın 3 saniyelik hilesi 🤯 Bunu okulda öğretmediler!\n\nRakamları topla, ortaya yaz; toplam 10 ya da fazlaysa 1'i soldakine ekle. Kaydet, sınavda işlem süresi kazan 📌\n\nSıra sende: 76 × 11 kaç? Cevabını yorumlara yaz, doğru bilenleri tebrik edeceğiz!",
+ "hashtags": [
+  "#matematik",
+  "#geometri",
+  "#yks",
+  "#tyt",
+  "#ayt",
+  "#kpss",
+  "#lgs",
+  "#reels",
+  "#keşfet",
+  "#hızlıhesap",
+  "#matematikhileleri"
+ ],
+ "cover_big": "3 SANİYEDE",
+ "cover_sub": "hızlı hesap hilesi",
+ "cover_pill": "TYT • KPSS • LGS",
+ "scenes": [
+  {
+   "kind": "intro",
+   "hook": "Bunu okulda öğretmediler!",
+   "big": "11 İLE ÇARPMA",
+   "accent": "11",
+   "button": "3 SANİYEDE",
+   "sub": "TYT • KPSS • LGS",
+   "hook_style": "okul",
+   "say": "Bunu okulda öğretmediler! On birle çarpmanın hilesi.",
+   "sub_text": "Bunu okulda öğretmediler! 11 ile çarpmanın hilesi."
+  },
+  {
+   "kind": "rule",
+   "rule_index": 1,
+   "badge": "HİLE 1/3",
+   "title": "Rakamları topla, ortaya yaz",
+   "points": {},
+   "items": [
+    {
+     "type": "text",
+     "at": [
+      500,
+      110
+     ],
+     "text": "23 × 11",
+     "size": 96,
+     "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      350,
+      340
+     ],
+     "text": "2",
+     "size": 150,
+     "color": "cyan"
+    },
+    {
+     "type": "text",
+     "at": [
+      650,
+      340
+     ],
+     "text": "3",
+     "size": 150,
+     "color": "cyan",
+     "step": 1
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      500
+     ],
+     "text": "2 + 3 = 5",
+     "size": 64,
+     "color": "yellow"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      340
+     ],
+     "text": "5",
+     "size": 150,
+     "color": "yellow"
+    }
+   ],
+   "formula": [
+    [
+     "23 × 11 = ",
+     "white"
+    ],
+    [
+     "2",
+     "cyan"
+    ],
+    [
+     "5",
+     "yellow"
+    ],
+    [
+     "3",
+     "cyan"
+    ]
+   ],
+   "formula_size": 90,
+   "note": "Uçlar aynı kalır, ortaya toplam gelir",
+   "say": "Rakamları topla, ortaya yaz: iki yüz elli üç!",
+   "sub_text": "Rakamları topla, ortaya yaz: 253!"
+  },
+  {
+   "kind": "rule",
+   "rule_index": 2,
+   "badge": "HİLE 2/3",
+   "title": "Toplam 10 veya fazlaysa",
+   "points": {},
+   "items": [
+    {
+     "type": "text",
+     "at": [
+      500,
+      110
+     ],
+     "text": "78 × 11",
+     "size": 96,
+     "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      350,
+      340
+     ],
+     "text": "7",
+     "size": 150,
+     "color": "cyan"
+    },
+    {
+     "type": "text",
+     "at": [
+      650,
+      340
+     ],
+     "text": "8",
+     "size": 150,
+     "color": "cyan",
+     "step": 1
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      500
+     ],
+     "text": "7 + 8 = 15",
+     "size": 64,
+     "color": "yellow"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      340
+     ],
+     "text": "5",
+     "size": 150,
+     "color": "yellow"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      640
+     ],
+     "text": "1 elde → 7 + 1 = 8",
+     "size": 56,
+     "color": "magenta"
+    },
+    {
+     "type": "text",
+     "at": [
+      350,
+      190
+     ],
+     "text": "+1",
+     "size": 60,
+     "color": "magenta",
+     "step": 5
+    }
+   ],
+   "formula": [
+    [
+     "78 × 11 = ",
+     "white"
+    ],
+    [
+     "8",
+     "magenta"
+    ],
+    [
+     "5",
+     "yellow"
+    ],
+    [
+     "8",
+     "cyan"
+    ]
+   ],
+   "formula_size": 90,
+   "note": "Elde olan 1'i soldaki rakama ekle",
+   "say": "Toplam iki basamaklıysa, biri soldakine ekle: sekiz yüz elli sekiz!",
+   "sub_text": "Toplam iki basamaklıysa, 1'i soldakine ekle: 858!"
+  },
+  {
+   "kind": "rule",
+   "rule_index": 3,
+   "badge": "NEDEN?",
+   "title": "Çünkü 11 = 10 + 1",
+   "points": {},
+   "items": [
+    {
+     "type": "text",
+     "at": [
+      500,
+      130
+     ],
+     "text": "23 × 10 = 230",
+     "size": 76,
+     "color": "cyan"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      270
+     ],
+     "text": "23 × 1  =   23",
+     "size": 76,
+     "color": "magenta"
+    },
+    {
+     "type": "seg",
+     "from": [
+      240,
+      320
+     ],
+     "to": [
+      760,
+      320
+     ],
+     "color": "white",
+     "width": 4
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      430
+     ],
+     "text": "230 + 23 = 253",
+     "size": 76,
+     "color": "yellow"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      580
+     ],
+     "text": "2 | 2+3 | 3",
+     "size": 60,
+     "color": "white"
+    }
+   ],
+   "formula": [
+    [
+     "23 × 11 = ",
+     "white"
+    ],
+    [
+     "230",
+     "cyan"
+    ],
+    [
+     " + ",
+     "white"
+    ],
+    [
+     "23",
+     "magenta"
+    ]
+   ],
+   "formula_size": 80,
+   "note": "Bu hile iki basamaklı sayılar içindir",
+   "say": "Neden mi? Çünkü on bir, on artı birdir.",
+   "sub_text": "Neden mi? Çünkü 11, 10 artı 1'dir."
+  },
+  {
+   "kind": "question",
+   "badge": "SEN DENE",
+   "title": "Sıra sende!",
+   "subtitle": "Hileyi kullan, kaç saniyede buldun?",
+   "countdown": false,
+   "points": {},
+   "items": [
+    {
+     "type": "text",
+     "at": [
+      500,
+      330
+     ],
+     "text": "76 × 11 = ?",
+     "size": 130,
+     "color": "white"
+    }
+   ],
+   "note": "Cevabını yorumlara yaz!",
+   "say": "Sıra sende! Yetmiş altı çarpı on bir kaç? Yorumlara yaz!",
+   "sub_text": "Sıra sende! 76 × 11 kaç? Yorumlara yaz!"
+  },
+  {
+   "kind": "outro",
+   "next": "Sezgiye ters bir gerçek",
+   "say": "Kaydet, paylaş, takip et!"
+  }
+ ],
+ "answer": {
+  "value": 836,
+  "accept": [
+   "836",
+   "sekiz yüz otuz altı",
+   "sekizyüzotuzaltı"
+  ],
+  "solution": "7 + 6 = 13 → 3 ortaya, 1 elde: 7 + 1 = 8 → 836 (76 × 11 = 760 + 76 = 836)"
+ }
+}
