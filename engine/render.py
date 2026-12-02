@@ -17,6 +17,23 @@ COL = {
     "red": (1.0, 0.3, 0.3),
 }
 DIAG_X, DIAG_Y = 40, 470  # diyagram alanı sol üst köşesi (1000x760)
+THEME = {"name": "dark", "ink": (1, 1, 1)}
+DARK_COL = dict(COL)
+LIGHT_COL = {
+    "white": (0.07, 0.09, 0.2), "gray": (0.42, 0.45, 0.55), "cyan": (0.0, 0.45, 0.8), "magenta": (0.85, 0.12, 0.45),
+    "yellow": (0.93, 0.58, 0.0), "green": (0.05, 0.6, 0.3), "orange": (0.9, 0.4, 0.05), "purple": (0.45, 0.3, 0.85),
+    "blue": (0.15, 0.35, 0.85), "dim": (0.6, 0.63, 0.7), "red": (0.85, 0.15, 0.15),
+}
+
+
+def set_theme(name):
+    """'dark' (lacivert) veya 'light' (beyaz). Renk adları temaya göre karşılık bulur."""
+    COL.clear(); COL.update(LIGHT_COL if name == "light" else DARK_COL)
+    THEME["name"] = name; THEME["ink"] = COL["white"]
+
+
+def ink(a):
+    r, g, b = THEME["ink"]; return (r, g, b, a)
 
 
 def c(name, a=1.0):
@@ -31,6 +48,15 @@ def ease(t):
 # ---------------------------------------------------------------- arka plan
 def make_background():
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); x = cairo.Context(s)
+    if THEME["name"] == "light":
+        g = cairo.RadialGradient(540, 760, 50, 540, 900, 1300)
+        g.add_color_stop_rgb(0, 1, 1, 1); g.add_color_stop_rgb(1, 0.95, 0.96, 0.98); x.set_source(g); x.paint()
+        x.set_line_width(1.2)
+        for gx in range(0, W, 60):
+            x.set_source_rgba(0.1, 0.2, 0.5, 0.06); x.move_to(gx + 0.5, 0); x.line_to(gx + 0.5, H); x.stroke()
+        for gy in range(0, H, 60):
+            x.set_source_rgba(0.1, 0.2, 0.5, 0.06); x.move_to(0, gy + 0.5); x.line_to(W, gy + 0.5); x.stroke()
+        return s
     g = cairo.RadialGradient(540, 760, 50, 540, 900, 1250)
     g.add_color_stop_rgb(0, 0.08, 0.13, 0.31); g.add_color_stop_rgb(0.55, 0.04, 0.07, 0.17); g.add_color_stop_rgb(1, 0.02, 0.03, 0.08)
     x.set_source(g); x.paint()
@@ -102,7 +128,14 @@ def rounded(x, X, Y, w, h, r):
     x.arc(X + r, Y + h - r, r, math.pi / 2, math.pi); x.arc(X + r, Y + r, r, math.pi, 1.5 * math.pi); x.close_path()
 
 
-def pill(x, s, cx, cy, size=32, color="white", a=1.0, fill=(1, 1, 1, 0.07), border=(1, 1, 1, 0.16), bold=False, padx=26, pady=14, align="center"):
+def pill(x, s, cx, cy, size=32, color="white", a=1.0, fill=None, border=None, bold=False, padx=26, pady=14, align="center"):
+    lt = THEME["name"] == "light"
+    if fill is None: fill = (0.07, 0.09, 0.2, 0.05) if lt else (1, 1, 1, 0.07)
+    elif lt and fill[:3] == (1, 1, 1): fill = (0.07, 0.09, 0.2, fill[3] * 0.7)
+    if border is None: border = (0.07, 0.09, 0.2, 0.18) if lt else (1, 1, 1, 0.16)
+    elif lt and border[:3] == (1, 1, 1): border = (0.07, 0.09, 0.2, border[3])
+    if lt and fill[:3] == (1, 0.76, 0.2): fill = (0.93, 0.58, 0.0, fill[3] + 0.04)
+    if lt and border[:3] == (1, 0.76, 0.2): border = (0.93, 0.58, 0.0, border[3])
     font(x, size, bold); w = text_w(x, s); h = size + pady * 2
     X = cx - (w + 2 * padx) / 2 if align == "center" else cx
     rounded(x, X, cy - h / 2, w + 2 * padx, h, h / 2)
@@ -157,7 +190,7 @@ def draw_item(x, it, pts, p, labels_done):
     elif typ == "points":
         for name in it.get("names", list(pts.keys())):
             Q = pt(pts, name); r = 8 * e
-            x.new_path(); x.arc(Q[0], Q[1], r, 0, 2 * math.pi); x.set_source_rgba(1, 1, 1, a); x.fill()
+            x.new_path(); x.arc(Q[0], Q[1], r, 0, 2 * math.pi); x.set_source_rgba(*ink(a)); x.fill()
             if it.get("labels", True):
                 off = it.get("off", {}).get(name, [0, -34])
                 if off is not None:
@@ -251,7 +284,7 @@ def header(x, sc, spec, a):
     segw = (900 - 12 * (n - 1)) / n
     for i in range(n):
         X = 90 + i * (segw + 12); rounded(x, X, 222, segw, 7, 3.5)
-        x.set_source_rgba(1, 1, 1, 0.13); x.fill()
+        x.set_source_rgba(*ink(0.13)); x.fill()
         fill = 1.0 if i < idx - 1 or sc["kind"] in ("question", "answer", "outro") else (sc.get("_bar", 0) if i == idx - 1 else 0)
         if sc["kind"] == "intro": fill = 0
         if fill > 0:
@@ -278,7 +311,7 @@ def draw_scene(x, sc, spec, t, D):
     header(x, sc, spec, fade)
     if kind == "intro":
         e1, e2, e3, e4 = (ease((t - d) / 0.5) for d in (0.0, 0.35, 0.7, 1.0))
-        x.save(); x.new_path(); x.set_source_rgba(0.45, 0.45, 1, 0.25 * fade)
+        x.save(); x.new_path(); x.set_source_rgba(*((0.2, 0.3, 0.8, 0.18 * fade) if THEME['name'] == 'light' else (0.45, 0.45, 1, 0.25 * fade)))
         x.move_to(540, 610); x.line_to(820, 1180); x.line_to(260, 1180); x.close_path(); x.set_line_width(3); x.stroke(); x.restore()
         draw_text(x, sc["hook"], 540, 760, 52, "white", e1 * fade)
         big = sc.get("big", "BU 5 KURALI"); acc = sc.get("accent", "5")
@@ -301,7 +334,7 @@ def draw_scene(x, sc, spec, t, D):
         for k, al in ((1.18, 0.05), (1.08, 0.09)):
             rounded(x, -bw / 2 * k, -78 * k, bw * k, 156 * k, 26 * k); x.set_source_rgba(*c("yellow", al * e3 * fade)); x.fill()
         rounded(x, -bw / 2, -78, bw, 156, 26); x.set_source_rgba(*c("yellow", e3 * fade)); x.fill()
-        draw_text(x, btn, 0, btn_s * 0.36, btn_s, (0.07, 0.08, 0.15), e3 * fade); x.restore()
+        draw_text(x, btn, 0, btn_s * 0.36, btn_s, (0.07, 0.08, 0.15) if THEME['name'] == 'dark' else (1, 1, 1), e3 * fade); x.restore()
         pill(x, sc.get("sub", "TYT • AYT Geometri"), 540, 1200, 32, "white", e4 * fade * 0.9)
         if spec.get("_yks_days"):
             pill(x, f"YKS'ye {spec['_yks_days']} gün", 540, 1290, 34, "yellow", e4 * fade,
@@ -375,7 +408,7 @@ def draw_scene(x, sc, spec, t, D):
             n = min(3, int(math.ceil(left / ((D - 0.3 - cd0) / 3))))
             frac = (left % ((D - 0.3 - cd0) / 3)) / ((D - 0.3 - cd0) / 3)
             cy = fy - 20 if not sc.get("options") else sc.get("options_y", 1290) + off - 115
-            x.new_path(); x.arc(540, cy, 46, 0, 2 * math.pi); x.set_source_rgba(1, 1, 1, 0.12 * fade); x.set_line_width(6); x.stroke()
+            x.new_path(); x.arc(540, cy, 46, 0, 2 * math.pi); x.set_source_rgba(*ink(0.12 * fade)); x.set_line_width(6); x.stroke()
             x.new_path(); x.arc(540, cy, 46, -math.pi / 2, -math.pi / 2 + 2 * math.pi * frac); x.set_source_rgba(*c("yellow", fade)); x.stroke()
             draw_text(x, str(n), 540, cy + 17, 48, "white", fade)
 
@@ -403,6 +436,7 @@ def draw_subs(x, sc, t):
 
 
 def render(spec, timing, out=None, preview=None):
+    set_theme(spec.get("theme", "dark"))
     bg = make_background(); scenes = spec["scenes"]
     for sc, tm in zip(scenes, timing["scenes"]):
         sc["_anim_end"] = tm.get("anim_end", max(1.6, tm["dur"] * 0.55))

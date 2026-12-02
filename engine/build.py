@@ -83,6 +83,7 @@ def main():
     if os.path.exists(os.path.join(ep, "spec.py")): subprocess.run([sys.executable, os.path.join(ep, "spec.py")], check=True)
     spec = json.load(open(os.path.join(ep, "spec.json")))
     if spec.get("countdown", True): spec["_yks_days"] = yks_days(spec)
+    spec.setdefault("theme", json.load(open(os.path.join(ROOT, "config.json"))).get("theme", "dark"))
     if "--preview" in sys.argv:
         tm = timing_for(spec, [None] * len(spec["scenes"]))
         render.render(json.loads(json.dumps(spec)), tm, preview=os.path.join(out, "preview.png")); print(os.path.join(out, "preview.png")); return

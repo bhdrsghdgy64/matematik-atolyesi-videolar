@@ -16,5 +16,6 @@
     "Fri": "hiz",
     "Sat": "gunluk",
     "Sun": "kural"
-  }
+  },
+  "theme": "light"
 }

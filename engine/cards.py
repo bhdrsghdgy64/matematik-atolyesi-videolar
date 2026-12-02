@@ -11,7 +11,7 @@ CROP_Y = 165  # 1920'lik kareden 1350'lik bölüm
 
 
 def frame(spec, sc, t=None, D=6.0):
-    bg = R.make_background(); s = cairo.ImageSurface(cairo.FORMAT_ARGB32, R.W, R.H); x = cairo.Context(s)
+    R.set_theme(spec.get("theme", "dark")); bg = R.make_background(); s = cairo.ImageSurface(cairo.FORMAT_ARGB32, R.W, R.H); x = cairo.Context(s)
     x.set_source_surface(bg); x.paint()
     sc = dict(sc); sc["_anim_end"] = 1.0; sc["countdown"] = False
     R.draw_scene(x, sc, spec, D - 0.35 if t is None else t, D)
@@ -34,6 +34,7 @@ def footer(x, text=HANDLE):
 def make(ep):
     spec = json.load(open(os.path.join(ep, "spec.json"))); out = os.path.join(ep, "out", "cards"); os.makedirs(out, exist_ok=True)
     import build; spec["_yks_days"] = build.yks_days(spec) if spec.get("countdown", True) else None
+    spec.setdefault("theme", json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))).get("theme", "dark"))
     for f in os.listdir(out): os.remove(os.path.join(out, f))
     n = 1
     intro = next(s for s in spec["scenes"] if s["kind"] == "intro")
