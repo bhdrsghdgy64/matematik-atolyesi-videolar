@@ -45,6 +45,30 @@ def ease(t):
     t = max(0.0, min(1.0, t)); return 1 - (1 - t) ** 3
 
 
+MOTION = {"on": False}  # spec["motion"] (varsayılan config.json "motion") ile açılır
+
+
+def back_out(t, k=2.2):
+    """Hafif taşmalı (zıplayan) yumuşatma: 0→1, arada ~1.1'e çıkar."""
+    t = max(0.0, min(1.0, t)); c3 = k + 1; return 1 + c3 * (t - 1) ** 3 + k * (t - 1) ** 2
+
+
+import random as _random
+_FLOAT = []
+
+
+def draw_floaters(x, T):
+    """Arka planda yavaşça yükselen soluk matematik sembolleri (sahne geçişlerinde kesintisiz)."""
+    if not _FLOAT:
+        r = _random.Random(7)
+        for _ in range(16):
+            _FLOAT.append((r.uniform(40, W - 40), r.uniform(0, H + 200), r.uniform(18, 42), r.choice("π√∑Δ∞%÷×=²∠"),
+                           r.uniform(46, 110), r.uniform(0, 6.28)))
+    for X0, Y0, sp, sym, size, ph in _FLOAT:
+        y = (Y0 - sp * T) % (H + 200) - 100; xx = X0 + 18 * math.sin(T * 0.6 + ph)
+        draw_text(x, sym, xx, y, size, "gray", 0.10 if THEME["name"] == "light" else 0.07)
+
+
 # ---------------------------------------------------------------- arka plan
 def make_background():
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); x = cairo.Context(s)
@@ -284,7 +308,13 @@ def draw_item(x, it, pts, p, labels_done):
             x.move_to(Cn[0] - nrm[0] * 14, Cn[1] - nrm[1] * 14); x.line_to(Cn[0] + nrm[0] * 14, Cn[1] + nrm[1] * 14)
         x.set_source_rgba(*c(col, a * e)); x.set_line_width(4); x.stroke()
     elif typ == "text":
-        Q = pt(pts, it["at"]); draw_text(x, it["text"], Q[0], Q[1], it.get("size", 36), col, e * a, it.get("bold", True))
+        Q = pt(pts, it["at"]); sz = it.get("size", 36)
+        if MOTION["on"] and p < 1:
+            k = 0.55 + 0.45 * back_out(p / 0.8); ay = Q[1] - sz * 0.35
+            x.save(); x.translate(Q[0], ay); x.scale(k, k); x.translate(-Q[0], -ay)
+            draw_text(x, it["text"], Q[0], Q[1], sz, col, min(1, p * 2.5) * a, it.get("bold", True)); x.restore()
+        else:
+            draw_text(x, it["text"], Q[0], Q[1], sz, col, e * a, it.get("bold", True))
     elif typ == "mark":  # büyük ✓ (ok) / ✗ (wrong) işareti, daire içinde
         Q = pt(pts, it["at"]); r = it.get("r", 46); ok = it.get("ok", True); colr = "green" if ok else (1.0, 0.3, 0.3)
         x.new_path(); x.arc(Q[0], Q[1], r * (0.6 + 0.4 * e), 0, 2 * math.pi); x.set_source_rgba(*c(colr, 0.18 * a)); x.fill_preserve()
@@ -445,7 +475,17 @@ def draw_scene(x, sc, spec, t, D):
     fy = sc.get("formula_y", 1310) + off
     if sc.get("formula"):
         ef = ease((t - (win1 if kind != "answer" else 0.3)) / 0.45)
-        x.save(); x.translate(0, (1 - ef) * 20); colored_line(x, sc["formula"], fy, sc.get("formula_size", 78), ef * fade); x.restore()
+        if MOTION["on"]:
+            fs = sc.get("formula_size", 78); font(x, fs); tw = sum(text_w(x, t_) for t_, _ in sc["formula"])
+            em = ease((t - win1 - 0.25) / 0.45)
+            if em > 0:
+                rounded(x, 540 - tw / 2 - 24, fy - fs * 0.55, (tw + 48) * em, fs * 0.85, 14)
+                x.set_source_rgba(*c("yellow", 0.22 * fade)); x.fill()
+            k = 0.6 + 0.4 * back_out((t - win1) / 0.45); cy_ = fy - fs * 0.35
+            x.save(); x.translate(540, cy_); x.scale(k, k); x.translate(-540, -cy_)
+            colored_line(x, sc["formula"], fy, fs, min(1, max(0, (t - win1) / 0.18)) * fade); x.restore()
+        else:
+            x.save(); x.translate(0, (1 - ef) * 20); colored_line(x, sc["formula"], fy, sc.get("formula_size", 78), ef * fade); x.restore()
     if sc.get("note"):
         en = ease((t - (win1 if kind != "answer" else 0.3) - 0.35) / 0.45)
         ny = fy + 85
@@ -485,18 +525,34 @@ def draw_subs(x, sc, t):
         if t < words[0][0] or t > words[-1][1] + 0.4: return
         cur = max(i for i, w in enumerate(words) if w[0] <= t)
     g = words[cur][3]; grp = [w for w in words if w[3] == g]
-    font(x, 54); toks = []
-    for w in grp: toks.append([w[2], "yellow" if w is words[cur] else "white"]); toks.append([" ", "white"])
+    fs = 60 if MOTION["on"] else 54; font(x, fs); toks = []
+    WHITE, YEL = (1, 1, 1), (1.0, 0.8, 0.15)   # altyazı kutusu her temada koyu: yazı her zaman açık renk
+    for w in grp: toks.append([w[2], YEL if w is words[cur] else WHITE]); toks.append([" ", WHITE])
     toks = toks[:-1]; total = sum(text_w(x, t_) for t_, _ in toks)
-    rounded(x, 540 - total / 2 - 28, SUB_Y - 54, total + 56, 82, 22); x.set_source_rgba(0.02, 0.03, 0.09, 0.72); x.fill()
+    x.save()
+    if MOTION["on"]:
+        k = 0.8 + 0.2 * back_out((t - grp[0][0]) / 0.22); x.translate(540, SUB_Y - 14); x.scale(k, k); x.translate(-540, -(SUB_Y - 14))
+    rounded(x, 540 - total / 2 - 28, SUB_Y - fs, total + 56, fs + 30, 22); x.set_source_rgba(0.02, 0.03, 0.09, 0.82); x.fill()
     sx = 540 - total / 2
     for t_, col in toks:
         w_ = text_w(x, t_); x.new_path()
-        x.set_source_rgba(*c(col, 1.0)); x.move_to(sx, SUB_Y); show(x, t_); x.new_path(); sx += w_
+        x.set_source_rgba(*col, 1.0); x.move_to(sx, SUB_Y); show(x, t_); x.new_path(); sx += w_
+    x.restore()
+
+
+def camera(x, sc, t, D):
+    """Yavaş yakınlaşma + formül anında kısa 'punch' + sahne giriş/çıkışında yatay kayma."""
+    zoom = 1 + 0.03 * min(1, t / max(D, 0.1))
+    fa = sc.get("_anim_end", 99)
+    if sc["kind"] in ("rule", "question") and fa <= t <= fa + 0.35: zoom += 0.035 * math.sin(math.pi * (t - fa) / 0.35)
+    tx = 0.0
+    if t < 0.3: tx = (1 - ease(t / 0.3)) * 160
+    elif t > D - 0.22: tx = -ease((t - (D - 0.22)) / 0.22) * 160
+    x.translate(540 + tx, 960); x.scale(zoom, zoom); x.translate(-540, -960)
 
 
 def render(spec, timing, out=None, preview=None):
-    set_theme(spec.get("theme", "dark"))
+    set_theme(spec.get("theme", "dark")); MOTION["on"] = bool(spec.get("motion", False))
     bg = make_background(); scenes = spec["scenes"]
     for sc, tm in zip(scenes, timing["scenes"]):
         sc["_anim_end"] = tm.get("anim_end", max(1.6, tm["dur"] * 0.55))
@@ -515,7 +571,12 @@ def render(spec, timing, out=None, preview=None):
     for sc, tm in zip(scenes, timing["scenes"]):
         nf = int(round(tm["dur"] * FPS))
         for f in range(nf):
-            x.set_source_surface(bg); x.paint(); draw_scene(x, sc, spec, f / FPS, tm["dur"]); draw_subs(x, sc, f / FPS)
+            t = f / FPS; x.set_source_surface(bg); x.paint()
+            if MOTION["on"]:
+                draw_floaters(x, tm["start"] + t); x.save(); camera(x, sc, t, tm["dur"])
+                draw_scene(x, sc, spec, t, tm["dur"]); x.restore()
+            else: draw_scene(x, sc, spec, t, tm["dur"])
+            draw_subs(x, sc, t)
             surf.flush(); ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close(); ff.wait()
     if ff.returncode: raise SystemExit("ffmpeg hata verdi")

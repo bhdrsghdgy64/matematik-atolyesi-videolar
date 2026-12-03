@@ -15,6 +15,23 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
 - Onay: **her video yayından önce kullanıcı onayı gerekir** (kullanıcı aksini söyleyene kadar).
 - Ayarlar: `config.json` (ses motoru, yapay zekâ etiketi vb.)
 
+## Tarz: ses, hareket, anlatım (kullanıcı isteği, 3 Aralık'tan itibaren — bütün formatlarda geçerli)
+- **Ses:** ElevenLabs. `ELEVENLABS_API_KEY` ve `ELEVENLABS_VOICE_ID` ortam değişkenleri tanımlıysa `build.py` otomatik
+  ElevenLabs kullanır (anahtar ASLA depoya yazılmaz; depo herkese açık). Tanımlı değilse Chatterbox'a düşer — bu durumda
+  kullanıcıya onay mesajında "ElevenLabs anahtarı bulunamadı, eski sesle üretildi" diye açıkça yaz.
+  ElevenLabs'e erişim hatası (403/bağlantı) olursa kullanıcıya Ayarlar → Yetenekler'de `api.elevenlabs.io` iznini sor.
+- **Hareket:** `config.json` → `"motion": true` (yazılar zıplayarak gelir, kamera yavaş yakınlaşır, formül anında "punch",
+  sahneler kayarak geçer, arka planda süzülen semboller, whoosh/pop/ding ses efektleri). Kapatma — yalnızca kullanıcı isterse.
+  Diyagramda her 2-3 saniyede bir yeni şey belirmeli; uzun süre sabit duran ekran olmasın (öğeleri `step` veya `t0/t1` ile yay).
+- **Anlatım:**
+  1. **Kanca = izleyiciye soru ya da yaygın yanlış inanç** ("…sonuç sonsuz olur, değil mi?", "Herkes C diyor ama…"). Konu adıyla başlama.
+  2. **İkinci sahne kancayı kırar** ("Hayır!", "Yanlış!") ve **gündelik bir benzetme** kullanır (çikolata, pizza, para, telefon şarjı…).
+  3. **"Sen" dili**, kısa cümleler, ünlem; ders anlatır gibi değil arkadaşına anlatır gibi.
+  4. **Sonucu ayrı bir "açıklama" anında ver** (badge `SONUÇ`), öncesinde merak bırak ("Peki sende ne birikti?").
+  5. Varsa **TYT/AYT bağlantısı** tek sahnede ("Sınavda bu formülle 5 saniyede bulursun").
+  6. **Çıkış merak bırakır** ("Takip et, yarın beş saniyelik test var!") — yarının formatına göre.
+  7. Emoji başlıklarda/ekran yazısında kullanma (font çizemiyor); yalnızca açıklama metninde.
+
 ## Adımlar
 1. **Depoyu al:** depoyu push erişimiyle oturuma ekle ve klonla. `config.json` dosyasını oku.
 2. **Kurulum (arka planda başlat):** `bash engine/setup.sh` (~8-10 dk; Chatterbox modeli Hugging Face'ten iner).

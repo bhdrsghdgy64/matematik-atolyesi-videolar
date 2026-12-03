@@ -43,56 +43,67 @@ def T(x, y, s, size, color="white", **k):
     d = {"type": "text", "at": [x, y], "text": s, "size": size, "color": color}; d.update(k); return d
 
 spec = {
-  "topic": "Sonsuz Toplam", "rule_count": 3, "format": "paradoks", "publish_date": "2026-12-03",
-  "caption": "Sonsuz tane sayı topluyorsun ama sonuç sadece 1 🤯\n\n"
-             "1/2 + 1/4 + 1/8 + 1/16 + … Bir kareyi önce yarıya, sonra kalanın yarısına… doldur: "
-             "her adımda kalan boşluk yarıya iner ve sıfıra yaklaşır. Kare tamamen dolar → toplam = 1.\n"
+  "topic": "Sonsuz Toplam", "rule_count": 4, "format": "paradoks", "publish_date": "2026-12-03", "motion": True,
+  "caption": "Sonsuz tane sayı toplarsan sonuç sonsuz olur… değil mi? 🤯\n\n"
+             "Bir çikolata düşün: yarısını al, kalanın yarısını al, sonra yine kalanın yarısını… "
+             "1/2 + 1/4 + 1/8 + 1/16 + … Her adımda kalan parça yarıya iner ve sıfıra yaklaşır; sonunda çikolatanın tamamı senin → toplam = 1.\n"
              "AYT formülüyle de aynı: S = a ÷ (1 − r) = (1/2) ÷ (1/2) = 1 ✅\n\n"
              "Buna inanıyor musun? Yorumlara yaz! Kaydet, arkadaşına gönder 📌",
   "hashtags": ["#matematik", "#geometri", "#yks", "#tyt", "#ayt", "#kpss", "#lgs", "#reels", "#keşfet",
                "#paradoks", "#sonsuzluk"],
   "cover_big": "SONSUZ = 1", "cover_sub": "sezgiye ters gerçek", "cover_pill": "TYT • AYT • KPSS",
   "scenes": [
-    {"kind": "intro", "hook": "Bu imkânsız gibi ama doğru!", "big": "SONSUZ TOPLAM = 1", "accent": "1",
-     "button": "1/2 + 1/4 + …", "sub": "TYT • AYT • KPSS", "hook_style": "imkansiz",
-     "say": "Sonsuz sayı topla, sonuç tam bir!",
-     "sub_text": "Sonsuz sayı topla, sonuç tam 1!"},
-    {"kind": "rule", "rule_index": 1, "badge": "GÖRSEL", "title": "Alanı 1 olan kareyi doldur", "dur": 7.6, "anim_end": 4.8,
-     "points": PTS, "items": [SQUARE] + pieces([0.8, 1.7, 2.5, 3.2, 3.8, 4.2, 4.5, 4.7]),
+    {"kind": "intro", "hook": "Sence sonuç kaç?", "big": "SONSUZ TOPLAM", "accent": "SONSUZ",
+     "button": "1/2 + 1/4 + …", "sub": "TYT • AYT • KPSS", "hook_style": "soru",
+     "say": "Sonsuz tane sayı toplarsan, sonuç sonsuz olur... değil mi?",
+     "sub_text": "Sonsuz tane sayı toplarsan, sonuç sonsuz olur... değil mi?"},
+    {"kind": "rule", "rule_index": 1, "badge": "HAYIR!", "title": "Bir çikolata düşün", "dur": 7.4, "anim_end": 4.8,
+     "points": PTS, "items": [SQUARE] + pieces([0.9, 1.8, 2.6, 3.2, 3.8, 4.2, 4.5, 4.7]),
      "formula": [["1/2", "cyan"], [" + ", "white"], ["1/4", "magenta"], [" + ", "white"], ["1/8", "yellow"],
                  [" + ", "white"], ["1/16", "green"], [" + …", "white"]], "formula_size": 72,
-     "note": "Her adımda kalan boşluğun yarısını doldur",
-     "say": "Kareyi yarıya böl, sonra kalanın yarısını ekle, hep böyle devam et.",
-     "sub_text": "Kareyi yarıya böl, sonra kalanın yarısını ekle, hep böyle devam et."},
-    {"kind": "rule", "rule_index": 2, "badge": "NEDEN?", "title": "Geriye ne kalıyor?", "points": {},
+     "note": "Her seferinde kalanın yarısını al",
+     "say": "Hayır! Bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine...",
+     "sub_text": "Hayır! Bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine..."},
+    {"kind": "rule", "rule_index": 2, "badge": "NE KALDI?", "title": "Geriye ne kalıyor?", "points": {},
      "items": [
        T(C, 90, "1 adım  →  kalan 1/2", 60, "white"),
        T(C, 190, "2 adım  →  kalan 1/4", 60, "white"),
        T(C, 290, "3 adım  →  kalan 1/8", 60, "white"),
        T(C, 390, "10 adım  →  kalan 1/1024", 60, "cyan"),
        T(C, 540, "Kalan  →  0", 100, "yellow")],
-     "formula": [["Toplam = 1 − ", "white"], ["kalan", "yellow"], [" → ", "white"], ["1", "yellow"]], "formula_size": 80,
-     "note": "Boşluk sıfıra yaklaşır, kare tamamen dolar",
-     "say": "Kalan boşluk her adımda yarıya iner ve sıfıra yaklaşır.",
-     "sub_text": "Kalan boşluk her adımda yarıya iner ve sıfıra yaklaşır."},
-    {"kind": "rule", "rule_index": 3, "badge": "AYT FORMÜLÜ", "title": "Sonsuz geometrik toplam", "points": {},
+     "formula": [["Kalan parça → ", "white"], ["0", "yellow"]], "formula_size": 80,
+     "note": "Hiç bitmez ama sıfıra yaklaşır",
+     "say": "Kalan parça her seferinde yarıya iner. Sıfıra yaklaşır!",
+     "sub_text": "Kalan parça her seferinde yarıya iner. Sıfıra yaklaşır!"},
+    {"kind": "rule", "rule_index": 3, "badge": "SONUÇ", "title": "Peki sende ne birikti?", "points": PTS,
+     "items": [dict(SQUARE, t0=0.0, t1=0.3)] + pieces([0.2, 0.3, 0.4, 0.5, 0.55, 0.6, 0.65, 0.7], dy=0),
+     "anim_end": 2.4,
+     "formula": [["1/2 + 1/4 + 1/8 + … = ", "white"], ["1", "yellow"]], "formula_size": 76,
+     "note": "Çikolatanın TAMAMI senin!",
+     "say": "Sonunda çikolatanın tamamı senin. Yani toplam tam bir!",
+     "sub_text": "Sonunda çikolatanın tamamı senin. Yani toplam tam 1!"},
+    {"kind": "rule", "rule_index": 4, "badge": "AYT FORMÜLÜ", "title": "Sonsuz geometrik toplam", "points": {},
      "items": [
        T(C, 110, "S = a ÷ (1 − r)", 84, "white"),
        T(C, 240, "a = 1/2  (ilk terim)", 56, "cyan"),
        T(C, 330, "r = 1/2  (ortak çarpan)", 56, "magenta"),
        T(C, 450, "S = (1/2) ÷ (1 − 1/2)", 64, "white"),
        T(C, 570, "= (1/2) ÷ (1/2) = 1", 76, "yellow")],
-     "formula": [["1/2 + 1/4 + 1/8 + … = ", "white"], ["1", "yellow"]], "formula_size": 72,
-     "note": "Sonsuz terim, sonlu sonuç!",
-     "say": "Formülle de aynı: yarım bölü yarım, tam bir!",
-     "sub_text": "Formülle de aynı: 1/2 ÷ 1/2 = 1!"},
-    {"kind": "question", "badge": "SENCE?", "title": "Buna inanıyor musun?", "subtitle": "Sonsuz parça, tek bir kare",
-     "countdown": False, "points": PTS,
-     "items": [dict(SQUARE, t0=0.0, t1=0.3)] + pieces([0.2, 0.35, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9], dy=0),
+     "formula": [["S = ", "white"], ["1", "yellow"]], "formula_size": 90,
+     "note": "Sınavda bu formülle 5 saniyede bulursun",
+     "say": "AYT formülü de aynısını söyler: yarım bölü yarım, bir!",
+     "sub_text": "AYT formülü de aynısını söyler: 1/2 ÷ 1/2 = 1!"},
+    {"kind": "question", "badge": "SENCE?", "title": "Buna inanıyor musun?", "subtitle": "Sonsuz parça, tek çikolata",
+     "countdown": False, "points": {},
+     "items": [
+       T(C, 250, "∞ parça", 120, "white"),
+       T(C, 420, "↓", 90, "gray"),
+       T(C, 600, "= 1 çikolata", 120, "yellow")],
      "note": "Yorumlara yaz!",
-     "say": "Sonsuz parça, ama toplam sadece bir. İnanıyor musun? Yorumlara yaz!",
-     "sub_text": "Sonsuz parça, ama toplam sadece 1. İnanıyor musun? Yorumlara yaz!"},
-    {"kind": "outro", "next": "5 saniyede çöz: Hız testi", "say": "Kaydet, arkadaşına gönder!"}]
+     "say": "Sonsuz parça, tek çikolata. İnanıyor musun? Yorumlara yaz!",
+     "sub_text": "Sonsuz parça, tek çikolata. İnanıyor musun? Yorumlara yaz!"},
+    {"kind": "outro", "next": "5 saniyede çöz: Hız testi", "say": "Takip et, yarın beş saniyelik test var!",
+     "sub_text": "Takip et, yarın 5 saniyelik test var!"}]
 }
 json.dump(spec, open(os.path.join(os.path.dirname(__file__), "spec.json"), "w"), ensure_ascii=False, indent=1)
 print("spec.json yazıldı, matematik doğrulandı.")

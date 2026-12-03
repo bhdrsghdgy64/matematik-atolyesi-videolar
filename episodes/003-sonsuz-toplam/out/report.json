@@ -1,42 +1,48 @@
 {
- "duration": 34.403,
- "min_clarity": 0.944,
+ "duration": 41.149,
+ "min_clarity": 0.93,
  "scenes": [
   {
-   "say": "Sonsuz sayı topla, sonuç tam bir!",
-   "heard": "Sonsuz sayı topla sonuç tam bir.",
+   "say": "Sonsuz tane sayı toplarsan, sonuç sonsuz olur... değil mi?",
+   "heard": "Sonsuz tane sayı toplarsan sonuç sonsuz olur değil mi?",
    "clarity": 1.0,
-   "voice_similarity": 0.781
+   "voice_similarity": 0.748
   },
   {
-   "say": "Kareyi yarıya böl, sonra kalanın yarısını ekle, hep böyle devam et.",
-   "heard": "Karayı yaraya böl, sonra kalanın yarısını ekle, hep böyle devam et.",
-   "clarity": 0.944,
-   "voice_similarity": 0.859
+   "say": "Hayır! Bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine...",
+   "heard": "Hayır, bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine...",
+   "clarity": 1.0,
+   "voice_similarity": 0.839
   },
   {
-   "say": "Kalan boşluk her adımda yarıya iner ve sıfıra yaklaşır.",
-   "heard": "Kalan boşluk her adımda yarıya iner ve sıfıra yaklaşır.",
+   "say": "Kalan parça her seferinde yarıya iner. Sıfıra yaklaşır!",
+   "heard": "Kalan parça her seferinde yarıya iner, sıfıra yaklaşır.",
    "clarity": 1.0,
-   "voice_similarity": 0.836
+   "voice_similarity": 0.832
   },
   {
-   "say": "Formülle de aynı: yarım bölü yarım, tam bir!",
-   "heard": "Formülle de aynı, yarım bölü yarım tam bir.",
+   "say": "Sonunda çikolatanın tamamı senin. Yani toplam tam bir!",
+   "heard": "Sonunda çikolatanın tamamı senin. Yani toplam tam bir.",
    "clarity": 1.0,
-   "voice_similarity": 0.821
+   "voice_similarity": 0.806
   },
   {
-   "say": "Sonsuz parça, ama toplam sadece bir. İnanıyor musun? Yorumlara yaz!",
-   "heard": "Sonsuz parça ama toplam sadece bir. İnanıyor musun? Yorumlara yaz.",
-   "clarity": 1.0,
-   "voice_similarity": 0.853
+   "say": "AYT formülü de aynısını söyler: yarım bölü yarım, bir!",
+   "heard": "AID formülü de aynısını söyler. Yarın bölü yarım bir.",
+   "clarity": 0.93,
+   "voice_similarity": 0.837
   },
   {
-   "say": "Kaydet, arkadaşına gönder!",
-   "heard": "Kaydet, arkadaşına gönder.",
+   "say": "Sonsuz parça, tek çikolata. İnanıyor musun? Yorumlara yaz!",
+   "heard": "Sonsuz parça tek çikolata. İnanıyor musun? Yorumlara yaz!",
    "clarity": 1.0,
-   "voice_similarity": 0.81
+   "voice_similarity": 0.825
+  },
+  {
+   "say": "Takip et, yarın beş saniyelik test var!",
+   "heard": "Takip et, yarın 5 saniyelik test var.",
+   "clarity": 1.0,
+   "voice_similarity": 0.831
   }
  ]
 }

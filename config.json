@@ -17,5 +17,6 @@
     "Sat": "gunluk",
     "Sun": "kural"
   },
-  "theme": "light"
+  "theme": "light",
+  "motion": true
 }

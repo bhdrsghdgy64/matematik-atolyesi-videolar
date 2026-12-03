@@ -69,10 +69,13 @@ def gen_chatterbox(text, out, seed, exaggeration=0.6, cfg=0.5):
 def gen_elevenlabs(text, out, seed):
     """ELEVENLABS_API_KEY ve ELEVENLABS_VOICE_ID ortam değişkenleri gerekir."""
     import urllib.request
-    vid = os.environ["ELEVENLABS_VOICE_ID"]
+    vid = os.environ["ELEVENLABS_VOICE_ID"]; model = os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")
+    body = {"text": text, "model_id": model, "seed": seed,
+            # enerjik öğretmen tonu: biraz düşük kararlılık + stil vurgusu
+            "voice_settings": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True}}
+    if "multilingual_v2" not in model: body["language_code"] = "tr"   # v2.5/flash modelleri dil kodunu destekler
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
-                                 data=json.dumps({"text": text, "model_id": os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2"),
-                                                  "language_code": "tr", "seed": seed}).encode(),
+                                 data=json.dumps(body).encode(),
                                  headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"})
     mp3 = out.replace(".wav", ".mp3"); open(mp3, "wb").write(urllib.request.urlopen(req, timeout=120).read())
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "24000", "-ac", "1", out], check=True)

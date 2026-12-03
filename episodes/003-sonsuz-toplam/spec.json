@@ -1,9 +1,10 @@
 {
  "topic": "Sonsuz Toplam",
- "rule_count": 3,
+ "rule_count": 4,
  "format": "paradoks",
  "publish_date": "2026-12-03",
- "caption": "Sonsuz tane sayı topluyorsun ama sonuç sadece 1 🤯\n\n1/2 + 1/4 + 1/8 + 1/16 + … Bir kareyi önce yarıya, sonra kalanın yarısına… doldur: her adımda kalan boşluk yarıya iner ve sıfıra yaklaşır. Kare tamamen dolar → toplam = 1.\nAYT formülüyle de aynı: S = a ÷ (1 − r) = (1/2) ÷ (1/2) = 1 ✅\n\nBuna inanıyor musun? Yorumlara yaz! Kaydet, arkadaşına gönder 📌",
+ "motion": true,
+ "caption": "Sonsuz tane sayı toplarsan sonuç sonsuz olur… değil mi? 🤯\n\nBir çikolata düşün: yarısını al, kalanın yarısını al, sonra yine kalanın yarısını… 1/2 + 1/4 + 1/8 + 1/16 + … Her adımda kalan parça yarıya iner ve sıfıra yaklaşır; sonunda çikolatanın tamamı senin → toplam = 1.\nAYT formülüyle de aynı: S = a ÷ (1 − r) = (1/2) ÷ (1/2) = 1 ✅\n\nBuna inanıyor musun? Yorumlara yaz! Kaydet, arkadaşına gönder 📌",
  "hashtags": [
   "#matematik",
   "#geometri",
@@ -23,21 +24,21 @@
  "scenes": [
   {
    "kind": "intro",
-   "hook": "Bu imkânsız gibi ama doğru!",
-   "big": "SONSUZ TOPLAM = 1",
-   "accent": "1",
+   "hook": "Sence sonuç kaç?",
+   "big": "SONSUZ TOPLAM",
+   "accent": "SONSUZ",
    "button": "1/2 + 1/4 + …",
    "sub": "TYT • AYT • KPSS",
-   "hook_style": "imkansiz",
-   "say": "Sonsuz sayı topla, sonuç tam bir!",
-   "sub_text": "Sonsuz sayı topla, sonuç tam 1!"
+   "hook_style": "soru",
+   "say": "Sonsuz tane sayı toplarsan, sonuç sonsuz olur... değil mi?",
+   "sub_text": "Sonsuz tane sayı toplarsan, sonuç sonsuz olur... değil mi?"
   },
   {
    "kind": "rule",
    "rule_index": 1,
-   "badge": "GÖRSEL",
-   "title": "Alanı 1 olan kareyi doldur",
-   "dur": 7.6,
+   "badge": "HAYIR!",
+   "title": "Bir çikolata düşün",
+   "dur": 7.4,
    "anim_end": 4.8,
    "points": {
     "Q1": [
@@ -103,9 +104,9 @@
       "x": 0,
       "y": 0
      },
-     "t0": 0.8,
-     "t1": 1.15,
-     "show": 0.8,
+     "t0": 0.9,
+     "t1": 1.25,
+     "show": 0.9,
      "hidden_before": true,
      "label": "1/2",
      "size": 72
@@ -142,9 +143,9 @@
       "x": 0,
       "y": 0
      },
-     "t0": 1.7,
-     "t1": 2.05,
-     "show": 1.7,
+     "t0": 1.8,
+     "t1": 2.15,
+     "show": 1.8,
      "hidden_before": true,
      "label": "1/4",
      "size": 60
@@ -181,9 +182,9 @@
       "x": 0,
       "y": 0
      },
-     "t0": 2.5,
-     "t1": 2.85,
-     "show": 2.5,
+     "t0": 2.6,
+     "t1": 2.95,
+     "show": 2.6,
      "hidden_before": true,
      "label": "1/8",
      "size": 44
@@ -413,14 +414,14 @@
     ]
    ],
    "formula_size": 72,
-   "note": "Her adımda kalan boşluğun yarısını doldur",
-   "say": "Kareyi yarıya böl, sonra kalanın yarısını ekle, hep böyle devam et.",
-   "sub_text": "Kareyi yarıya böl, sonra kalanın yarısını ekle, hep böyle devam et."
+   "note": "Her seferinde kalanın yarısını al",
+   "say": "Hayır! Bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine...",
+   "sub_text": "Hayır! Bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine..."
   },
   {
    "kind": "rule",
    "rule_index": 2,
-   "badge": "NEDEN?",
+   "badge": "NE KALDI?",
    "title": "Geriye ne kalıyor?",
    "points": {},
    "items": [
@@ -477,106 +478,24 @@
    ],
    "formula": [
     [
-     "Toplam = 1 − ",
+     "Kalan parça → ",
      "white"
     ],
     [
-     "kalan",
-     "yellow"
-    ],
-    [
-     " → ",
-     "white"
-    ],
-    [
-     "1",
+     "0",
      "yellow"
     ]
    ],
    "formula_size": 80,
-   "note": "Boşluk sıfıra yaklaşır, kare tamamen dolar",
-   "say": "Kalan boşluk her adımda yarıya iner ve sıfıra yaklaşır.",
-   "sub_text": "Kalan boşluk her adımda yarıya iner ve sıfıra yaklaşır."
+   "note": "Hiç bitmez ama sıfıra yaklaşır",
+   "say": "Kalan parça her seferinde yarıya iner. Sıfıra yaklaşır!",
+   "sub_text": "Kalan parça her seferinde yarıya iner. Sıfıra yaklaşır!"
   },
   {
    "kind": "rule",
    "rule_index": 3,
-   "badge": "AYT FORMÜLÜ",
-   "title": "Sonsuz geometrik toplam",
-   "points": {},
-   "items": [
-    {
-     "type": "text",
-     "at": [
-      500,
-      110
-     ],
-     "text": "S = a ÷ (1 − r)",
-     "size": 84,
-     "color": "white"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      240
-     ],
-     "text": "a = 1/2  (ilk terim)",
-     "size": 56,
-     "color": "cyan"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      330
-     ],
-     "text": "r = 1/2  (ortak çarpan)",
-     "size": 56,
-     "color": "magenta"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      450
-     ],
-     "text": "S = (1/2) ÷ (1 − 1/2)",
-     "size": 64,
-     "color": "white"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      570
-     ],
-     "text": "= (1/2) ÷ (1/2) = 1",
-     "size": 76,
-     "color": "yellow"
-    }
-   ],
-   "formula": [
-    [
-     "1/2 + 1/4 + 1/8 + … = ",
-     "white"
-    ],
-    [
-     "1",
-     "yellow"
-    ]
-   ],
-   "formula_size": 72,
-   "note": "Sonsuz terim, sonlu sonuç!",
-   "say": "Formülle de aynı: yarım bölü yarım, tam bir!",
-   "sub_text": "Formülle de aynı: 1/2 ÷ 1/2 = 1!"
-  },
-  {
-   "kind": "question",
-   "badge": "SENCE?",
-   "title": "Buna inanıyor musun?",
-   "subtitle": "Sonsuz parça, tek bir kare",
-   "countdown": false,
+   "badge": "SONUÇ",
+   "title": "Peki sende ne birikti?",
    "points": {
     "Q1": [
      200,
@@ -680,9 +599,9 @@
       "x": 0,
       "y": 0
      },
-     "t0": 0.35,
-     "t1": 0.7,
-     "show": 0.35,
+     "t0": 0.3,
+     "t1": 0.6499999999999999,
+     "show": 0.3,
      "hidden_before": true,
      "label": "1/4",
      "size": 60
@@ -719,9 +638,9 @@
       "x": 0,
       "y": 0
      },
-     "t0": 0.5,
-     "t1": 0.85,
-     "show": 0.5,
+     "t0": 0.4,
+     "t1": 0.75,
+     "show": 0.4,
      "hidden_before": true,
      "label": "1/8",
      "size": 44
@@ -758,9 +677,9 @@
       "x": 0,
       "y": 0
      },
-     "t0": 0.6,
-     "t1": 0.95,
-     "show": 0.6,
+     "t0": 0.5,
+     "t1": 0.85,
+     "show": 0.5,
      "hidden_before": true,
      "label": "1/16",
      "size": 34
@@ -797,9 +716,9 @@
       "x": 0,
       "y": 0
      },
-     "t0": 0.7,
-     "t1": 1.0499999999999998,
-     "show": 0.7,
+     "t0": 0.55,
+     "t1": 0.9,
+     "show": 0.55,
      "hidden_before": true,
      "label": "1/32",
      "size": 24
@@ -836,9 +755,9 @@
       "x": 0,
       "y": 0
      },
-     "t0": 0.8,
-     "t1": 1.15,
-     "show": 0.8,
+     "t0": 0.6,
+     "t1": 0.95,
+     "show": 0.6,
      "hidden_before": true
     },
     {
@@ -873,9 +792,9 @@
       "x": 0,
       "y": 0
      },
-     "t0": 0.85,
-     "t1": 1.2,
-     "show": 0.85,
+     "t0": 0.65,
+     "t1": 1.0,
+     "show": 0.65,
      "hidden_before": true
     },
     {
@@ -910,20 +829,149 @@
       "x": 0,
       "y": 0
      },
-     "t0": 0.9,
-     "t1": 1.25,
-     "show": 0.9,
+     "t0": 0.7,
+     "t1": 1.0499999999999998,
+     "show": 0.7,
      "hidden_before": true
     }
    ],
+   "anim_end": 2.4,
+   "formula": [
+    [
+     "1/2 + 1/4 + 1/8 + … = ",
+     "white"
+    ],
+    [
+     "1",
+     "yellow"
+    ]
+   ],
+   "formula_size": 76,
+   "note": "Çikolatanın TAMAMI senin!",
+   "say": "Sonunda çikolatanın tamamı senin. Yani toplam tam bir!",
+   "sub_text": "Sonunda çikolatanın tamamı senin. Yani toplam tam 1!"
+  },
+  {
+   "kind": "rule",
+   "rule_index": 4,
+   "badge": "AYT FORMÜLÜ",
+   "title": "Sonsuz geometrik toplam",
+   "points": {},
+   "items": [
+    {
+     "type": "text",
+     "at": [
+      500,
+      110
+     ],
+     "text": "S = a ÷ (1 − r)",
+     "size": 84,
+     "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      240
+     ],
+     "text": "a = 1/2  (ilk terim)",
+     "size": 56,
+     "color": "cyan"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      330
+     ],
+     "text": "r = 1/2  (ortak çarpan)",
+     "size": 56,
+     "color": "magenta"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      450
+     ],
+     "text": "S = (1/2) ÷ (1 − 1/2)",
+     "size": 64,
+     "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      570
+     ],
+     "text": "= (1/2) ÷ (1/2) = 1",
+     "size": 76,
+     "color": "yellow"
+    }
+   ],
+   "formula": [
+    [
+     "S = ",
+     "white"
+    ],
+    [
+     "1",
+     "yellow"
+    ]
+   ],
+   "formula_size": 90,
+   "note": "Sınavda bu formülle 5 saniyede bulursun",
+   "say": "AYT formülü de aynısını söyler: yarım bölü yarım, bir!",
+   "sub_text": "AYT formülü de aynısını söyler: 1/2 ÷ 1/2 = 1!"
+  },
+  {
+   "kind": "question",
+   "badge": "SENCE?",
+   "title": "Buna inanıyor musun?",
+   "subtitle": "Sonsuz parça, tek çikolata",
+   "countdown": false,
+   "points": {},
+   "items": [
+    {
+     "type": "text",
+     "at": [
+      500,
+      250
+     ],
+     "text": "∞ parça",
+     "size": 120,
+     "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      420
+     ],
+     "text": "↓",
+     "size": 90,
+     "color": "gray"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      600
+     ],
+     "text": "= 1 çikolata",
+     "size": 120,
+     "color": "yellow"
+    }
+   ],
    "note": "Yorumlara yaz!",
-   "say": "Sonsuz parça, ama toplam sadece bir. İnanıyor musun? Yorumlara yaz!",
-   "sub_text": "Sonsuz parça, ama toplam sadece 1. İnanıyor musun? Yorumlara yaz!"
+   "say": "Sonsuz parça, tek çikolata. İnanıyor musun? Yorumlara yaz!",
+   "sub_text": "Sonsuz parça, tek çikolata. İnanıyor musun? Yorumlara yaz!"
   },
   {
    "kind": "outro",
    "next": "5 saniyede çöz: Hız testi",
-   "say": "Kaydet, arkadaşına gönder!"
+   "say": "Takip et, yarın beş saniyelik test var!",
+   "sub_text": "Takip et, yarın 5 saniyelik test var!"
   }
  ]
 }

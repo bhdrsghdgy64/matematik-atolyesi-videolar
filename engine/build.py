@@ -48,23 +48,27 @@ def timing_for(spec, voices):
     return {"scenes": out, "total": round(t, 3)}
 
 
-def mix(silent, voices, timing, out):
+def mix(silent, voices, timing, out, sfx=None):
     total = timing["total"]; inp = ["-i", silent, "-stream_loop", "-1", "-i", os.path.join(ROOT, "assets/music.m4a")]
+    if sfx: inp += ["-i", sfx]
+    k0 = 3 if sfx else 2  # seslendirme girişlerinin başladığı indeks
     fc = []; pairs = [(v, tm) for v, tm in zip(voices, timing["scenes"]) if v]
     if not pairs:  # tamamen konuşmasız video: yalnızca müzik
+        fx = "[m];[m][2:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[aout]" if sfx else "[aout]"
         subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex",
-                        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total},afade=t=in:d=0.3,afade=t=out:st={total-1.2}:d=1.2,volume=0.9[aout]",
+                        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total},afade=t=in:d=0.3,afade=t=out:st={total-1.2}:d=1.2,volume=0.9" + fx,
                         "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(total), out], check=True)
         return
     for i, (v, tm) in enumerate(pairs):
-        inp += ["-i", v["path"]]; fc.append(f"[{i+2}]adelay={int(tm['voice_at']*1000)}:all=1[a{i}]")
+        inp += ["-i", v["path"]]; fc.append(f"[{i+k0}]adelay={int(tm['voice_at']*1000)}:all=1[a{i}]")
     n = len(pairs)
     fc.append("".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n}:normalize=0:duration=longest,aresample=48000,highpass=f=70,"
               "equalizer=f=4500:t=q:w=1.2:g=1.5,acompressor=threshold=0.125:ratio=2.5:attack=5:release=100,aformat=channel_layouts=stereo,"
               f"loudnorm=I=-14:TP=-1.5,aresample=48000,apad=whole_dur={total},asplit=2[vo][sc]")
     fc.append(f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total},afade=t=out:st={total-1.0}:d=1.0,volume=0.65[bg]")
     fc.append("[bg][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[duck]")
-    fc.append("[duck][vo]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[aout]")
+    if sfx: fc.append("[duck][vo][2:a]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95[aout]")
+    else: fc.append("[duck][vo]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[aout]")
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[aout]",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(total), out], check=True)
 
@@ -83,12 +87,14 @@ def main():
     if os.path.exists(os.path.join(ep, "spec.py")): subprocess.run([sys.executable, os.path.join(ep, "spec.py")], check=True)
     spec = json.load(open(os.path.join(ep, "spec.json")))
     if spec.get("countdown", True): spec["_yks_days"] = yks_days(spec)
-    spec.setdefault("theme", json.load(open(os.path.join(ROOT, "config.json"))).get("theme", "dark"))
+    cfg = json.load(open(os.path.join(ROOT, "config.json")))
+    spec.setdefault("theme", cfg.get("theme", "dark")); spec.setdefault("motion", cfg.get("motion", False))
     if "--preview" in sys.argv:
         tm = timing_for(spec, [None] * len(spec["scenes"]))
         render.render(json.loads(json.dumps(spec)), tm, preview=os.path.join(out, "preview.png")); print(os.path.join(out, "preview.png")); return
     import voice
-    engine = os.environ.get("VOICE_ENGINE", "chatterbox")
+    engine = os.environ.get("VOICE_ENGINE") or ("elevenlabs" if os.environ.get("ELEVENLABS_API_KEY") else cfg.get("voice_engine", "chatterbox"))
+    print("ses motoru:", engine)
     spoken = [i for i, sc in enumerate(spec["scenes"]) if sc.get("say") and not sc.get("silent")]
     got = voice.narrate([spec["scenes"][i] for i in spoken], os.path.join(out, "voice"), takes=int(os.environ.get("TAKES", 2)), engine=engine) if spoken else []
     voices = [None] * len(spec["scenes"])
@@ -96,7 +102,10 @@ def main():
     tm = timing_for(spec, voices); json.dump(tm, open(os.path.join(out, "timing.json"), "w"), indent=1)
     render.render(json.loads(json.dumps(spec)), tm, preview=os.path.join(out, "preview.png"))
     silent = os.path.join(out, "silent.mp4"); render.render(json.loads(json.dumps(spec)), tm, out=silent)
-    final = os.path.join(out, "final.mp4"); mix(silent, voices, tm, final)
+    sfx_path = None
+    if spec.get("motion"):
+        import sfx; sfx_path = sfx.track(sfx.events(spec, tm), tm["total"], os.path.join(out, "sfx.wav"))
+    final = os.path.join(out, "final.mp4"); mix(silent, voices, tm, final, sfx_path)
     # son kontrol: bitmiş videonun sesini sahne sahne yazıya dök
     wav = os.path.join(out, "check.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-ac", "1", "-ar", "16000", wav], check=True)
@@ -112,6 +121,7 @@ def main():
     report = {"duration": tm["total"], "min_clarity": min((r["clarity"] for r in rep), default=1.0), "scenes": rep}
     json.dump(report, open(os.path.join(out, "report.json"), "w"), ensure_ascii=False, indent=1)
     os.remove(silent); os.remove(wav)
+    if sfx_path and os.path.exists(sfx_path): os.remove(sfx_path)
     print(json.dumps({"final": final, "duration": tm["total"], "min_clarity": report["min_clarity"]}, ensure_ascii=False))
 
 
