@@ -1,0 +1,42 @@
+{
+ "duration": 34.403,
+ "min_clarity": 0.944,
+ "scenes": [
+  {
+   "say": "Sonsuz sayı topla, sonuç tam bir!",
+   "heard": "Sonsuz sayı topla sonuç tam bir.",
+   "clarity": 1.0,
+   "voice_similarity": 0.781
+  },
+  {
+   "say": "Kareyi yarıya böl, sonra kalanın yarısını ekle, hep böyle devam et.",
+   "heard": "Karayı yaraya böl, sonra kalanın yarısını ekle, hep böyle devam et.",
+   "clarity": 0.944,
+   "voice_similarity": 0.859
+  },
+  {
+   "say": "Kalan boşluk her adımda yarıya iner ve sıfıra yaklaşır.",
+   "heard": "Kalan boşluk her adımda yarıya iner ve sıfıra yaklaşır.",
+   "clarity": 1.0,
+   "voice_similarity": 0.836
+  },
+  {
+   "say": "Formülle de aynı: yarım bölü yarım, tam bir!",
+   "heard": "Formülle de aynı, yarım bölü yarım tam bir.",
+   "clarity": 1.0,
+   "voice_similarity": 0.821
+  },
+  {
+   "say": "Sonsuz parça, ama toplam sadece bir. İnanıyor musun? Yorumlara yaz!",
+   "heard": "Sonsuz parça ama toplam sadece bir. İnanıyor musun? Yorumlara yaz.",
+   "clarity": 1.0,
+   "voice_similarity": 0.853
+  },
+  {
+   "say": "Kaydet, arkadaşına gönder!",
+   "heard": "Kaydet, arkadaşına gönder.",
+   "clarity": 1.0,
+   "voice_similarity": 0.81
+  }
+ ]
+}
