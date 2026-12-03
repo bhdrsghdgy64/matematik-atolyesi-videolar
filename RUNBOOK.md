@@ -35,6 +35,7 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
    - Soru varsa `answer` alanı doldurulur (yorum tebrik görevi kullanır); `yt_title`, `tt_title`, `first_comment` alanları da doldurulur.
    - Cue kelimesi başka bir kelimenin başı olmasın ("iki" → "ikilileri" de eşleşir): kontak sayfasında senkronu kontrol et.
 3. Kart serisi (19:00 carousel) hikâye tarzında üretilmiyor (kullanıcı ayrıca isterse eklenir).
+4. **Buffer ücretsiz planı Instagram `firstComment`'i reddediyor** ("First comment requires a paid plan") → `firstComment` gönderme; soru açıklama metninde zaten var.
 
 ## Tarz: ses, hareket, anlatım (3 Aralık — ESKİ, yalnızca build.py için; yukarıdaki 4 Aralık kararları önceliklidir)
 - **Ses:** ElevenLabs. `ELEVENLABS_API_KEY` ve `ELEVENLABS_VOICE_ID` ortam değişkenleri tanımlıysa `build.py` otomatik

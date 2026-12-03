@@ -68,5 +68,146 @@
   "published": "2026-12-03",
   "hook_style": "soru",
   "duration": 36.6
+ },
+ "004-dogum-gunu": {
+  "format": "paradoks",
+  "topic": "Doğum Günü Paradoksu",
+  "publish_date": "2026-12-04",
+  "buffer_post_ids": {
+   "instagram": "6b11deea002cc6624da6055a",
+   "youtube": "6b11dee2e68d7d88b9f474bc",
+   "tiktok": "6b11dee325d7cee822b210e6"
+  },
+  "posts": {},
+  "hook_style": "hikaye",
+  "duration": 43.02,
+  "style": "story"
+ },
+ "005-her-gun-yuzde-bir": {
+  "format": "gunluk",
+  "topic": "Her Gün %1",
+  "publish_date": "2026-12-05",
+  "buffer_post_ids": {
+   "instagram": "6b11def9b1cc518ea1828c94",
+   "youtube": "6b11defac42a27d9c3369670",
+   "tiktok": "6b11defbe68d7d88b9f48467"
+  },
+  "posts": {},
+  "hook_style": "hikaye",
+  "duration": 41.26,
+  "style": "story",
+  "value": 1377,
+  "accept": [
+   "1377",
+   "1378",
+   "1377,4",
+   "1.377",
+   "1377 kat",
+   "yaklaşık 1377"
+  ],
+  "solution": "1,02^365 ≈ 1377,4 → yaklaşık 1377 kat"
+ },
+ "006-kenarortay": {
+  "format": "kural",
+  "topic": "Kenarortay",
+  "publish_date": "2026-12-06",
+  "buffer_post_ids": {
+   "instagram": "6b11df096a9b7568446a886e",
+   "youtube": "6b11df09c42a27d9c336a121",
+   "tiktok": "6b11df0ae68d7d88b9f48be7"
+  },
+  "posts": {},
+  "hook_style": "hikaye",
+  "duration": 41.12,
+  "style": "story",
+  "value": 12,
+  "accept": [
+   "12",
+   "on iki",
+   "oniki",
+   "AG=12",
+   "AG = 12"
+  ],
+  "solution": "AG = 2/3 · AD = 2/3 · 18 = 12"
+ },
+ "007-zam-indirim-tuzagi": {
+  "format": "tuzak",
+  "topic": "Zam ve İndirim Tuzağı",
+  "publish_date": "2026-12-07",
+  "buffer_post_ids": {
+   "instagram": "6b11df19b1cc518ea182a088",
+   "youtube": "6b11df19c42a27d9c336a89f",
+   "tiktok": "6b11df1a6a9b7568446a8f6f"
+  },
+  "posts": {},
+  "hook_style": "hikaye",
+  "duration": 39.82,
+  "style": "story",
+  "value": 25,
+  "accept": [
+   "25",
+   "%25",
+   "yüzde 25",
+   "yüzde yirmi beş",
+   "25%"
+  ],
+  "solution": "1,5 × 0,5 = 0,75 → %25 düşer"
+ },
+ "008-tek-sayilar-kare": {
+  "format": "ispat",
+  "topic": "Tek Sayılar ve Kareler",
+  "publish_date": "2026-12-08",
+  "buffer_post_ids": {
+   "instagram": "6b11df28002cc6624da62bf1",
+   "youtube": "6b11df29d821610a5dac7518",
+   "tiktok": "6b11df29d821610a5dac7552"
+  },
+  "posts": {},
+  "hook_style": "hikaye",
+  "duration": 31.83,
+  "style": "story",
+  "value": 100,
+  "accept": [
+   "100",
+   "yüz",
+   "10²",
+   "10^2"
+  ],
+  "solution": "1'den 19'a 10 tek sayı var → 10² = 100"
+ },
+ "009-bes-ile-biten-kare": {
+  "format": "hile",
+  "topic": "5 ile Biten Sayının Karesi",
+  "publish_date": "2026-12-09",
+  "buffer_post_ids": {
+   "instagram": "6b11df376a9b7568446aa101",
+   "youtube": "6b11df37c42a27d9c336b7ba",
+   "tiktok": "6b11df38e5d10bc955e44384"
+  },
+  "posts": {},
+  "hook_style": "hikaye",
+  "duration": 35.97,
+  "style": "story",
+  "value": 4225,
+  "accept": [
+   "4225",
+   "4.225",
+   "dört bin iki yüz yirmi beş"
+  ],
+  "solution": "6 × 7 = 42, sonuna 25 → 4225"
+ },
+ "003-sonsuz-toplam": {
+  "format": "paradoks",
+  "topic": "Sonsuz Toplam",
+  "publish_date": "2026-12-10",
+  "buffer_post_ids": {
+   "instagram": "6b11df46002cc6624da63caf",
+   "youtube": "6b11df478cdd9fb636f889e0",
+   "tiktok": "6b11df47002cc6624da63d5f"
+  },
+  "posts": {},
+  "hook_style": "hikaye",
+  "duration": 49.39,
+  "style": "story"
  }
 }

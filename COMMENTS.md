@@ -17,7 +17,9 @@ Kullanıcı kararı: yanıtlar **onay beklemeden doğrudan** gönderilir.
 
 ## Adımlar
 1. Depoyu klonla; `comments/answers.json` ve `comments/replied.json` oku. Son 7 gün içinde yayınlanmış bölümleri al.
-2. Bölümün Instagram kart serisi gönderisi de kapsama dahildir: `carousel_buffer_post_id` varsa Buffer `get_post` ile
+2. **`posts` boşsa** (4 Aralık sonrası toplu planlanan bölümler): `buffer_post_ids` içindeki her kimlik için Buffer `get_post`
+   ile `status == sent` ise `externalLink`'i al, `posts.<platform>` olarak `answers.json`'a yaz (commit + push). Henüz yayınlanmadıysa atla.
+   Bölümün Instagram kart serisi gönderisi de kapsama dahildir: `carousel_buffer_post_id` varsa Buffer `get_post` ile
    `externalLink`'i al (ilk seferde `posts.instagram_carousel` olarak kaydet).
    Her platform için yorumları oku; yalnızca bu bölümlerin linklerine (permalink / video kimliği) ait yorumlara bak.
    Hesabın kendi yorumlarını ve hesabın zaten @kullanıcıadı ile yanıt verdiği kişileri atla (başka bir sistem de yanıt veriyor olabilir).
