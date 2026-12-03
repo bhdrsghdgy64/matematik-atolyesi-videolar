@@ -44,5 +44,29 @@
   "carousel_buffer_post_id": "6b10077ad81ea3f70eb95fbf",
   "hook_style": "okul",
   "duration": 32.7
+ },
+ "_ozel-hamambocegi": {
+  "value": 288,
+  "accept": [
+   "288",
+   "288 km",
+   "288 km/sa",
+   "288km",
+   "288 km/saat",
+   "iki yüz seksen sekiz"
+  ],
+  "solution": "1,6 × 50 = 80 m/sn; 80 × 3,6 = 288 km/sa",
+  "format": "gunluk",
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgfQEbBhzbI/",
+   "youtube": "https://www.youtube.com/watch?v=Jw1J-S8PRXU"
+  },
+  "buffer_post_ids": {
+   "instagram": "6b117048a4f6933b6cbdb9b7",
+   "youtube": "6b11703e0e91d24230cb3581"
+  },
+  "published": "2026-12-03",
+  "hook_style": "soru",
+  "duration": 36.6
  }
 }
