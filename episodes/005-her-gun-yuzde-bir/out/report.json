@@ -1,0 +1,42 @@
+{
+ "duration": 41.26,
+ "min_clarity": 0.943,
+ "scenes": [
+  {
+   "say": "Her gün sadece yüzde bir daha iyi olsan, bir yıl sonra ne olur?",
+   "heard": "Her gün sadece yüzde bir daha iyi olsan, bir yıl sonra ne olur?",
+   "clarity": 1.0
+  },
+  {
+   "say": "Yüzde bir artış, her gün bir virgül sıfır birle çarpmak demek. Üç yüz altmış beş gün üst üste.",
+   "heard": "%1 artış, her gün bir virgül 0-1 ile çarpmak demek. 365 gün üst üste.",
+   "clarity": 0.958
+  },
+  {
+   "say": "Sonuç: tam otuz yedi virgül sekiz kat! Bugünkü halinin otuz yedi katı.",
+   "heard": "Sonuç tam 37,8 kat. Bugünkü halinin 37 katı.",
+   "clarity": 0.943
+  },
+  {
+   "say": "Başta neredeyse fark yok. Ama altı ayda altı kat, yıl sonunda otuz yedi kat.",
+   "heard": "Başta neredeyse fark yok ama 6 ayda 6 kat yıl sonunda 37 kat.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Tersi de doğru: her gün yüzde bir kötüleşirsen, yıl sonunda elinde yüzde üç bile kalmaz.",
+   "heard": "Tersi de doğru, her gün yüzde bir kötüleşirsen, yıl sonunda elinde yüzde üç bile kalmaz.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Sınavda buna üstel büyüme denir: aynı oranla tekrar tekrar çarpmak.",
+   "heard": "Sınavda buna üstel büyüme denir, aynı oranla tekrar tekrar çarpmak.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Peki her gün yüzde iki daha iyi olsan, kaç kat olur? Tahminini yorumlara yaz, takip etmeyi unutma.",
+   "heard": "Peki her gün yüzde iki daha iyi olsan kaç kat olur? Tahminini yorumlara yaz, takip etmeyi unutma.",
+   "clarity": 1.0
+  }
+ ],
+ "engine": "story/elevenlabs"
+}

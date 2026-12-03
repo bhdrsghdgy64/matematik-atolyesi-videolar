@@ -4,6 +4,9 @@
  "topic": "Doğum Günü Paradoksu",
  "format": "paradoks",
  "publish_date": "2026-12-04",
+ "yt_title": "23 kişide aynı doğum günü ihtimali %50! Doğum günü paradoksu 🎂 #shorts",
+ "tt_title": "Doğum günü paradoksu",
+ "first_comment": "Sınıfında kaç kişi var? Aynı gün doğan var mı? 👇",
  "caption": "23 kişilik bir sınıfta iki kişinin doğum gününün aynı olma ihtimali kaç? 🎂\n\nÇoğu kişi %6 falan der… Gerçek cevap: %50,7! Çünkü kişileri değil, ikilileri saymalısın: 23 kişiden 253 farklı ikili çıkar. 50 kişide ihtimal %97'ye çıkar.\nTYT olasılık: P(aynı) = 1 − P(hepsi farklı) = 1 − (365/365 · 364/365 · … · 343/365) ≈ 1 − 0,493 = 0,507 ✅\n\nSınıfında kaç kişi var? Bir dene, sonucu yorumlara yaz! Takip etmeyi unutma 📌",
  "hashtags": [
   "#matematik",

@@ -1,0 +1,37 @@
+{
+ "duration": 39.82,
+ "min_clarity": 0.887,
+ "scenes": [
+  {
+   "say": "Bir ürüne önce yüzde yirmi zam geliyor, sonra yüzde yirmi indirim. Fiyat eski haline döner mi?",
+   "heard": "Bir ürüne önce %20 zam geliyor sonra %20 indirim. Fiyat eski haline döner mi?",
+   "clarity": 0.93
+  },
+  {
+   "say": "Çoğu kişi hemen evet der. Ama bir dakika!",
+   "heard": "Çoğu kişi hemen evet der. Ama bir dakika...",
+   "clarity": 1.0
+  },
+  {
+   "say": "Yüz liralık bir ürün düşün. Yüzde yirmi zamla yüz yirmi lira olur. Şimdi yüzde yirmi indirim. Ama dikkat: yüz yirminin yüzde yirmisi, yirmi dört lira.",
+   "heard": "100 liralık bir ürün düşün, %20 zamla 120 lira olur. Şimdi %20 indirim. Ama dikkat, 120'nin %20'si 24 lira.",
+   "clarity": 0.933
+  },
+  {
+   "say": "Sonuç: doksan altı lira. Tam dört lira kayıp!",
+   "heard": "Sonuç 96 lira. Tam 4 lira kayıp.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Kısa yol: bir virgül iki çarpı sıfır virgül sekiz, sıfır virgül doksan altı. Yani fiyat yüzde dört düştü.",
+   "heard": "Kısa yol 1 virgül 2 çarpı 0,8 0,96 Yani fiyat %4 düştü.",
+   "clarity": 0.887
+  },
+  {
+   "say": "Peki önce yüzde elli zam, sonra yüzde elli indirim yapılırsa, fiyat yüzde kaç düşer? Cevabını yorumlara yaz, takip et.",
+   "heard": "Peki önce yüzde 50 zam, sonra yüzde 50 indirim yapılırsa, fiyat yüzde kaç düşer? Cevabını yorumlara yaz, takip et!",
+   "clarity": 1.0
+  }
+ ],
+ "engine": "story/elevenlabs"
+}

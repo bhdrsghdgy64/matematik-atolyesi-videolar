@@ -1,0 +1,37 @@
+{
+ "duration": 35.97,
+ "min_clarity": 0.946,
+ "scenes": [
+  {
+   "say": "Otuz beşin karesini üç saniyede bulabilir misin? Hesap makinesi yok!",
+   "heard": "35'in karesini 3 saniyede bulabilir misin? Hesap makinesi yok.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Hilesi şu: beşten önceki rakamı al, yani üç. Bir fazlasıyla çarp: üç çarpı dört, on iki.",
+   "heard": "Hilesi şu; 5'ten önceki rakamı al, yani 3. Bir fazlasıyla çarp, 3 çarpı 4, 12.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Sonuna yirmi beş ekle. Cevap: bin iki yüz yirmi beş!",
+   "heard": "Sonuna 25 ekle. Cevap 1225",
+   "clarity": 1.0
+  },
+  {
+   "say": "Bir tane daha: seksen beşin karesi. Sekiz çarpı dokuz, yetmiş iki. Sonuna yirmi beş: yedi bin iki yüz yirmi beş.",
+   "heard": "Bir tane daha 85'in karesi. 8 x 9 = 72. Sonuna 25 = 7.225.",
+   "clarity": 0.946
+  },
+  {
+   "say": "Neden çalışıyor? Cebirle açınca hep aynı şey çıkıyor.",
+   "heard": "Neden çalışıyor? Cebirli açınca hep aynı şey çıkıyor.",
+   "clarity": 0.977
+  },
+  {
+   "say": "Sıra sende: altmış beşin karesi kaç? Cevabını yorumlara yaz, takip etmeyi unutma.",
+   "heard": "Sıra sende 65'in karesi kaç? Cevabını yorumlara yaz, takip etmeyi unutma.",
+   "clarity": 1.0
+  }
+ ],
+ "engine": "story/elevenlabs"
+}

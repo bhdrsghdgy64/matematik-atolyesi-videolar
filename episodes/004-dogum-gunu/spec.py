@@ -25,6 +25,8 @@ assert LABELS[4] == "%50,7" and LABELS[7] == "%97,0", LABELS
 
 spec = {
   "style": "story", "theme": "light", "topic": "Doğum Günü Paradoksu", "format": "paradoks", "publish_date": "2026-12-04",
+  "yt_title": "23 kişide aynı doğum günü ihtimali %50! Doğum günü paradoksu 🎂 #shorts", "tt_title": "Doğum günü paradoksu",
+  "first_comment": "Sınıfında kaç kişi var? Aynı gün doğan var mı? 👇",
   "caption": "23 kişilik bir sınıfta iki kişinin doğum gününün aynı olma ihtimali kaç? 🎂\n\n"
              "Çoğu kişi %6 falan der… Gerçek cevap: %50,7! Çünkü kişileri değil, ikilileri saymalısın: "
              "23 kişiden 253 farklı ikili çıkar. 50 kişide ihtimal %97'ye çıkar.\n"

@@ -15,7 +15,28 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
 - Onay: **her video yayından önce kullanıcı onayı gerekir** (kullanıcı aksini söyleyene kadar).
 - Ayarlar: `config.json` (ses motoru, yapay zekâ etiketi vb.)
 
-## Tarz: ses, hareket, anlatım (kullanıcı isteği, 3 Aralık'tan itibaren — bütün formatlarda geçerli)
+## ⚠️ ÖNCE OKU — 4 Aralık 2026 kararları (aşağıdaki eski kurallarla çelişirse BUNLAR geçerli)
+1. **Haftalık toplu plan (4–10 Aralık):** Kullanıcı bu haftanın 7 videosunu ÖNCEDEN ONAYLADI ve "bir hafta benden onay
+   istemeden saatinde at" dedi. Videolar Buffer'da her gün 16:00'ya planlandı (`topics/haftalik-plan.md`).
+   Bu tarihlerde günlük görev: **yeni video üretme, onay isteme, bildirim (PushNotification) gönderme.** Yalnızca:
+   (a) Buffer'da bugünkü 3 gönderinin `scheduled`/`sent` olduğunu kontrol et (hata varsa PushNotification ile bildir);
+   (b) dünkü bölümün gönderileri `sent` ise `get_post` ile `externalLink`'leri al, `comments/answers.json`'a `posts` olarak yaz,
+   `topics/kullanilan.md` ve `topics/haftalik-plan.md`'de "yayınlandı" yap, commit + push; (c) SendUserMessage ile tek satır özet.
+   11 Aralık'tan itibaren normal akışa dön (onay gerekir).
+2. **Tarz = HİKÂYE MOTORU** (`engine/story.py`, `"style": "story"`, `"theme": "light"`): kullanıcının referans videosuna göre.
+   Bütün formatlar bu motorla üretilir; `engine/build.py` (eski slayt tarzı) KULLANILMAZ. Örnekler: `episodes/004-dogum-gunu`,
+   `005`…`009`, `003-sonsuz-toplam`. Kurallar:
+   - **Ses tek parça:** metnin tamamı ElevenLabs `with-timestamps` ile tek seferde okunur (kesik cümle yok). `ELEVENLABS_API_KEY`
+     ve `ELEVENLABS_VOICE_ID` ortam değişkenleri gerekir; yoksa Chatterbox'a DÜŞME — üretmeyi durdur ve kullanıcıya bildir.
+   - **Ekranda tek odak**, beyaz kâğıt zemin + koyu altın vurgu; sol üstte küçük etiket (`label`), isteğe bağlı italik `title`.
+     Görseller söylendiği kelimede belirir (`cue: {"at": "kelime", "n": k, "dt": sn}`). Görsel türleri: big, lines, square, graph, geo, end.
+   - **Anlatım hikâye gibi:** izleyiciye bir şey yaptıran/soran kanca → örnek → şaşırtıcı sonuç → neden → sınav bağlantısı →
+     soru ya da düşündüren kapanış. ~130 kelime/dk, 35–50 sn. Sayıları `text`'te yazıyla, `sub`'da rakamla yaz.
+   - Soru varsa `answer` alanı doldurulur (yorum tebrik görevi kullanır); `yt_title`, `tt_title`, `first_comment` alanları da doldurulur.
+   - Cue kelimesi başka bir kelimenin başı olmasın ("iki" → "ikilileri" de eşleşir): kontak sayfasında senkronu kontrol et.
+3. Kart serisi (19:00 carousel) hikâye tarzında üretilmiyor (kullanıcı ayrıca isterse eklenir).
+
+## Tarz: ses, hareket, anlatım (3 Aralık — ESKİ, yalnızca build.py için; yukarıdaki 4 Aralık kararları önceliklidir)
 - **Ses:** ElevenLabs. `ELEVENLABS_API_KEY` ve `ELEVENLABS_VOICE_ID` ortam değişkenleri tanımlıysa `build.py` otomatik
   ElevenLabs kullanır (anahtar ASLA depoya yazılmaz; depo herkese açık). Tanımlı değilse Chatterbox'a düşer — bu durumda
   kullanıcıya onay mesajında "ElevenLabs anahtarı bulunamadı, eski sesle üretildi" diye açıkça yaz.

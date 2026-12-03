@@ -1,0 +1,42 @@
+{
+ "duration": 41.12,
+ "min_clarity": 0.418,
+ "scenes": [
+  {
+   "say": "Bir üçgende bir köşeden, karşı kenarın tam ortasına bir çizgi çek. Buna kenarortay denir.",
+   "heard": "Bir üç gende bir köşeden karşı kenarın tam ortasına bir çizgi çek. Buna \"Kener Ortay\" denir.",
+   "clarity": 0.986
+  },
+  {
+   "say": "Üç kenarortayı da çiz. Hepsi tek bir noktada buluşur. Bu noktaya ağırlık merkezi denir.",
+   "heard": "Üç kenar ortayı da çiz. Hepsi tek bir noktada buluşur. Bu noktaya ağırlık merkezi denir.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Ve ağırlık merkezi, her kenarortayı ikiye bir oranında böler. Köşeye yakın parça, iki kat uzundur.",
+   "heard": "ve ağırlık merkezi her kenar ortayı ikiye bir oranında böler. Köşeye yakın parça iki kat uzundur.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Yani a ge, ge de'nin iki katı. Bütün kenarortay ise, ge de'nin üç katı.",
+   "heard": "Yani AG, GD'nin iki katı. Bütün kenar ortayı ise GD'nin üç katı.",
+   "clarity": 0.94
+  },
+  {
+   "say": "Bonus kural: dik üçgende, hipotenüse çizilen kenarortay, hipotenüsün tam yarısıdır.",
+   "heard": "bonus kural, dik üçgen de hipotenuse çizilen kenar ortay, hipotenüsün tam yarısıdır.",
+   "clarity": 0.986
+  },
+  {
+   "say": "Şimdi sıra sende: a de on sekiz ise, a ge kaç? Cevabını yorumlara yaz.",
+   "heard": "Şimdi sıra sende.",
+   "clarity": 0.418
+  },
+  {
+   "say": "Kaydet, sınavdan önce bak. Takip etmeyi unutma.",
+   "heard": "Kaydet, sınavdan önce bak, takip etmeyi unutma.",
+   "clarity": 1.0
+  }
+ ],
+ "engine": "story/elevenlabs"
+}

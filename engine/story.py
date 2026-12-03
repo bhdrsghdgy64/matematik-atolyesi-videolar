@@ -232,7 +232,7 @@ def draw_square(x, v, bt, t, a):
         p = ease((t - tt) / 0.35); r = pc["rect"]
         rx, ry, rw, rh = X0 + r[0] * S, Y0 + r[1] * S, (r[2] - r[0]) * S, (r[3] - r[1]) * S
         x.save(); x.translate(0, (1 - p) * -30)
-        x.set_source_rgba(*GOLD, shades[i % 8] * 0.55 * a * p); x.rectangle(rx + 3, ry + 3, rw - 6, rh - 6); x.fill()
+        x.set_source_rgba(*GOLD, shades[pc.get("shade", i) % 8] * 0.55 * a * p); x.rectangle(rx + 3, ry + 3, rw - 6, rh - 6); x.fill()
         x.set_source_rgba(*GOLD2, 0.9 * a * p); x.set_line_width(2); x.rectangle(rx + 3, ry + 3, rw - 6, rh - 6); x.stroke()
         if pc.get("label"): text(x, pc["label"], rx + rw / 2, ry + rh / 2 + pc.get("ls", 60) * 0.35, pc.get("ls", 60), INK, a * p)
         x.restore()
@@ -292,7 +292,41 @@ def draw_end(x, v, bt, t, a):
             x.set_source_rgba(*GOLD, 0.6 * a * e2); x.rectangle(540 - 110 * e2, 1280, 220 * e2, 2); x.fill()
 
 
-DRAW = {"big": draw_big, "square": draw_square, "lines": draw_lines, "graph": draw_graph, "end": draw_end}
+def draw_geo(x, v, bt, t, a):
+    """v: {pts: {ad: [x, y]} (ekran koordinatı), items: [...]} — üçgen/doğru parçası çizimleri, söylenen kelimede belirir.
+    item türleri: poly {pts}, seg {from, to, dash?}, dot {at, r?}, label {at, text, off?, size?}, tick {from, to, n?}.
+    Ortak: cue (yoksa bölüm başında sırayla), color: gold|ink|dim, w (çizgi kalınlığı)."""
+    P = v["pts"]; base = bt["t0"] + 0.15
+    for i, it in enumerate(v["items"]):
+        tt = cue_time(bt, it.get("cue"), base + 0.12 * i)
+        if t < tt: continue
+        p = (t - tt) / 0.5; e = ease(p); col = {"gold": GOLD, "ink": INK, "dim": DIM}.get(it.get("color", "ink"), INK)
+        x.set_line_cap(cairo.LINE_CAP_ROUND); x.set_line_join(cairo.LINE_JOIN_ROUND); typ = it["type"]
+        if typ in ("seg", "poly"):
+            pts = [P[it["from"]], P[it["to"]]] if typ == "seg" else [P[q] for q in it["pts"]] + [P[it["pts"][0]]]
+            L = [math.dist(pts[k], pts[k + 1]) for k in range(len(pts) - 1)]; rem = sum(L) * e
+            if it.get("dash"): x.set_dash([16, 12])
+            x.move_to(*pts[0])
+            for k, l in enumerate(L):
+                if rem <= 0: break
+                f = min(1, rem / l); A_, B_ = pts[k], pts[k + 1]; x.line_to(A_[0] + (B_[0] - A_[0]) * f, A_[1] + (B_[1] - A_[1]) * f); rem -= l
+            x.set_source_rgba(*col, a); x.set_line_width(it.get("w", 5)); x.stroke(); x.set_dash([])
+        elif typ == "dot":
+            Q = P[it["at"]]; r = it.get("r", 11) * (0.6 + 0.4 * back(p))
+            x.arc(Q[0], Q[1], r, 0, 2 * math.pi); x.set_source_rgba(*col, a * min(1, p * 3)); x.fill()
+        elif typ == "label":
+            Q = P[it["at"]]; o = it.get("off", [0, -30]); sz = it.get("size", 46)
+            text(x, it["text"], Q[0] + o[0], Q[1] + o[1] + sz * 0.35, sz, col, a * min(1, p * 2.5), italic=it.get("italic", False))
+        elif typ == "tick":
+            A_, B_ = P[it["from"]], P[it["to"]]; M = ((A_[0] + B_[0]) / 2, (A_[1] + B_[1]) / 2)
+            d = (B_[0] - A_[0], B_[1] - A_[1]); n_ = math.hypot(*d); u = (d[0] / n_, d[1] / n_); nr = (-u[1], u[0])
+            for k in range(it.get("n", 1)):
+                o = (k - (it.get("n", 1) - 1) / 2) * 12; C_ = (M[0] + u[0] * o, M[1] + u[1] * o)
+                x.move_to(C_[0] - nr[0] * 16, C_[1] - nr[1] * 16); x.line_to(C_[0] + nr[0] * 16, C_[1] + nr[1] * 16)
+            x.set_source_rgba(*col, a * e); x.set_line_width(4); x.stroke()
+
+
+DRAW = {"big": draw_big, "square": draw_square, "lines": draw_lines, "graph": draw_graph, "end": draw_end, "geo": draw_geo}
 
 
 def frame(x, bg, beats, i, t):

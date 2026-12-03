@@ -1,0 +1,37 @@
+{
+ "duration": 31.83,
+ "min_clarity": 0.315,
+ "scenes": [
+  {
+   "say": "Bir, artı üç, artı beş, artı yedi. Bu toplamın gizli bir sırrı var.",
+   "heard": "1 + 3 + 5 + 7. Bu toplamın gizli bir sırrı var.",
+   "clarity": 0.864
+  },
+  {
+   "say": "Bir kare çiz. Etrafına üç kare ekle. Sonra beş, sonra yedi.",
+   "heard": "Bir kare çiz. Etrafına üç kare ekle. Sonra beş sonra yedi.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Her seferinde yine bir kare çıkıyor! Bir, dört, dokuz, on altı.",
+   "heard": "Her seferinde yine bir kare çıkıyor. 1-4-9-16",
+   "clarity": 1.0
+  },
+  {
+   "say": "Yani ardışık tek sayıları topladıkça, hep bir tam kare elde edersin.",
+   "heard": "Yani ardışık tek sayıları topladıkça hep bir tam kara elde edersin.",
+   "clarity": 0.982
+  },
+  {
+   "say": "Şimdi sıra sende: birden on dokuza kadar tek sayıların toplamı kaç? Cevabını yorumlara yaz.",
+   "heard": "Şimdi sıra sende.",
+   "clarity": 0.315
+  },
+  {
+   "say": "Kaydet, arkadaşına gönder. Takip etmeyi unutma.",
+   "heard": "Kaydet, arkadaşına gönder. Takip etmeyi unutma.",
+   "clarity": 1.0
+  }
+ ],
+ "engine": "story/elevenlabs"
+}
