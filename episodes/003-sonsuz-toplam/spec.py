@@ -91,7 +91,7 @@ spec = {
        T(C, 570, "= (1/2) ÷ (1/2) = 1", 76, "yellow")],
      "formula": [["S = ", "white"], ["1", "yellow"]], "formula_size": 90,
      "note": "Sınavda bu formülle 5 saniyede bulursun",
-     "say": "AYT formülü de aynısını söyler: yarım bölü yarım, bir!",
+     "say": "A, ye, te formülü de aynısını söyler: yarım bölü yarım, bir!",
      "sub_text": "AYT formülü de aynısını söyler: 1/2 ÷ 1/2 = 1!"},
     {"kind": "question", "badge": "SENCE?", "title": "Buna inanıyor musun?", "subtitle": "Sonsuz parça, tek çikolata",
      "countdown": False, "points": {},

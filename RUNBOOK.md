@@ -31,6 +31,7 @@ saat 16:00'da (Europe/Istanbul) Instagram Reels, YouTube Shorts ve TikTok'ta yay
   5. Varsa **TYT/AYT bağlantısı** tek sahnede ("Sınavda bu formülle 5 saniyede bulursun").
   6. **Çıkış merak bırakır** ("Takip et, yarın beş saniyelik test var!") — yarının formatına göre.
   7. Emoji başlıklarda/ekran yazısında kullanma (font çizemiyor); yalnızca açıklama metninde.
+  8. `say` içinde kısaltmaları harf harf yaz: "A, ye, te" (AYT), "Te, ye, te" (TYT), "ke, pe, se, se" (KPSS); ElevenLabs "AYT"yi "ayet" okuyor.
 
 ## Adımlar
 1. **Depoyu al:** depoyu push erişimiyle oturuma ekle ve klonla. `config.json` dosyasını oku.
