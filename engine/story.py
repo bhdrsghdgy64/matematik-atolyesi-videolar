@@ -258,9 +258,10 @@ def draw_graph(x, v, bt, t, a):
         c_ = cues[i] if i < len(cues) else None
         times.append(cue_time(bt, c_) if c_ else (times[-1] + v.get("step", 0.28) if times else bt["t0"] + 0.3))
     x.set_source_rgba(*DIM, 0.35 * a); x.set_line_width(2); x.move_to(L, B); x.line_to(R, B); x.stroke()
+    if v.get("xlabel_title"): text(x, v["xlabel_title"], 540, B + 100, 26, DIM, a, fam=MONO, track=3)
     lt = cue_time(bt, v.get("line_cue"), bt["t0"] + 0.3)
     if t >= lt:
-        e = ease((t - lt) / 0.6); yy = B - (B - T) * 1.0
+        e = ease((t - lt) / 0.6); yy = B - (B - T) * v.get("line_value", 1.0)
         x.set_dash([14, 10]); x.set_source_rgba(*GOLD, 0.8 * a * e); x.set_line_width(3); x.move_to(L, yy); x.line_to(L + (R - L) * e, yy); x.stroke(); x.set_dash([])
         text(x, v.get("line_label", "1"), L - 40, yy + 16, 48, GOLD, a * e)
     pts = [(L + (R - L) * (i + 0.5) / len(vals), B - (B - T) * val) for i, val in enumerate(vals)]
@@ -274,6 +275,7 @@ def draw_graph(x, v, bt, t, a):
             else: x.line_to(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * frac, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * frac)
         x.stroke()
         for i in shown:
+            if v.get("xlabels"): text(x, str(v["xlabels"][i]), pts[i][0], B + 48, 30, DIM, a, fam=MONO)
             x.arc(*pts[i], 7 if i < n else 7 + 5 * (1 - frac), 0, 2 * math.pi); x.set_source_rgba(*(INK if i < n else GOLD2), a); x.fill()
         txt = v["labels"][n] if v.get("labels") else str(vals[n])
         text(x, txt, 540, 560, 170, GOLD, a * min(1, (t - times[n]) / 0.15), glow=1.0)
@@ -281,7 +283,7 @@ def draw_graph(x, v, bt, t, a):
 
 def draw_end(x, v, bt, t, a):
     e = ease((t - bt["t0"]) / 0.6)
-    text(x, v.get("big", "?"), 540, 900, 280, GOLD, a * e, glow=1.0)
+    text(x, v.get("big", "?"), 540, 900, v.get("size", 280), GOLD, a * e, glow=1.0)
     text(x, v.get("line", ""), 540, 1080, 48, INK, a * ease((t - bt["t0"] - 0.5) / 0.5), italic=True)
     if v.get("follow_cue"):
         tt = cue_time(bt, v["follow_cue"]); e2 = ease((t - tt) / 0.5)

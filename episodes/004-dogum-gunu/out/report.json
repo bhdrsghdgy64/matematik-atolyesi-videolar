@@ -1,0 +1,42 @@
+{
+ "duration": 43.02,
+ "min_clarity": 0.943,
+ "scenes": [
+  {
+   "say": "Bir sınıfta yirmi üç kişi var. Sence ikisinin doğum gününün aynı olma ihtimali kaç?",
+   "heard": "Bir sınıfta 23 kişi var. Sence ikisinin doğum gününün aynı olma ihtimali kaç?",
+   "clarity": 1.0
+  },
+  {
+   "say": "Yılda üç yüz altmış beş gün var. Yirmi üç kişi çok az. Çoğu kişi yüzde altı falan der.",
+   "heard": "Yılda 365 gün var. 23 kişi çok az. Çoğu kişi %6 falan der.",
+   "clarity": 0.961
+  },
+  {
+   "say": "Gerçek cevap: yüzde elliden fazla! Yazı tura atmak kadar.",
+   "heard": "Gerçek cevap, %50'den fazla yazı tura atmak kadar.",
+   "clarity": 0.943
+  },
+  {
+   "say": "Sır şu: kişileri değil, ikilileri say. Yirmi üç kişiden tam iki yüz elli üç farklı ikili çıkar. Her ikili, yeni bir şans.",
+   "heard": "Sır şu, kişileri değil, ikilileri say. 23 kişiden tam 253 farklı ikili çıkar. Her ikili yeni bir şans.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Kişi sayısı arttıkça ihtimal fırlıyor. Elli kişide yüzde doksan yedi. Yetmiş kişide neredeyse kesin.",
+   "heard": "kişi sayısı arttıkça ihtimal fırlıyor. 50 kişi de %97, 70 kişi de neredeyse kesin.",
+   "clarity": 0.969
+  },
+  {
+   "say": "Sınavda bunu tümleyenle çözersin: hepsinin farklı olma ihtimalini bul, birden çıkar.",
+   "heard": "Sınavda bunu tümleyenle çözersin. Hepsinin farklı olma ihtimalini bul, birden çıkar.",
+   "clarity": 1.0
+  },
+  {
+   "say": "Sınıfında kaç kişi var? Bir dene, sonucu yorumlara yaz. Takip etmeyi unutma.",
+   "heard": "Sınıfında kaç kişi var? Bir dene, sonucu yorumlara yaz. Takip etmeyi unutma.",
+   "clarity": 1.0
+  }
+ ],
+ "engine": "story/elevenlabs"
+}
