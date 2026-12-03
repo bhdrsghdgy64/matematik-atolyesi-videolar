@@ -1,6 +1,6 @@
 {
- "duration": 28.271,
- "min_clarity": 0.932,
+ "duration": 42.187,
+ "min_clarity": 0.857,
  "scenes": [
   {
    "say": "Bu imkânsız gibi ama doğru!",
@@ -9,34 +9,46 @@
    "voice_similarity": 0.772
   },
   {
-   "say": "İpi bir metre uzat, altından yumruğun geçer!",
-   "heard": "İpi bir metre uzat, altından yumruğun geçer.",
+   "say": "Dünyayı saran ipi bir metre uzatsak, ip ne kadar kalkar?",
+   "heard": "Dünyayı saran ipi bir metce uzatsak, ip ne kadar kalkar?",
+   "clarity": 0.978,
+   "voice_similarity": 0.818
+  },
+  {
+   "say": "Çevre, iki pi çarpı yarıçap. Yeni yarıçap er artı ha.",
+   "heard": "Çevre 2P çarpı yarış up. Yeni yarış up er artı ha.",
+   "clarity": 0.889,
+   "voice_similarity": 0.788
+  },
+  {
+   "say": "Parantezi aç: iki pi erler gider, iki pi ha kalır.",
+   "heard": "Parantezi aç, iki pi erler gider, iki pi ha kalır.",
    "clarity": 1.0,
-   "voice_similarity": 0.841
+   "voice_similarity": 0.818
   },
   {
-   "say": "Çevre iki pi çarpı yarıçap. Fark sadece iki pi çarpı ha.",
-   "heard": "Çevre iki pi çarpı yarışap. Vark sadece iki pi çarpı ha.",
-   "clarity": 0.955,
-   "voice_similarity": 0.795
+   "say": "Bir bölü altı virgül yirmi sekiz: yaklaşık on altı santim!",
+   "heard": "Bir bölü 6,28. Yaklaşık 16 cm.",
+   "clarity": 0.857,
+   "voice_similarity": 0.848
   },
   {
-   "say": "Boşluk yaklaşık on altı santim. Dünya da olsa, top da olsa!",
-   "heard": "Boşluk yaklaşık 16 cm. Dünya da olsa, top da olsa.",
-   "clarity": 0.932,
-   "voice_similarity": 0.786
+   "say": "Formülde er yok: futbol topu da, Dünya da aynı!",
+   "heard": "Formülde er yok. Futbol topu da, dünyada aynı.",
+   "clarity": 1.0,
+   "voice_similarity": 0.74
   },
   {
    "say": "Buna inanıyor musun? Yorumlara yaz!",
-   "heard": "Buna inanıyor musun? Yorumlara yaz!",
+   "heard": "Buna inanıyor musun? Yorumlara yaz.",
    "clarity": 1.0,
-   "voice_similarity": 0.77
+   "voice_similarity": 0.814
   },
   {
    "say": "Kaydet, arkadaşına gönder!",
    "heard": "Kaydet, arkadaşına gönder.",
    "clarity": 1.0,
-   "voice_similarity": 0.81
+   "voice_similarity": 0.761
   }
  ]
 }

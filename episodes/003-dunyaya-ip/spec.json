@@ -1,9 +1,9 @@
 {
  "topic": "Dünyaya İp Sarmak",
- "rule_count": 3,
+ "rule_count": 5,
  "format": "paradoks",
  "publish_date": "2026-12-03",
- "caption": "Dünyanın etrafına sıkıca sarılmış ipi sadece 1 metre uzatsan ip yerden ne kadar kalkar? 🌍\n\nCevap şaşırtıcı: yaklaşık 16 cm! Çevre = 2πr olduğu için 2π·h = 1 m → h = 1 ÷ 2π ≈ 16 cm. Dünya da olsa futbol topu da olsa boşluk aynı 🤯\n\nBuna inanıyor musun? Yorumlara yaz! Kaydet, arkadaşına gönder 📌",
+ "caption": "Dünyanın etrafına sıkıca sarılmış ipi sadece 1 metre uzatsan ip yerden ne kadar kalkar? 🌍\n\nÇoğu kişi \"hiç fark etmez\" der ama cevap yaklaşık 16 cm!\n1️⃣ Çevre = 2π · yarıçap\n2️⃣ Yeni ip − eski ip = 2π(R + h) − 2πR = 2π · h = 1 m\n3️⃣ h = 1 ÷ 2π ≈ 1 ÷ 6,28 ≈ 0,159 m ≈ 16 cm\nFormülde R yok: Dünya da olsa futbol topu da olsa boşluk aynı 🤯\n\nBuna inanıyor musun? Yorumlara yaz! Kaydet, arkadaşına gönder 📌",
  "hashtags": [
   "#matematik",
   "#geometri",
@@ -35,7 +35,7 @@
   {
    "kind": "rule",
    "rule_index": 1,
-   "badge": "İDDİA",
+   "badge": "SORU",
    "title": "Ekvatora sarılı ipi 1 m uzat",
    "points": {
     "O": [
@@ -141,15 +141,193 @@
     ]
    ],
    "formula_size": 80,
-   "note": "Altından yumruğun rahatça geçer!",
-   "say": "İpi bir metre uzat, altından yumruğun geçer!",
-   "sub_text": "İpi 1 metre uzat, altından yumruğun geçer!"
+   "note": "İp her yerden eşit kalkıyor. h kaç?",
+   "say": "Dünyayı saran ipi bir metre uzatsak, ip ne kadar kalkar?",
+   "sub_text": "Dünyayı saran ipi 1 metre uzatsak, ip ne kadar kalkar?"
   },
   {
    "kind": "rule",
    "rule_index": 2,
-   "badge": "NEDEN?",
+   "badge": "ADIM 1",
    "title": "Çevre = 2π · yarıçap",
+   "points": {
+    "O": [
+     500,
+     290
+    ]
+   },
+   "items": [
+    {
+     "type": "circle",
+     "center": "O",
+     "r": 190,
+     "color": "cyan",
+     "width": 6
+    },
+    {
+     "type": "seg",
+     "from": "O",
+     "to": [
+      310,
+      290
+     ],
+     "color": "cyan",
+     "width": 5
+    },
+    {
+     "type": "text",
+     "at": [
+      405.0,
+      268
+     ],
+     "text": "R",
+     "size": 50,
+     "color": "cyan"
+    },
+    {
+     "type": "circle",
+     "center": "O",
+     "r": 240,
+     "color": "yellow",
+     "width": 5
+    },
+    {
+     "type": "seg",
+     "from": "O",
+     "to": [
+      740,
+      290
+     ],
+     "color": "yellow",
+     "width": 5
+    },
+    {
+     "type": "text",
+     "at": [
+      610,
+      268
+     ],
+     "text": "R + h",
+     "size": 46,
+     "color": "yellow"
+    },
+    {
+     "type": "dot",
+     "at": "O",
+     "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      620
+     ],
+     "text": "Eski ip = 2πR",
+     "size": 52,
+     "color": "cyan"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      690
+     ],
+     "text": "Yeni ip = 2π(R + h)",
+     "size": 52,
+     "color": "yellow"
+    }
+   ],
+   "formula": [
+    [
+     "Yeni ip",
+     "yellow"
+    ],
+    [
+     " − ",
+     "white"
+    ],
+    [
+     "Eski ip",
+     "cyan"
+    ],
+    [
+     " = 1 m",
+     "white"
+    ]
+   ],
+   "formula_size": 76,
+   "note": "Çizim ölçekli değil",
+   "say": "Çevre, iki pi çarpı yarıçap. Yeni yarıçap er artı ha.",
+   "sub_text": "Çevre = 2π · yarıçap. Yeni yarıçap R + h."
+  },
+  {
+   "kind": "rule",
+   "rule_index": 3,
+   "badge": "ADIM 2",
+   "title": "Farkı 1 m'ye eşitle",
+   "points": {},
+   "items": [
+    {
+     "type": "text",
+     "at": [
+      500,
+      100
+     ],
+     "text": "2π(R + h) − 2πR = 1",
+     "size": 64,
+     "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      220
+     ],
+     "text": "2πR + 2πh − 2πR = 1",
+     "size": 64,
+     "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      330
+     ],
+     "text": "2πR'ler birbirini götürür",
+     "size": 48,
+     "color": "magenta"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      480
+     ],
+     "text": "2π · h = 1 m",
+     "size": 96,
+     "color": "yellow"
+    }
+   ],
+   "formula": [
+    [
+     "R",
+     "cyan"
+    ],
+    [
+     " yok oldu!",
+     "white"
+    ]
+   ],
+   "formula_size": 90,
+   "note": "Dünyanın büyüklüğü işe karışmıyor",
+   "say": "Parantezi aç: iki pi erler gider, iki pi ha kalır.",
+   "sub_text": "Parantezi aç: 2πR'ler gider, 2π · h kalır."
+  },
+  {
+   "kind": "rule",
+   "rule_index": 4,
+   "badge": "ADIM 3",
+   "title": "h'yi bul",
    "points": {},
    "items": [
     {
@@ -157,94 +335,6 @@
      "at": [
       500,
       110
-     ],
-     "text": "Eski ip:  2πR",
-     "size": 70,
-     "color": "cyan"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      240
-     ],
-     "text": "Yeni ip:  2π(R + h)",
-     "size": 70,
-     "color": "yellow"
-    },
-    {
-     "type": "seg",
-     "from": [
-      200,
-      300
-     ],
-     "to": [
-      800,
-      300
-     ],
-     "color": "white",
-     "width": 4
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      410
-     ],
-     "text": "Fark:  2π · h = 1 m",
-     "size": 70,
-     "color": "magenta"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      560
-     ],
-     "text": "R sadeleşti!",
-     "size": 60,
-     "color": "white"
-    }
-   ],
-   "formula": [
-    [
-     "2π",
-     "white"
-    ],
-    [
-     " · ",
-     "white"
-    ],
-    [
-     "h",
-     "magenta"
-    ],
-    [
-     " = ",
-     "white"
-    ],
-    [
-     "1 m",
-     "yellow"
-    ]
-   ],
-   "formula_size": 90,
-   "note": "Dünyanın büyüklüğü hiç önemli değil",
-   "say": "Çevre iki pi çarpı yarıçap. Fark sadece iki pi çarpı ha.",
-   "sub_text": "Çevre 2π çarpı yarıçap. Fark sadece 2π · h."
-  },
-  {
-   "kind": "rule",
-   "rule_index": 3,
-   "badge": "SONUÇ",
-   "title": "Boşluk ne kadar?",
-   "points": {},
-   "items": [
-    {
-     "type": "text",
-     "at": [
-      500,
-      130
      ],
      "text": "h = 1 m ÷ 2π",
      "size": 80,
@@ -254,17 +344,27 @@
      "type": "text",
      "at": [
       500,
-      280
+      230
      ],
-     "text": "h ≈ 0,159 m",
-     "size": 80,
+     "text": "2π ≈ 6,28",
+     "size": 60,
+     "color": "gray"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      350
+     ],
+     "text": "h ≈ 1 ÷ 6,28 ≈ 0,159 m",
+     "size": 64,
      "color": "cyan"
     },
     {
      "type": "text",
      "at": [
       500,
-      470
+      550
      ],
      "text": "≈ 16 cm",
      "size": 150,
@@ -282,24 +382,23 @@
     ]
    ],
    "formula_size": 90,
-   "note": "Dünya da olsa top da olsa aynı!",
-   "say": "Boşluk yaklaşık on altı santim. Dünya da olsa, top da olsa!",
-   "sub_text": "Boşluk ≈ 16 cm. Dünya da olsa, top da olsa!"
+   "note": "Altından yumruğun rahatça geçer!",
+   "say": "Bir bölü altı virgül yirmi sekiz: yaklaşık on altı santim!",
+   "sub_text": "1 ÷ 6,28: yaklaşık 16 cm!"
   },
   {
-   "kind": "question",
-   "badge": "SENCE?",
-   "title": "Buna inanıyor musun?",
-   "subtitle": "Futbol topu ya da Dünya: boşluk ≈ 16 cm",
-   "countdown": false,
+   "kind": "rule",
+   "rule_index": 5,
+   "badge": "KARŞILAŞTIR",
+   "title": "Top mu, Dünya mı?",
    "points": {
     "O1": [
      250,
-     330
+     290
     ],
     "O2": [
      690,
-     330
+     290
     ]
    },
    "items": [
@@ -314,7 +413,7 @@
      "type": "text",
      "at": [
       250,
-      344
+      304
      ],
      "text": "TOP",
      "size": 40,
@@ -323,7 +422,7 @@
     {
      "type": "circle",
      "center": "O1",
-     "r": 125,
+     "r": 115,
      "color": "yellow",
      "width": 4,
      "step": 1
@@ -331,7 +430,7 @@
     {
      "type": "circle",
      "center": "O2",
-     "r": 205,
+     "r": 200,
      "color": "cyan",
      "width": 5
     },
@@ -339,7 +438,7 @@
      "type": "text",
      "at": [
       690,
-      344
+      304
      ],
      "text": "DÜNYA",
      "size": 44,
@@ -348,7 +447,7 @@
     {
      "type": "circle",
      "center": "O2",
-     "r": 250,
+     "r": 240,
      "color": "yellow",
      "width": 4,
      "step": 3
@@ -356,12 +455,99 @@
     {
      "type": "text",
      "at": [
-      500,
-      660
+      250,
+      590
      ],
-     "text": "İkisinde de +1 m ip → h ≈ 16 cm",
+     "text": "R ≈ 11 cm",
      "size": 44,
+     "color": "gray"
+    },
+    {
+     "type": "text",
+     "at": [
+      690,
+      590
+     ],
+     "text": "R ≈ 6378 km",
+     "size": 44,
+     "color": "gray",
+     "step": 4
+    },
+    {
+     "type": "text",
+     "at": [
+      250,
+      655
+     ],
+     "text": "h ≈ 16 cm",
+     "size": 50,
+     "color": "yellow",
+     "step": 5
+    },
+    {
+     "type": "text",
+     "at": [
+      690,
+      655
+     ],
+     "text": "h ≈ 16 cm",
+     "size": 50,
+     "color": "yellow",
+     "step": 5
+    }
+   ],
+   "formula": [
+    [
+     "İkisinde de h ≈ ",
+     "white"
+    ],
+    [
+     "16 cm",
+     "yellow"
+    ]
+   ],
+   "formula_size": 80,
+   "note": "Çünkü formülde R yok!",
+   "say": "Formülde er yok: futbol topu da, Dünya da aynı!",
+   "sub_text": "Formülde R yok: futbol topu da, Dünya da aynı!"
+  },
+  {
+   "kind": "question",
+   "badge": "SENCE?",
+   "title": "Buna inanıyor musun?",
+   "subtitle": "İlk tahminin neydi?",
+   "countdown": false,
+   "points": {},
+   "items": [
+    {
+     "type": "text",
+     "at": [
+      500,
+      250
+     ],
+     "text": "+1 m ip",
+     "size": 110,
      "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      420
+     ],
+     "text": "↓",
+     "size": 90,
+     "color": "gray"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      600
+     ],
+     "text": "≈ 16 cm boşluk",
+     "size": 110,
+     "color": "yellow"
     }
    ],
    "note": "Yorumlara yaz!",
