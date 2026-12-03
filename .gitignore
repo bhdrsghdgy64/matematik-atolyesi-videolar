@@ -3,3 +3,6 @@ episodes/*/out/*.mp4
 episodes/*/out/*.wav
 __pycache__/
 episodes/*/out/*.mp3
+dizi/*/*/out/*.mp4
+dizi/*/*/out/*.mp3
+dizi/*/*/out/*.wav
