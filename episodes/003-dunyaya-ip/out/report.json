@@ -1,0 +1,42 @@
+{
+ "duration": 28.271,
+ "min_clarity": 0.932,
+ "scenes": [
+  {
+   "say": "Bu imkânsız gibi ama doğru!",
+   "heard": "Bu imkansız gibi ama doğru.",
+   "clarity": 0.977,
+   "voice_similarity": 0.772
+  },
+  {
+   "say": "İpi bir metre uzat, altından yumruğun geçer!",
+   "heard": "İpi bir metre uzat, altından yumruğun geçer.",
+   "clarity": 1.0,
+   "voice_similarity": 0.841
+  },
+  {
+   "say": "Çevre iki pi çarpı yarıçap. Fark sadece iki pi çarpı ha.",
+   "heard": "Çevre iki pi çarpı yarışap. Vark sadece iki pi çarpı ha.",
+   "clarity": 0.955,
+   "voice_similarity": 0.795
+  },
+  {
+   "say": "Boşluk yaklaşık on altı santim. Dünya da olsa, top da olsa!",
+   "heard": "Boşluk yaklaşık 16 cm. Dünya da olsa, top da olsa.",
+   "clarity": 0.932,
+   "voice_similarity": 0.786
+  },
+  {
+   "say": "Buna inanıyor musun? Yorumlara yaz!",
+   "heard": "Buna inanıyor musun? Yorumlara yaz!",
+   "clarity": 1.0,
+   "voice_similarity": 0.77
+  },
+  {
+   "say": "Kaydet, arkadaşına gönder!",
+   "heard": "Kaydet, arkadaşına gönder.",
+   "clarity": 1.0,
+   "voice_similarity": 0.81
+  }
+ ]
+}
