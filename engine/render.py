@@ -164,10 +164,63 @@ def glow_stroke(x, color, width, a, glow):
     x.set_source_rgba(*c(color, a)); x.set_line_width(width); x.stroke()
 
 
+_NOW = {"t": 0.0}
+
+
+def roach_shape(x, X, Y, L, ang, phase, a=1.0):
+    """Üstten görünen hamamböceği. (X, Y) gövde merkezi, L boy (px), ang yön (radyan), phase bacak salınımı."""
+    x.save(); x.translate(X, Y); x.rotate(ang); x.set_line_cap(cairo.LINE_CAP_ROUND); x.set_line_join(cairo.LINE_JOIN_ROUND)
+    dark = (0.22, 0.1, 0.03, a); mid = (0.48, 0.24, 0.08, a); lite = (0.72, 0.42, 0.17, a)
+    # bacaklar (3 çift), iki parçalı, karşılıklı salınım
+    x.set_source_rgba(*dark); x.set_line_width(max(2, L * 0.025))
+    for i, (bx, base, tip) in enumerate(((0.13, 70, 35), (0.0, 95, 95), (-0.13, 120, 150))):
+        for side in (1, -1):
+            sw = math.sin(phase + i * 2.1 + (0 if side > 0 else math.pi)) * 16
+            a1 = math.radians(base + sw) * side; a2 = math.radians(tip + sw * 0.6) * side
+            P0 = (bx * L, 0); P1 = (P0[0] + math.cos(a1) * L * 0.22, P0[1] + math.sin(a1) * L * 0.22)
+            P2 = (P1[0] + math.cos(a2) * L * 0.26, P1[1] + math.sin(a2) * L * 0.26)
+            x.move_to(*P0); x.line_to(*P1); x.line_to(*P2); x.stroke()
+    # antenler
+    x.set_line_width(max(1.5, L * 0.012))
+    for side in (1, -1):
+        w = math.sin(phase * 0.7) * 0.05 * side
+        x.move_to(L * 0.36, side * L * 0.03)
+        x.curve_to(L * 0.6, side * L * (0.06 + w), L * 0.75, side * L * (0.2 + w), L * 0.95, side * L * (0.32 + w)); x.stroke()
+    # serkuslar
+    for side in (1, -1):
+        x.move_to(-L * 0.36, side * L * 0.05); x.line_to(-L * 0.47, side * L * 0.1); x.stroke()
+    # karın + kanatlar
+    x.save(); x.scale(1, 0.5); x.new_path(); x.arc(-0.04 * L, 0, 0.34 * L, 0, 2 * math.pi); x.restore()
+    g = cairo.LinearGradient(0, -0.17 * L, 0, 0.17 * L)
+    g.add_color_stop_rgba(0, *mid); g.add_color_stop_rgba(0.45, *lite); g.add_color_stop_rgba(1, *mid)
+    x.set_source(g); x.fill_preserve(); x.set_source_rgba(*dark); x.set_line_width(max(2, L * 0.015)); x.stroke()
+    x.move_to(0.2 * L, 0); x.line_to(-0.36 * L, 0); x.stroke()       # kanat ayrımı
+    # göğüs (pronotum) + baş
+    x.save(); x.translate(0.25 * L, 0); x.scale(0.75, 1); x.new_path(); x.arc(0, 0, 0.12 * L, 0, 2 * math.pi); x.restore()
+    x.set_source_rgba(*mid); x.fill_preserve(); x.set_source_rgba(*dark); x.stroke()
+    x.new_path(); x.arc(0.36 * L, 0, 0.05 * L, 0, 2 * math.pi); x.set_source_rgba(*dark); x.fill()
+    x.restore(); x.new_path()
+
+
+def draw_roach_item(x, it, pts, p):
+    A = pt(pts, it.get("from", it.get("at"))); B = pt(pts, it.get("to", it.get("from", it.get("at"))))
+    if p < 0 and it.get("hidden_before"): return
+    if p > 1 and it.get("hide_after"): return
+    q = max(0.0, min(1.0, p)); e = q if it.get("linear", True) else ease(q)
+    X = A[0] + (B[0] - A[0]) * e; Y = A[1] + (B[1] - A[1]) * e
+    ang = math.radians(it["angle"]) if "angle" in it else math.atan2(B[1] - A[1], B[0] - A[0])
+    moving = 0 < p < 1
+    phase = _NOW["t"] * (40 if moving else 2.5)
+    appear = 1.0 if "t0" in it else min(1.0, max(0.0, p) * 3)
+    roach_shape(x, X, Y, it.get("size", 120), ang, phase, it.get("alpha", 1.0) * (appear if not moving else 1.0))
+
+
 def draw_item(x, it, pts, p, labels_done):
     """p: 0..1 animasyon ilerlemesi."""
     if it["type"] == "piece":
         draw_piece(x, it, pts, p); return
+    if it["type"] == "roach":
+        draw_roach_item(x, it, pts, p); return
     if p <= 0: return
     x.new_path(); e = ease(p); typ = it["type"]; col = it.get("color", "white"); a = it.get("alpha", 1.0)
     x.set_line_cap(cairo.LINE_CAP_ROUND); x.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -306,7 +359,7 @@ def scene_title(x, sc, a):
 def draw_scene(x, sc, spec, t, D):
     """t: sahne içi zaman (sn), D: sahne süresi."""
     fade = min(1, t / 0.25, max(0, (D - t) / 0.25))
-    kind = sc["kind"]
+    kind = sc["kind"]; _NOW["t"] = t
     sc["_bar"] = ease(t / max(D - 0.3, 0.1))
     header(x, sc, spec, fade)
     if kind == "intro":
@@ -339,6 +392,13 @@ def draw_scene(x, sc, spec, t, D):
         if spec.get("_yks_days"):
             pill(x, f"YKS'ye {spec['_yks_days']} gün", 540, 1290, 34, "yellow", e4 * fade,
                  fill=(1, 0.76, 0.2, 0.1), border=(1, 0.76, 0.2, 0.7), bold=True)
+        rc = sc.get("roach")
+        if rc:  # ani kanca: ekranın önünden hızla geçen böcek
+            for (x0, y0, x1, y1, t0, t1, L) in rc:
+                if t0 <= t <= t1:
+                    q = (t - t0) / (t1 - t0); a_ = math.atan2(y1 - y0, x1 - x0)
+                    wob = math.sin(q * 18) * 0.12
+                    roach_shape(x, x0 + (x1 - x0) * q, y0 + (y1 - y0) * q + math.sin(q * 9) * 25, L, a_ + wob, t * 45)
         return
     if kind == "outro":
         e1 = ease(t / 0.5)

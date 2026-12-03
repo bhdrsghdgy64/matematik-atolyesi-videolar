@@ -1,0 +1,689 @@
+{
+ "topic": "Hamamböceği Hızı",
+ "rule_count": 4,
+ "format": "gunluk",
+ "publish_date": "2026-12-03",
+ "caption": "Hamamböceği senin boyunda olsaydı ne kadar hızlı koşardı? 🪳💨\n\n1️⃣ Saniyede yaklaşık 1,5 m koşar\n2️⃣ Boyu ~3 cm → 150 ÷ 3 = her saniye kendi boyunun 50 katı\n3️⃣ 1,7 m boyunda olsaydı: 1,7 × 50 = 85 m/sn\n4️⃣ × 3,6 → saatte 306 km! Usain Bolt'un ~7 katı, hızlı trenden hızlı 🚄\n(Varsayımlar yuvarlak: boy 3 cm, hız 1,5 m/sn)\n\nSıra sende: boyun 1,6 m olsaydı saatte kaç km koşardın? Cevabını yorumlara yaz, doğru bilenleri tebrik edeceğiz!",
+ "hashtags": [
+  "#matematik",
+  "#yks",
+  "#tyt",
+  "#ayt",
+  "#kpss",
+  "#lgs",
+  "#reels",
+  "#keşfet",
+  "#hamamböceği",
+  "#oranorantı"
+ ],
+ "answer": {
+  "value": 288,
+  "accept": [
+   "288",
+   "288 km",
+   "288 km/sa",
+   "288km"
+  ],
+  "solution": "1,6 × 50 = 80 m/sn; 80 × 3,6 = 288 km/sa"
+ },
+ "scenes": [
+  {
+   "kind": "intro",
+   "hook": "Senin boyunda olsaydı?",
+   "big": "HAMAMBÖCEĞİ HIZI",
+   "accent": "HIZI",
+   "button": "KAÇ KM/SA?",
+   "sub": "Oran-Orantı • TYT • LGS",
+   "hook_style": "soru",
+   "roach": [
+    [
+     -250,
+     1480,
+     1350,
+     1080,
+     0.0,
+     0.8,
+     280
+    ],
+    [
+     1300,
+     1420,
+     -220,
+     1500,
+     1.6,
+     2.3,
+     170
+    ]
+   ],
+   "say": "Hamamböceği senin boyunda olsaydı ne kadar hızlı koşardı?",
+   "sub_text": "Hamamböceği senin boyunda olsaydı ne kadar hızlı koşardı?"
+  },
+  {
+   "kind": "rule",
+   "rule_index": 1,
+   "badge": "ADIM 1",
+   "title": "1 saniyede 1,5 metre",
+   "points": {},
+   "items": [
+    {
+     "type": "seg",
+     "from": [
+      80,
+      470
+     ],
+     "to": [
+      920,
+      470
+     ],
+     "color": "white",
+     "width": 6,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      80.0,
+      470
+     ],
+     "to": [
+      80.0,
+      510
+     ],
+     "color": "white",
+     "width": 4,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      220.0,
+      470
+     ],
+     "to": [
+      220.0,
+      492
+     ],
+     "color": "white",
+     "width": 4,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      360.0,
+      470
+     ],
+     "to": [
+      360.0,
+      510
+     ],
+     "color": "white",
+     "width": 4,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      500.0,
+      470
+     ],
+     "to": [
+      500.0,
+      492
+     ],
+     "color": "white",
+     "width": 4,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      640.0,
+      470
+     ],
+     "to": [
+      640.0,
+      510
+     ],
+     "color": "white",
+     "width": 4,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      780.0,
+      470
+     ],
+     "to": [
+      780.0,
+      492
+     ],
+     "color": "white",
+     "width": 4,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      920.0,
+      470
+     ],
+     "to": [
+      920.0,
+      510
+     ],
+     "color": "white",
+     "width": 4,
+     "step": 0
+    },
+    {
+     "type": "text",
+     "at": [
+      80.0,
+      565
+     ],
+     "text": "0",
+     "size": 40,
+     "color": "gray",
+     "step": 0
+    },
+    {
+     "type": "text",
+     "at": [
+      360.0,
+      565
+     ],
+     "text": "0,5 m",
+     "size": 40,
+     "color": "gray",
+     "step": 0
+    },
+    {
+     "type": "text",
+     "at": [
+      640.0,
+      565
+     ],
+     "text": "1 m",
+     "size": 40,
+     "color": "gray",
+     "step": 0
+    },
+    {
+     "type": "text",
+     "at": [
+      920.0,
+      565
+     ],
+     "text": "1,5 m",
+     "size": 40,
+     "color": "gray",
+     "step": 0
+    },
+    {
+     "type": "roach",
+     "from": [
+      40,
+      380
+     ],
+     "to": [
+      920,
+      380
+     ],
+     "size": 110,
+     "t0": 0.9,
+     "t1": 1.9
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      200
+     ],
+     "text": "1 saniye!",
+     "size": 60,
+     "color": "magenta",
+     "show": 1.9
+    }
+   ],
+   "formula": [
+    [
+     "1,5 m",
+     "yellow"
+    ],
+    [
+     " / saniye",
+     "white"
+    ]
+   ],
+   "formula_size": 90,
+   "note": "Varsayım: iri bir hamamböceği",
+   "say": "Bir hamamböceği saniyede bir buçuk metre koşabilir.",
+   "sub_text": "Bir hamamböceği saniyede 1,5 metre koşabilir."
+  },
+  {
+   "kind": "rule",
+   "rule_index": 2,
+   "badge": "ADIM 2",
+   "title": "Kendi boyunun kaç katı?",
+   "points": {},
+   "items": [
+    {
+     "type": "roach",
+     "at": [
+      500,
+      190
+     ],
+     "angle": 0,
+     "size": 330
+    },
+    {
+     "type": "seg",
+     "from": [
+      350,
+      380
+     ],
+     "to": [
+      650,
+      380
+     ],
+     "color": "gray",
+     "width": 4
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      445
+     ],
+     "text": "boy ≈ 3 cm",
+     "size": 48,
+     "color": "gray",
+     "step": 1
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      600
+     ],
+     "text": "150 cm ÷ 3 cm = 50",
+     "size": 72,
+     "color": "yellow"
+    }
+   ],
+   "formula": [
+    [
+     "Her saniye ",
+     "white"
+    ],
+    [
+     "50",
+     "yellow"
+    ],
+    [
+     " boy!",
+     "white"
+    ]
+   ],
+   "formula_size": 90,
+   "note": "1,5 m = 150 cm",
+   "say": "Boyu üç santim. Yani her saniye kendi boyunun elli katı!",
+   "sub_text": "Boyu 3 cm. Yani her saniye kendi boyunun 50 katı!"
+  },
+  {
+   "kind": "rule",
+   "rule_index": 3,
+   "badge": "ADIM 3",
+   "title": "Senin boyunda olsaydı?",
+   "points": {},
+   "items": [
+    {
+     "type": "circle",
+     "center": [
+      260,
+      155
+     ],
+     "r": 45,
+     "color": "cyan",
+     "width": 6,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      260,
+      200
+     ],
+     "to": [
+      260,
+      440
+     ],
+     "color": "cyan",
+     "width": 7,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      260,
+      270
+     ],
+     "to": [
+      175,
+      380
+     ],
+     "color": "cyan",
+     "width": 7,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      260,
+      270
+     ],
+     "to": [
+      345,
+      380
+     ],
+     "color": "cyan",
+     "width": 7,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      260,
+      440
+     ],
+     "to": [
+      190,
+      640
+     ],
+     "color": "cyan",
+     "width": 7,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      260,
+      440
+     ],
+     "to": [
+      330,
+      640
+     ],
+     "color": "cyan",
+     "width": 7,
+     "step": 0
+    },
+    {
+     "type": "seg",
+     "from": [
+      100,
+      110
+     ],
+     "to": [
+      100,
+      640
+     ],
+     "color": "gray",
+     "width": 4,
+     "step": 1
+    },
+    {
+     "type": "seg",
+     "from": [
+      80,
+      110
+     ],
+     "to": [
+      120,
+      110
+     ],
+     "color": "gray",
+     "width": 4,
+     "step": 1
+    },
+    {
+     "type": "seg",
+     "from": [
+      80,
+      640
+     ],
+     "to": [
+      120,
+      640
+     ],
+     "color": "gray",
+     "width": 4,
+     "step": 1
+    },
+    {
+     "type": "text",
+     "at": [
+      100,
+      85
+     ],
+     "text": "1,7 m",
+     "size": 44,
+     "color": "gray",
+     "step": 1
+    },
+    {
+     "type": "text",
+     "at": [
+      700,
+      260
+     ],
+     "text": "1,7 m × 50",
+     "size": 66,
+     "color": "white",
+     "step": 2
+    },
+    {
+     "type": "text",
+     "at": [
+      700,
+      400
+     ],
+     "text": "= 85 m",
+     "size": 100,
+     "color": "yellow",
+     "step": 3
+    },
+    {
+     "type": "text",
+     "at": [
+      700,
+      480
+     ],
+     "text": "her saniye!",
+     "size": 46,
+     "color": "gray",
+     "step": 3
+    }
+   ],
+   "formula": [
+    [
+     "85 m",
+     "yellow"
+    ],
+    [
+     " / saniye",
+     "white"
+    ]
+   ],
+   "formula_size": 90,
+   "note": "Aynı oranla koştuğunu düşün",
+   "say": "Boyun bir yetmiş olsaydı: saniyede seksen beş metre!",
+   "sub_text": "Boyun 1,70 olsaydı: saniyede 85 metre!"
+  },
+  {
+   "kind": "rule",
+   "rule_index": 4,
+   "badge": "ADIM 4",
+   "title": "km/sa'ye çevir: × 3,6",
+   "points": {},
+   "items": [
+    {
+     "type": "text",
+     "at": [
+      500,
+      90
+     ],
+     "text": "85 × 3,6 = 306 km/sa",
+     "size": 70,
+     "color": "white"
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      250
+     ],
+     "text": "Usain Bolt ≈ 45 km/sa",
+     "size": 42,
+     "color": "gray",
+     "step": 1
+    },
+    {
+     "type": "seg",
+     "from": [
+      120,
+      300
+     ],
+     "to": [
+      207.09677419354838,
+      300
+     ],
+     "color": "cyan",
+     "width": 30,
+     "step": 1
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      400
+     ],
+     "text": "Hızlı tren ≈ 300 km/sa",
+     "size": 42,
+     "color": "gray",
+     "step": 2
+    },
+    {
+     "type": "seg",
+     "from": [
+      120,
+      450
+     ],
+     "to": [
+      700.6451612903226,
+      450
+     ],
+     "color": "green",
+     "width": 30,
+     "step": 2
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      550
+     ],
+     "text": "Böcek-sen ≈ 306 km/sa",
+     "size": 46,
+     "color": "yellow",
+     "step": 3
+    },
+    {
+     "type": "seg",
+     "from": [
+      120,
+      600
+     ],
+     "to": [
+      712.258064516129,
+      600
+     ],
+     "color": "yellow",
+     "width": 30,
+     "step": 3
+    },
+    {
+     "type": "roach",
+     "from": [
+      120,
+      600
+     ],
+     "to": [
+      752.258064516129,
+      600
+     ],
+     "size": 90,
+     "step": 3,
+     "linear": false
+    }
+   ],
+   "formula": [
+    [
+     "Saatte ",
+     "white"
+    ],
+    [
+     "306 km",
+     "yellow"
+    ],
+    [
+     "!",
+     "white"
+    ]
+   ],
+   "formula_size": 96,
+   "note": "Usain Bolt'un yaklaşık 7 katı!",
+   "say": "Üç virgül altıyla çarp: saatte üç yüz altı kilometre!",
+   "sub_text": "3,6 ile çarp: saatte 306 kilometre!"
+  },
+  {
+   "kind": "question",
+   "badge": "SEN HESAPLA",
+   "title": "Boyun 1,6 m olsaydı?",
+   "subtitle": "Saatte kaç km koşardın?",
+   "countdown": false,
+   "points": {},
+   "items": [
+    {
+     "type": "roach",
+     "at": [
+      500,
+      330
+     ],
+     "angle": -90,
+     "size": 230
+    },
+    {
+     "type": "text",
+     "at": [
+      500,
+      560
+     ],
+     "text": "1,6 m × 50 × 3,6 = ?",
+     "size": 72,
+     "color": "yellow"
+    }
+   ],
+   "note": "Cevabını yorumlara yaz!",
+   "say": "Boyun bir altmış olsaydı, saatte kaç kilometre? Yorumlara yaz!",
+   "sub_text": "Boyun 1,60 olsaydı, saatte kaç kilometre? Yorumlara yaz!"
+  },
+  {
+   "kind": "outro",
+   "next": "Günlük hayat matematiği",
+   "say": "Kaydet, arkadaşına gönder!"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "duration": 36.584,
+ "min_clarity": 0.875,
+ "scenes": [
+  {
+   "say": "Hamamböceği senin boyunda olsaydı ne kadar hızlı koşardı?",
+   "heard": "Hamam böceği senin boyunda olsaydı. Ne kadar hızlı koşardı?",
+   "clarity": 1.0,
+   "voice_similarity": 0.81
+  },
+  {
+   "say": "Bir hamamböceği saniyede bir buçuk metre koşabilir.",
+   "heard": "Bir hamam böceği saniyede bir buçuk metrek hoşabilir.",
+   "clarity": 0.989,
+   "voice_similarity": 0.817
+  },
+  {
+   "say": "Boyu üç santim. Yani her saniye kendi boyunun elli katı!",
+   "heard": "Boyu 3 santim. Yani her saniye kendi boyunun 50 katı.",
+   "clarity": 1.0,
+   "voice_similarity": 0.853
+  },
+  {
+   "say": "Boyun bir yetmiş olsaydı: saniyede seksen beş metre!",
+   "heard": "Boyun bir yetmiş olsaydı saniyede 85 metre.",
+   "clarity": 1.0,
+   "voice_similarity": 0.844
+  },
+  {
+   "say": "Üç virgül altıyla çarp: saatte üç yüz altı kilometre!",
+   "heard": "3.6 ile ÇARP saatte 306 kilometre.",
+   "clarity": 0.875,
+   "voice_similarity": 0.825
+  },
+  {
+   "say": "Boyun bir altmış olsaydı, saatte kaç kilometre? Yorumlara yaz!",
+   "heard": "Boyun bir 60 olsaydı, saatte kaç kilometre yorumlara yaz.",
+   "clarity": 1.0,
+   "voice_similarity": 0.864
+  },
+  {
+   "say": "Kaydet, arkadaşına gönder!",
+   "heard": "Kaydet, arkadaşına gönder.",
+   "clarity": 1.0,
+   "voice_similarity": 0.844
+  }
+ ]
+}
