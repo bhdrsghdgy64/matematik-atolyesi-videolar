@@ -1,48 +1,42 @@
 {
- "duration": 36.485,
- "min_clarity": 0.955,
+ "duration": 49.39,
+ "min_clarity": 0.967,
  "scenes": [
   {
-   "say": "Sonsuz tane sayı toplarsan, sonuç sonsuz olur... değil mi?",
-   "heard": "Sonsuz tane sayı toplarsan sonuç sonsuz olur değil mi?",
-   "clarity": 1.0,
-   "voice_similarity": 1.0
+   "say": "Sonsuz tane sayıyı toplarsan, sonuç ne olur? Sonsuz, değil mi?",
+   "heard": "Sonsuz tane sayıyı toplarsan, sonuç ne olur? Sonsuz, değil mi?",
+   "clarity": 1.0
   },
   {
-   "say": "Hayır! Bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine...",
-   "heard": "Hayır, bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine...",
-   "clarity": 1.0,
-   "voice_similarity": 1.0
+   "say": "Bir çikolata düşün. Önce yarısını ye. Sonra kalanın yarısını. Sonra yine kalanın yarısını. Hep böyle devam et.",
+   "heard": "Bir çikolata düşün. Önce yarısını ye, sonra kalanın yarısını, sonra yine kalanın yarısını. Hep böyle devam et.",
+   "clarity": 1.0
   },
   {
-   "say": "Kalan parça her seferinde yarıya iner. Sıfıra yaklaşır!",
-   "heard": "Kalan parça her seferinde yaraya iner, sıfıra yaklaşır.",
-   "clarity": 0.978,
-   "voice_similarity": 1.0
+   "say": "Yediğin parçalar: yarım, artı çeyrek, artı sekizde bir, artı on altıda bir... sonsuza kadar.",
+   "heard": "7'in parçalar. Yarım, artı çeyrek, artı sekizde bir, artı on altıda bir, sonsuza kadar.",
+   "clarity": 0.993
   },
   {
-   "say": "Sonunda çikolatanın tamamı senin. Yani toplam tam bir!",
-   "heard": "Sonunda çikolatanın tamamı senin. Yani toplam tam bir.",
-   "clarity": 1.0,
-   "voice_similarity": 1.0
+   "say": "Toplam her adımda büyüyor: yüzde elli, yüzde yetmiş beş, yüzde seksen yedi buçuk... Ama bir çizgiyi asla geçemiyor.",
+   "heard": "Toplam her adımda büyüyor. Yüzde 50, yüzde 75, yüzde 87,5. Ama bir çizgiyi asla geçemiyor.",
+   "clarity": 0.967
   },
   {
-   "say": "A, ye, te formülü de aynısını söyler: yarım bölü yarım, bir!",
-   "heard": "A, Y, T formülü de aynısını söyler. Yarın bölü yarım, bir.",
-   "clarity": 0.955,
-   "voice_similarity": 1.0
+   "say": "Çünkü yiyebileceğin en fazla şey, tek bir çikolata. Sonsuz parça, ama toplam tam olarak bir.",
+   "heard": "Çünkü yiyebileceğin en fazla şey, tek bir çikolata, sonsuz parça ama toplam tam olarak bir.",
+   "clarity": 1.0
   },
   {
-   "say": "Sonsuz parça, tek çikolata. İnanıyor musun? Yorumlara yaz!",
-   "heard": "Sonsuz parça, tek çikolata. İnanıyor musun? Yorumlara yaz!",
-   "clarity": 1.0,
-   "voice_similarity": 1.0
+   "say": "Sınavda bunun formülü bile var: ilk terim bölü, bir eksi oran. Yarım bölü yarım: bir.",
+   "heard": "Sınavda bunun formülü bile var. İlk terim bölü bir eksi oran. Yarım bölü yarım. Bir.",
+   "clarity": 1.0
   },
   {
-   "say": "Takip et, yarın beş saniyelik test var!",
-   "heard": "Takip et, yarın 5 saniyelik test var.",
-   "clarity": 1.0,
-   "voice_similarity": 1.0
+   "say": "Sonsuz tane parçadan, tek bir bütün. Akıl almaz, değil mi? Yorumlara yaz, takip etmeyi unutma.",
+   "heard": "Sonsuz tane parçadan tek bir bütün akıl almaz değil mi? Yorumlara yaz, takip etmeyi unutma.",
+   "clarity": 1.0
   }
- ]
+ ],
+ "engine": "story/elevenlabs"
 }

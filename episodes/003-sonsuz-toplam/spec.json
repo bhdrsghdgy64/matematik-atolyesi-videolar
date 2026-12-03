@@ -1,10 +1,9 @@
 {
+ "style": "story",
  "topic": "Sonsuz Toplam",
- "rule_count": 4,
  "format": "paradoks",
  "publish_date": "2026-12-03",
- "motion": true,
- "caption": "Sonsuz tane sayı toplarsan sonuç sonsuz olur… değil mi? 🤯\n\nBir çikolata düşün: yarısını al, kalanın yarısını al, sonra yine kalanın yarısını… 1/2 + 1/4 + 1/8 + 1/16 + … Her adımda kalan parça yarıya iner ve sıfıra yaklaşır; sonunda çikolatanın tamamı senin → toplam = 1.\nAYT formülüyle de aynı: S = a ÷ (1 − r) = (1/2) ÷ (1/2) = 1 ✅\n\nBuna inanıyor musun? Yorumlara yaz! Kaydet, arkadaşına gönder 📌",
+ "caption": "Sonsuz tane sayıyı toplarsan sonuç ne olur? 🤯\n\nBir çikolata düşün: önce yarısını ye, sonra kalanın yarısını, sonra yine kalanın yarısını… 1/2 + 1/4 + 1/8 + 1/16 + … Toplam %50, %75, %87,5 diye büyür ama 1'i asla geçemez. Sonsuz parça, toplam tam 1.\nAYT formülü: S = a ÷ (1 − r) = (1/2) ÷ (1/2) = 1 ✅\n\nSence de akıl almaz değil mi? Yorumlara yaz, takip etmeyi unutma 📌",
  "hashtags": [
   "#matematik",
   "#geometri",
@@ -18,960 +17,341 @@
   "#paradoks",
   "#sonsuzluk"
  ],
- "cover_big": "SONSUZ = 1",
- "cover_sub": "sezgiye ters gerçek",
- "cover_pill": "TYT • AYT • KPSS",
- "scenes": [
+ "beats": [
   {
-   "kind": "intro",
-   "hook": "Sence sonuç kaç?",
-   "big": "SONSUZ TOPLAM",
-   "accent": "SONSUZ",
-   "button": "1/2 + 1/4 + …",
-   "sub": "TYT • AYT • KPSS",
-   "hook_style": "soru",
-   "say": "Sonsuz tane sayı toplarsan, sonuç sonsuz olur... değil mi?",
-   "sub_text": "Sonsuz tane sayı toplarsan, sonuç sonsuz olur... değil mi?"
+   "label": "BİR SORU",
+   "text": "Sonsuz tane sayıyı toplarsan, sonuç ne olur? Sonsuz, değil mi?",
+   "hl": [
+    "sonsuz",
+    "toplarsan"
+   ],
+   "visual": {
+    "type": "big",
+    "seq": [
+     {
+      "text": "∞",
+      "size": 360
+     },
+     {
+      "text": "?",
+      "size": 360,
+      "cue": {
+       "at": "değil"
+      }
+     }
+    ]
+   }
   },
   {
-   "kind": "rule",
-   "rule_index": 1,
-   "badge": "HAYIR!",
-   "title": "Bir çikolata düşün",
-   "dur": 7.4,
-   "anim_end": 4.8,
-   "points": {
-    "Q1": [
-     200,
-     40
-    ],
-    "Q2": [
-     800,
-     40
-    ],
-    "Q3": [
-     800,
-     640
-    ],
-    "Q4": [
-     200,
-     640
+   "label": "BİR ÇİKOLATA",
+   "title": "Tek bir kural",
+   "text": "Bir çikolata düşün. Önce yarısını ye. Sonra kalanın yarısını. Sonra yine kalanın yarısını. Hep böyle devam et.",
+   "hl": [
+    "çikolata",
+    "yarısını"
+   ],
+   "visual": {
+    "type": "square",
+    "y": 520,
+    "size": 620,
+    "pieces": [
+     {
+      "rect": [
+       0,
+       0,
+       0.5,
+       1
+      ],
+      "label": "1/2",
+      "ls": 96,
+      "cue": {
+       "at": "yarısını",
+       "n": 1
+      }
+     },
+     {
+      "rect": [
+       0.5,
+       0,
+       1,
+       0.5
+      ],
+      "label": "1/4",
+      "ls": 72,
+      "cue": {
+       "at": "kalanın",
+       "n": 1
+      }
+     },
+     {
+      "rect": [
+       0.5,
+       0.5,
+       0.75,
+       1
+      ],
+      "label": "1/8",
+      "ls": 52,
+      "cue": {
+       "at": "yine"
+      }
+     },
+     {
+      "rect": [
+       0.75,
+       0.5,
+       1,
+       0.75
+      ],
+      "label": "1/16",
+      "ls": 36,
+      "cue": {
+       "at": "hep"
+      }
+     },
+     {
+      "rect": [
+       0.75,
+       0.75,
+       0.875,
+       1
+      ],
+      "label": "",
+      "ls": 0,
+      "cue": {
+       "at": "devam"
+      }
+     },
+     {
+      "rect": [
+       0.875,
+       0.75,
+       1,
+       0.875
+      ],
+      "label": "",
+      "ls": 0,
+      "cue": {
+       "at": "devam",
+       "dt": 0.2
+      }
+     },
+     {
+      "rect": [
+       0.875,
+       0.875,
+       0.9375,
+       1
+      ],
+      "label": "",
+      "ls": 0,
+      "cue": {
+       "at": "devam",
+       "dt": 0.35
+      }
+     },
+     {
+      "rect": [
+       0.9375,
+       0.875,
+       1,
+       0.9375
+      ],
+      "label": "",
+      "ls": 0,
+      "cue": {
+       "at": "devam",
+       "dt": 0.5
+      }
+     }
     ]
-   },
-   "items": [
-    {
-     "type": "poly",
-     "pts": [
-      "Q1",
-      "Q2",
-      "Q3",
-      "Q4"
-     ],
-     "color": "white",
-     "width": 5,
-     "t0": 0.1,
-     "t1": 0.6
+   }
+  },
+  {
+   "label": "TOPLAM",
+   "title": "Yediğin parçalar",
+   "text": "Yediğin parçalar: yarım, artı çeyrek, artı sekizde bir, artı on altıda bir... sonsuza kadar.",
+   "sub": "Yediğin parçalar: 1/2, artı 1/4, artı 1/8, artı 1/16... sonsuza kadar.",
+   "hl": [
+    "sonsuza"
+   ],
+   "visual": {
+    "type": "lines",
+    "y": 560,
+    "gap": 125,
+    "lines": [
+     {
+      "text": "1/2",
+      "cue": {
+       "at": "yarım"
+      }
+     },
+     {
+      "text": "+ 1/4",
+      "cue": {
+       "at": "çeyrek"
+      }
+     },
+     {
+      "text": "+ 1/8",
+      "cue": {
+       "at": "sekizde"
+      }
+     },
+     {
+      "text": "+ 1/16",
+      "cue": {
+       "at": "altıda"
+      }
+     },
+     {
+      "text": "+ …",
+      "cue": {
+       "at": "sonsuza"
+      },
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "label": "YOLCULUK",
+   "title": "Toplam büyüyor",
+   "text": "Toplam her adımda büyüyor: yüzde elli, yüzde yetmiş beş, yüzde seksen yedi buçuk... Ama bir çizgiyi asla geçemiyor.",
+   "sub": "Toplam her adımda büyüyor: %50, %75, %87,5... Ama bir çizgiyi asla geçemiyor.",
+   "hl": [
+    "asla",
+    "çizgiyi"
+   ],
+   "visual": {
+    "type": "graph",
+    "values": [
+     0.5,
+     0.75,
+     0.875,
+     0.9375,
+     0.96875,
+     0.984375,
+     0.9921875,
+     0.99609375,
+     0.998046875,
+     0.9990234375
+    ],
+    "labels": [
+     "%50",
+     "%75",
+     "%87,5",
+     "%93,75",
+     "%96,9",
+     "%98,4",
+     "%99,2",
+     "%99,6",
+     "%99,8",
+     "%99,9"
+    ],
+    "cues": [
+     {
+      "at": "elli"
+     },
+     {
+      "at": "yetmiş"
+     },
+     {
+      "at": "seksen"
+     }
+    ],
+    "step": 0.22,
+    "line_cue": {
+     "at": "çizgiyi"
     },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       200,
-       40
-      ],
-      [
-       500,
-       40
-      ],
-      [
-       500,
-       640
-      ],
-      [
-       200,
-       640
-      ]
-     ],
-     "fill": "cyan",
-     "alpha": 0.45,
-     "stroke": "cyan",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": -40
+    "line_label": "1"
+   }
+  },
+  {
+   "label": "SONUÇ",
+   "text": "Çünkü yiyebileceğin en fazla şey, tek bir çikolata. Sonsuz parça, ama toplam tam olarak bir.",
+   "hl": [
+    "tek",
+    "bir.",
+    "olarak"
+   ],
+   "visual": {
+    "type": "big",
+    "seq": [
+     {
+      "text": "∞",
+      "size": 300,
+      "color": "ink",
+      "caption": "sonsuz parça"
      },
-     "to": {
-      "x": 0,
-      "y": 0
+     {
+      "text": "1",
+      "size": 380,
+      "cue": {
+       "at": "toplam"
+      },
+      "caption": "tek bir çikolata"
+     }
+    ]
+   }
+  },
+  {
+   "label": "SINAVDA",
+   "title": "AYT formülü",
+   "text": "Sınavda bunun formülü bile var: ilk terim bölü, bir eksi oran. Yarım bölü yarım: bir.",
+   "sub": "Sınavda bunun formülü bile var: ilk terim bölü, 1 eksi oran. 1/2 ÷ 1/2 = 1.",
+   "hl": [
+    "formülü"
+   ],
+   "visual": {
+    "type": "lines",
+    "y": 640,
+    "gap": 150,
+    "lines": [
+     {
+      "text": "S = a ÷ (1 − r)",
+      "cue": {
+       "at": "formülü"
+      },
+      "size": 88
      },
-     "t0": 0.9,
-     "t1": 1.25,
-     "show": 0.9,
-     "hidden_before": true,
-     "label": "1/2",
-     "size": 72
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       500,
-       40
-      ],
-      [
-       800,
-       40
-      ],
-      [
-       800,
-       340
-      ],
-      [
-       500,
-       340
-      ]
-     ],
-     "fill": "magenta",
-     "alpha": 0.45,
-     "stroke": "magenta",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": -40
+     {
+      "text": "= (1/2) ÷ (1/2)",
+      "cue": {
+       "at": "yarım",
+       "n": 1
+      },
+      "size": 80
      },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 1.8,
-     "t1": 2.15,
-     "show": 1.8,
-     "hidden_before": true,
-     "label": "1/4",
-     "size": 60
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       500,
-       340
-      ],
-      [
-       650,
-       340
-      ],
-      [
-       650,
-       640
-      ],
-      [
-       500,
-       640
-      ]
-     ],
-     "fill": "yellow",
-     "alpha": 0.45,
-     "stroke": "yellow",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": -40
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 2.6,
-     "t1": 2.95,
-     "show": 2.6,
-     "hidden_before": true,
-     "label": "1/8",
-     "size": 44
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       650,
-       340
-      ],
-      [
-       800,
-       340
-      ],
-      [
-       800,
-       490
-      ],
-      [
-       650,
-       490
-      ]
-     ],
-     "fill": "green",
-     "alpha": 0.45,
-     "stroke": "green",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": -40
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 3.2,
-     "t1": 3.5500000000000003,
-     "show": 3.2,
-     "hidden_before": true,
-     "label": "1/16",
-     "size": 34
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       650,
-       490
-      ],
-      [
-       725,
-       490
-      ],
-      [
-       725,
-       640
-      ],
-      [
-       650,
-       640
-      ]
-     ],
-     "fill": "cyan",
-     "alpha": 0.45,
-     "stroke": "cyan",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": -40
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 3.8,
-     "t1": 4.1499999999999995,
-     "show": 3.8,
-     "hidden_before": true,
-     "label": "1/32",
-     "size": 24
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       725,
-       490
-      ],
-      [
-       800,
-       490
-      ],
-      [
-       800,
-       565
-      ],
-      [
-       725,
-       565
-      ]
-     ],
-     "fill": "magenta",
-     "alpha": 0.45,
-     "stroke": "magenta",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": -40
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 4.2,
-     "t1": 4.55,
-     "show": 4.2,
-     "hidden_before": true
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       725,
-       565
-      ],
-      [
-       762.5,
-       565
-      ],
-      [
-       762.5,
-       640
-      ],
-      [
-       725,
-       640
-      ]
-     ],
-     "fill": "yellow",
-     "alpha": 0.45,
-     "stroke": "yellow",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": -40
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 4.5,
-     "t1": 4.85,
-     "show": 4.5,
-     "hidden_before": true
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       762.5,
-       565
-      ],
-      [
-       800,
-       565
-      ],
-      [
-       800,
-       602.5
-      ],
-      [
-       762.5,
-       602.5
-      ]
-     ],
-     "fill": "green",
-     "alpha": 0.45,
-     "stroke": "green",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": -40
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 4.7,
-     "t1": 5.05,
-     "show": 4.7,
-     "hidden_before": true
+     {
+      "text": "= 1",
+      "cue": {
+       "at": "yarım",
+       "n": 2,
+       "dt": 0.25
+      },
+      "size": 120,
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "label": "SENCE?",
+   "text": "Sonsuz tane parçadan, tek bir bütün. Akıl almaz, değil mi? Yorumlara yaz, takip etmeyi unutma.",
+   "hl": [
+    "akıl",
+    "almaz,",
+    "yorumlara"
+   ],
+   "visual": {
+    "type": "end",
+    "big": "∞ = 1",
+    "line": "Sonsuz parça, tek bütün",
+    "follow_cue": {
+     "at": "takip"
     }
-   ],
-   "formula": [
-    [
-     "1/2",
-     "cyan"
-    ],
-    [
-     " + ",
-     "white"
-    ],
-    [
-     "1/4",
-     "magenta"
-    ],
-    [
-     " + ",
-     "white"
-    ],
-    [
-     "1/8",
-     "yellow"
-    ],
-    [
-     " + ",
-     "white"
-    ],
-    [
-     "1/16",
-     "green"
-    ],
-    [
-     " + …",
-     "white"
-    ]
-   ],
-   "formula_size": 72,
-   "note": "Her seferinde kalanın yarısını al",
-   "say": "Hayır! Bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine...",
-   "sub_text": "Hayır! Bir çikolata düşün. Yarısını al, kalanın yarısını al, sonra yine..."
-  },
-  {
-   "kind": "rule",
-   "rule_index": 2,
-   "badge": "NE KALDI?",
-   "title": "Geriye ne kalıyor?",
-   "points": {},
-   "items": [
-    {
-     "type": "text",
-     "at": [
-      500,
-      90
-     ],
-     "text": "1 adım  →  kalan 1/2",
-     "size": 60,
-     "color": "white"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      190
-     ],
-     "text": "2 adım  →  kalan 1/4",
-     "size": 60,
-     "color": "white"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      290
-     ],
-     "text": "3 adım  →  kalan 1/8",
-     "size": 60,
-     "color": "white"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      390
-     ],
-     "text": "10 adım  →  kalan 1/1024",
-     "size": 60,
-     "color": "cyan"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      540
-     ],
-     "text": "Kalan  →  0",
-     "size": 100,
-     "color": "yellow"
-    }
-   ],
-   "formula": [
-    [
-     "Kalan parça → ",
-     "white"
-    ],
-    [
-     "0",
-     "yellow"
-    ]
-   ],
-   "formula_size": 80,
-   "note": "Hiç bitmez ama sıfıra yaklaşır",
-   "say": "Kalan parça her seferinde yarıya iner. Sıfıra yaklaşır!",
-   "sub_text": "Kalan parça her seferinde yarıya iner. Sıfıra yaklaşır!"
-  },
-  {
-   "kind": "rule",
-   "rule_index": 3,
-   "badge": "SONUÇ",
-   "title": "Peki sende ne birikti?",
-   "points": {
-    "Q1": [
-     200,
-     40
-    ],
-    "Q2": [
-     800,
-     40
-    ],
-    "Q3": [
-     800,
-     640
-    ],
-    "Q4": [
-     200,
-     640
-    ]
-   },
-   "items": [
-    {
-     "type": "poly",
-     "pts": [
-      "Q1",
-      "Q2",
-      "Q3",
-      "Q4"
-     ],
-     "color": "white",
-     "width": 5,
-     "t0": 0.0,
-     "t1": 0.3
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       200,
-       40
-      ],
-      [
-       500,
-       40
-      ],
-      [
-       500,
-       640
-      ],
-      [
-       200,
-       640
-      ]
-     ],
-     "fill": "cyan",
-     "alpha": 0.45,
-     "stroke": "cyan",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": 0
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 0.2,
-     "t1": 0.55,
-     "show": 0.2,
-     "hidden_before": true,
-     "label": "1/2",
-     "size": 72
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       500,
-       40
-      ],
-      [
-       800,
-       40
-      ],
-      [
-       800,
-       340
-      ],
-      [
-       500,
-       340
-      ]
-     ],
-     "fill": "magenta",
-     "alpha": 0.45,
-     "stroke": "magenta",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": 0
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 0.3,
-     "t1": 0.6499999999999999,
-     "show": 0.3,
-     "hidden_before": true,
-     "label": "1/4",
-     "size": 60
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       500,
-       340
-      ],
-      [
-       650,
-       340
-      ],
-      [
-       650,
-       640
-      ],
-      [
-       500,
-       640
-      ]
-     ],
-     "fill": "yellow",
-     "alpha": 0.45,
-     "stroke": "yellow",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": 0
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 0.4,
-     "t1": 0.75,
-     "show": 0.4,
-     "hidden_before": true,
-     "label": "1/8",
-     "size": 44
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       650,
-       340
-      ],
-      [
-       800,
-       340
-      ],
-      [
-       800,
-       490
-      ],
-      [
-       650,
-       490
-      ]
-     ],
-     "fill": "green",
-     "alpha": 0.45,
-     "stroke": "green",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": 0
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 0.5,
-     "t1": 0.85,
-     "show": 0.5,
-     "hidden_before": true,
-     "label": "1/16",
-     "size": 34
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       650,
-       490
-      ],
-      [
-       725,
-       490
-      ],
-      [
-       725,
-       640
-      ],
-      [
-       650,
-       640
-      ]
-     ],
-     "fill": "cyan",
-     "alpha": 0.45,
-     "stroke": "cyan",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": 0
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 0.55,
-     "t1": 0.9,
-     "show": 0.55,
-     "hidden_before": true,
-     "label": "1/32",
-     "size": 24
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       725,
-       490
-      ],
-      [
-       800,
-       490
-      ],
-      [
-       800,
-       565
-      ],
-      [
-       725,
-       565
-      ]
-     ],
-     "fill": "magenta",
-     "alpha": 0.45,
-     "stroke": "magenta",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": 0
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 0.6,
-     "t1": 0.95,
-     "show": 0.6,
-     "hidden_before": true
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       725,
-       565
-      ],
-      [
-       762.5,
-       565
-      ],
-      [
-       762.5,
-       640
-      ],
-      [
-       725,
-       640
-      ]
-     ],
-     "fill": "yellow",
-     "alpha": 0.45,
-     "stroke": "yellow",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": 0
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 0.65,
-     "t1": 1.0,
-     "show": 0.65,
-     "hidden_before": true
-    },
-    {
-     "type": "piece",
-     "pts": [
-      [
-       762.5,
-       565
-      ],
-      [
-       800,
-       565
-      ],
-      [
-       800,
-       602.5
-      ],
-      [
-       762.5,
-       602.5
-      ]
-     ],
-     "fill": "green",
-     "alpha": 0.45,
-     "stroke": "green",
-     "width": 3,
-     "from": {
-      "x": 0,
-      "y": 0
-     },
-     "to": {
-      "x": 0,
-      "y": 0
-     },
-     "t0": 0.7,
-     "t1": 1.0499999999999998,
-     "show": 0.7,
-     "hidden_before": true
-    }
-   ],
-   "anim_end": 2.4,
-   "formula": [
-    [
-     "1/2 + 1/4 + 1/8 + … = ",
-     "white"
-    ],
-    [
-     "1",
-     "yellow"
-    ]
-   ],
-   "formula_size": 76,
-   "note": "Çikolatanın TAMAMI senin!",
-   "say": "Sonunda çikolatanın tamamı senin. Yani toplam tam bir!",
-   "sub_text": "Sonunda çikolatanın tamamı senin. Yani toplam tam 1!"
-  },
-  {
-   "kind": "rule",
-   "rule_index": 4,
-   "badge": "AYT FORMÜLÜ",
-   "title": "Sonsuz geometrik toplam",
-   "points": {},
-   "items": [
-    {
-     "type": "text",
-     "at": [
-      500,
-      110
-     ],
-     "text": "S = a ÷ (1 − r)",
-     "size": 84,
-     "color": "white"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      240
-     ],
-     "text": "a = 1/2  (ilk terim)",
-     "size": 56,
-     "color": "cyan"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      330
-     ],
-     "text": "r = 1/2  (ortak çarpan)",
-     "size": 56,
-     "color": "magenta"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      450
-     ],
-     "text": "S = (1/2) ÷ (1 − 1/2)",
-     "size": 64,
-     "color": "white"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      570
-     ],
-     "text": "= (1/2) ÷ (1/2) = 1",
-     "size": 76,
-     "color": "yellow"
-    }
-   ],
-   "formula": [
-    [
-     "S = ",
-     "white"
-    ],
-    [
-     "1",
-     "yellow"
-    ]
-   ],
-   "formula_size": 90,
-   "note": "Sınavda bu formülle 5 saniyede bulursun",
-   "say": "A, ye, te formülü de aynısını söyler: yarım bölü yarım, bir!",
-   "sub_text": "AYT formülü de aynısını söyler: 1/2 ÷ 1/2 = 1!"
-  },
-  {
-   "kind": "question",
-   "badge": "SENCE?",
-   "title": "Buna inanıyor musun?",
-   "subtitle": "Sonsuz parça, tek çikolata",
-   "countdown": false,
-   "points": {},
-   "items": [
-    {
-     "type": "text",
-     "at": [
-      500,
-      250
-     ],
-     "text": "∞ parça",
-     "size": 120,
-     "color": "white"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      420
-     ],
-     "text": "↓",
-     "size": 90,
-     "color": "gray"
-    },
-    {
-     "type": "text",
-     "at": [
-      500,
-      600
-     ],
-     "text": "= 1 çikolata",
-     "size": 120,
-     "color": "yellow"
-    }
-   ],
-   "note": "Yorumlara yaz!",
-   "say": "Sonsuz parça, tek çikolata. İnanıyor musun? Yorumlara yaz!",
-   "sub_text": "Sonsuz parça, tek çikolata. İnanıyor musun? Yorumlara yaz!"
-  },
-  {
-   "kind": "outro",
-   "next": "5 saniyede çöz: Hız testi",
-   "say": "Takip et, yarın beş saniyelik test var!",
-   "sub_text": "Takip et, yarın 5 saniyelik test var!"
+   }
   }
  ]
 }
