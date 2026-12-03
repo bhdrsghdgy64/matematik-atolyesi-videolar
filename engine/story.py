@@ -17,7 +17,18 @@ import cairo
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 W, H, FPS = 1080, 1920, 30
 SERIF, SANS, MONO = "Lora", "Montserrat", "DejaVu Sans Mono"
-GOLD = (0.96, 0.62, 0.16); GOLD2 = (1.0, 0.78, 0.38); INK = (0.95, 0.93, 0.89); DIM = (0.55, 0.5, 0.44)
+GOLD = (0.96, 0.62, 0.16); GOLD2 = (1.0, 0.78, 0.38); INK = (0.95, 0.93, 0.89); DIM = (0.55, 0.5, 0.44); SHADOW = (0, 0, 0, 0.55)
+THEME = {"name": "dark"}
+
+
+def set_theme(name):
+    """'dark' (siyah/altın, varsayılan) veya 'light' (beyaz kâğıt/koyu altın)."""
+    global GOLD, GOLD2, INK, DIM, SHADOW
+    THEME["name"] = name
+    if name == "light":
+        GOLD = (0.84, 0.47, 0.0); GOLD2 = (0.66, 0.36, 0.0); INK = (0.11, 0.1, 0.09); DIM = (0.46, 0.43, 0.39); SHADOW = (1, 1, 1, 0.0)
+    else:
+        GOLD = (0.96, 0.62, 0.16); GOLD2 = (1.0, 0.78, 0.38); INK = (0.95, 0.93, 0.89); DIM = (0.55, 0.5, 0.44); SHADOW = (0, 0, 0, 0.55)
 LEAD_OUT = 1.6  # son kelimeden sonra kalan süre
 
 
@@ -113,10 +124,11 @@ def face(x, fam, size, bold=False, italic=False):
                        cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL); x.set_font_size(size)
 
 
-def text(x, s, cx, y, size, col=INK, a=1.0, fam=SERIF, bold=False, italic=False, align="center", glow=0.0, track=0.0):
-    face(x, fam, size, bold, italic)
+def text(x, s, cx, y, size, col=None, a=1.0, fam=SERIF, bold=False, italic=False, align="center", glow=0.0, track=0.0):
+    face(x, fam, size, bold, italic); col = INK if col is None else col
     w = x.text_extents(s).x_advance + track * max(0, len(s) - 1)
     sx = cx - w / 2 if align == "center" else (cx - w if align == "right" else cx)
+    if THEME["name"] == "light": glow *= 0.35
     if glow > 0:
         for k_, al in ((10, 0.05), (6, 0.08), (3, 0.12)):
             x.set_source_rgba(*col, al * a * glow); x.set_line_width(k_ * 2); x.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -135,6 +147,13 @@ def _show(x, s, track, path=False):
 
 def make_bg():
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); x = cairo.Context(s)
+    if THEME["name"] == "light":
+        g = cairo.RadialGradient(540, 820, 60, 540, 900, 1300)
+        g.add_color_stop_rgb(0, 1.0, 0.995, 0.98); g.add_color_stop_rgb(0.65, 0.975, 0.965, 0.945); g.add_color_stop_rgb(1, 0.92, 0.905, 0.875)
+        x.set_source(g); x.paint(); rng = random.Random(1)
+        for _ in range(9000):
+            X, Y = rng.uniform(0, W), rng.uniform(0, H); x.set_source_rgba(0.3, 0.22, 0.1, rng.uniform(0.01, 0.03)); x.rectangle(X, Y, 1.5, 1.5); x.fill()
+        return s
     g = cairo.RadialGradient(540, 820, 60, 540, 900, 1250)
     g.add_color_stop_rgb(0, 0.105, 0.082, 0.058); g.add_color_stop_rgb(0.6, 0.045, 0.036, 0.028); g.add_color_stop_rgb(1, 0.02, 0.016, 0.013)
     x.set_source(g); x.paint()
@@ -152,7 +171,7 @@ def floaters(x, T):
         r = random.Random(5)
         for _ in range(22): _FL.append((r.uniform(30, W - 30), r.uniform(0, H + 200), r.uniform(10, 26), r.choice("0123456789"), r.uniform(30, 70), r.uniform(0, 6.3)))
     for X0, Y0, sp, ch, size, ph in _FL:
-        y = (Y0 - sp * T) % (H + 200) - 100; a = 0.05 + 0.03 * math.sin(T * 0.8 + ph)
+        y = (Y0 - sp * T) % (H + 200) - 100; a = (0.05 + 0.03 * math.sin(T * 0.8 + ph)) * (1.3 if THEME["name"] == "light" else 1)
         text(x, ch, X0, y, size, GOLD, a)
 
 
@@ -177,8 +196,8 @@ def subtitles(x, bt, t):
         k = 0.92 + 0.08 * back((t - g["t0"]) / 0.18)
         x.save(); x.translate(540, y - 18); x.scale(k, k); x.translate(-540, -(y - 18))
         for w, w_, hl, a0 in ws:
-            col = GOLD if hl else INK; a = 1.0 if t >= a0 - 0.02 else 0.55
-            x.set_source_rgba(0, 0, 0, 0.55 * a); x.move_to(sx + 2, y + 3); x.show_text(w)
+            col = GOLD if hl else INK; a = 1.0 if t >= a0 - 0.02 else (0.4 if THEME["name"] == "light" else 0.55)
+            if SHADOW[3] > 0: x.set_source_rgba(*SHADOW[:3], SHADOW[3] * a); x.move_to(sx + 2, y + 3); x.show_text(w)
             x.set_source_rgba(*col, a); x.move_to(sx, y); x.show_text(w); sx += w_ + sp
         x.restore(); x.new_path(); return
 
@@ -320,6 +339,7 @@ def main():
     ep = os.path.abspath(sys.argv[1]); out = os.path.join(ep, "out"); os.makedirs(out, exist_ok=True)
     if os.path.exists(os.path.join(ep, "spec.py")): subprocess.run([sys.executable, os.path.join(ep, "spec.py")], check=True)
     spec = json.load(open(os.path.join(ep, "spec.json")))
+    set_theme(spec.get("theme") or json.load(open(os.path.join(ROOT, "config.json"))).get("story_theme", "dark"))
     full = " ".join(b["text"] for b in spec["beats"])
     if "--preview" in sys.argv:  # tahmini zamanlama: kelime başına 0.42 sn
         words = []; t = 0.3

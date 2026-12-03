@@ -26,7 +26,7 @@ CUES = [{"at": "yarısını", "n": 1}, {"at": "kalanın", "n": 1}, {"at": "yine"
         {"at": "devam", "dt": 0.2}, {"at": "devam", "dt": 0.35}, {"at": "devam", "dt": 0.5}]
 
 spec = {
-  "style": "story", "topic": "Sonsuz Toplam", "format": "paradoks", "publish_date": "2026-12-03",
+  "style": "story", "theme": "light", "topic": "Sonsuz Toplam", "format": "paradoks", "publish_date": "2026-12-03",
   "caption": "Sonsuz tane sayıyı toplarsan sonuç ne olur? 🤯\n\n"
              "Bir çikolata düşün: önce yarısını ye, sonra kalanın yarısını, sonra yine kalanın yarısını… "
              "1/2 + 1/4 + 1/8 + 1/16 + … Toplam %50, %75, %87,5 diye büyür ama 1'i asla geçemez. "
