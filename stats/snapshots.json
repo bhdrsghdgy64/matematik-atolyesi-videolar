@@ -126,6 +126,187 @@
      "saves": 0
     }
    }
+  },
+  {
+   "timestamp": "2026-12-04T18:49:00+00:00",
+   "source": "windsor.ai last_30dT",
+   "notes": {
+    "youtube": "ilk başarılı ölçüm (önceki ölçümde kota doluydu)"
+   },
+   "videos": {
+    "instagram:DgLBaLFMvEh": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgLBaLFMvEh)",
+     "type": "REELS",
+     "views": 1721,
+     "likes": 5,
+     "comments": 1,
+     "shares": 1,
+     "saves": 1
+    },
+    "instagram:DgSsqMds_2E": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgSsqMds_2E)",
+     "type": "REELS",
+     "views": 1754,
+     "likes": 5,
+     "comments": 2,
+     "shares": 1,
+     "saves": 4
+    },
+    "instagram:DgVRTxbMml6": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgVRTxbMml6)",
+     "type": "REELS",
+     "views": 3558,
+     "likes": 7,
+     "comments": 10,
+     "shares": 2,
+     "saves": 6
+    },
+    "instagram:DgaXE72lvml": {
+     "platform": "instagram",
+     "episode": "001-aciortay (kart serisi)",
+     "type": "CAROUSEL_ALBUM",
+     "views": 26,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:DgaL_8_pFNH": {
+     "platform": "instagram",
+     "episode": "001-aciortay",
+     "type": "REELS",
+     "views": 18,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:DgZwnt2sr4d": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgZwnt2sr4d)",
+     "type": "REELS",
+     "views": 279,
+     "likes": 3,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:DgZtv7cs7Nj": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgZtv7cs7Nj)",
+     "type": "REELS",
+     "views": 171,
+     "likes": 2,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:Dgc8CImoJxd": {
+     "platform": "instagram",
+     "episode": "002-on-bir-ile-carpma (kart serisi)",
+     "type": "CAROUSEL_ALBUM",
+     "views": 37,
+     "likes": 3,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:DgcnQqNSeHO": {
+     "platform": "instagram",
+     "episode": "002-on-bir-ile-carpma",
+     "type": "REELS",
+     "views": 1227,
+     "likes": 3,
+     "comments": 0,
+     "shares": 4,
+     "saves": 7
+    },
+    "instagram:DgfQEbBhzbI": {
+     "platform": "instagram",
+     "episode": "_ozel-hamambocegi",
+     "type": "REELS",
+     "views": 20,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:DghxHPphs0X": {
+     "platform": "instagram",
+     "episode": "004-dogum-gunu",
+     "type": "REELS",
+     "views": 12,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "tiktok:7714341397477838098": {
+     "platform": "tiktok",
+     "episode": "001-aciortay",
+     "views": 2,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "tiktok:7714690802831641863": {
+     "platform": "tiktok",
+     "episode": "002-on-bir-ile-carpma",
+     "views": 99,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "tiktok:7715433532960689429": {
+     "platform": "tiktok",
+     "episode": "004-dogum-gunu",
+     "views": 188,
+     "likes": 6,
+     "comments": 0,
+     "shares": 1,
+     "saves": 1
+    },
+    "youtube:X0kPUBXSkTk": {
+     "platform": "youtube",
+     "episode": "002-on-bir-ile-carpma",
+     "views": 1099,
+     "likes": 7,
+     "comments": 5
+    },
+    "youtube:StYXvGrD_GE": {
+     "platform": "youtube",
+     "episode": "eşleşmeyen (26 Ekim 2025)",
+     "views": 950,
+     "likes": 3,
+     "comments": 0
+    },
+    "youtube:Jw1J-S8PRXU": {
+     "platform": "youtube",
+     "episode": "_ozel-hamambocegi",
+     "views": 1221,
+     "likes": 9,
+     "comments": 0
+    },
+    "youtube:Eq0a3_Pt6hk": {
+     "platform": "youtube",
+     "episode": "001-aciortay",
+     "views": 432,
+     "likes": 3,
+     "comments": 2
+    },
+    "youtube:CuYHiYhIPjE": {
+     "platform": "youtube",
+     "episode": "004-dogum-gunu",
+     "views": 630,
+     "likes": 5,
+     "comments": 2
+    }
+   }
   }
  ],
  "alerts": []
