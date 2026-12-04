@@ -1,0 +1,132 @@
+{
+ "snapshots": [
+  {
+   "timestamp": "2026-12-04T06:49:32+00:00",
+   "source": "windsor.ai last_30dT",
+   "notes": {
+    "youtube": "okunamadı: Windsor.ai günlük YouTube API kotası doldu"
+   },
+   "videos": {
+    "instagram:DgLBaLFMvEh": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgLBaLFMvEh)",
+     "type": "REELS",
+     "views": 1721,
+     "likes": 5,
+     "comments": 1,
+     "shares": 1,
+     "saves": 1
+    },
+    "instagram:DgSsqMds_2E": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgSsqMds_2E)",
+     "type": "REELS",
+     "views": 1753,
+     "likes": 5,
+     "comments": 2,
+     "shares": 1,
+     "saves": 4
+    },
+    "instagram:DgVRTxbMml6": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgVRTxbMml6)",
+     "type": "REELS",
+     "views": 3558,
+     "likes": 7,
+     "comments": 10,
+     "shares": 2,
+     "saves": 6
+    },
+    "instagram:DgaXE72lvml": {
+     "platform": "instagram",
+     "episode": "001-aciortay (kart serisi)",
+     "type": "CAROUSEL_ALBUM",
+     "views": 26,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:DgaL_8_pFNH": {
+     "platform": "instagram",
+     "episode": "001-aciortay",
+     "type": "REELS",
+     "views": 18,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:DgZwnt2sr4d": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgZwnt2sr4d)",
+     "type": "REELS",
+     "views": 277,
+     "likes": 2,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:DgZtv7cs7Nj": {
+     "platform": "instagram",
+     "episode": "eşleşmeyen (DgZtv7cs7Nj)",
+     "type": "REELS",
+     "views": 170,
+     "likes": 2,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:Dgc8CImoJxd": {
+     "platform": "instagram",
+     "episode": "002-on-bir-ile-carpma (kart serisi)",
+     "type": "CAROUSEL_ALBUM",
+     "views": 37,
+     "likes": 3,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "instagram:DgcnQqNSeHO": {
+     "platform": "instagram",
+     "episode": "002-on-bir-ile-carpma",
+     "type": "REELS",
+     "views": 1225,
+     "likes": 3,
+     "comments": 0,
+     "shares": 4,
+     "saves": 7
+    },
+    "instagram:DgfQEbBhzbI": {
+     "platform": "instagram",
+     "episode": "_ozel-hamambocegi",
+     "type": "REELS",
+     "views": 19,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "tiktok:7714341397477838098": {
+     "platform": "tiktok",
+     "episode": "001-aciortay",
+     "views": 2,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    },
+    "tiktok:7714690802831641863": {
+     "platform": "tiktok",
+     "episode": "002-on-bir-ile-carpma",
+     "views": 99,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0
+    }
+   }
+  }
+ ],
+ "alerts": []
+}
