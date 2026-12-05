@@ -97,7 +97,11 @@
    "youtube": "6b11defac42a27d9c3369670",
    "tiktok": "6b11defbe68d7d88b9f48467"
   },
-  "posts": {},
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgkV9mxhRj2/",
+   "youtube": "https://www.youtube.com/shorts/aYTF4_vFmto",
+   "tiktok": "https://tiktok.com/@matematik.atolyesi_/video/7715804185198923060"
+  },
   "hook_style": "hikaye",
   "duration": 41.26,
   "style": "story",
@@ -110,7 +114,8 @@
    "1377 kat",
    "yaklaşık 1377"
   ],
-  "solution": "1,02^365 ≈ 1377,4 → yaklaşık 1377 kat"
+  "solution": "1,02^365 ≈ 1377,4 → yaklaşık 1377 kat",
+  "published": "2026-12-05"
  },
  "006-kenarortay": {
   "format": "kural",
