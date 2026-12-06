@@ -126,7 +126,11 @@
    "youtube": "6b11df09c42a27d9c336a121",
    "tiktok": "6b11df0ae68d7d88b9f48be7"
   },
-  "posts": {},
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/Dgm6vDOMSto/",
+   "youtube": "https://www.youtube.com/shorts/0UBkaV7YDjc",
+   "tiktok": "https://tiktok.com/@matematik.atolyesi_/video/7716175973602872597"
+  },
   "hook_style": "hikaye",
   "duration": 41.12,
   "style": "story",
@@ -138,7 +142,8 @@
    "AG=12",
    "AG = 12"
   ],
-  "solution": "AG = 2/3 · AD = 2/3 · 18 = 12"
+  "solution": "AG = 2/3 · AD = 2/3 · 18 = 12",
+  "published": "2026-12-06"
  },
  "007-zam-indirim-tuzagi": {
   "format": "tuzak",
