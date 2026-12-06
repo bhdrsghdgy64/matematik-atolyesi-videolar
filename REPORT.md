@@ -8,6 +8,11 @@ Amaç: geçen haftanın sonuçlarını kullanıcıya kısa ve anlaşılır biçi
    - Windsor.ai (`instagram`, `tiktok_organic`, `youtube`): `get_fields` ile görüntülenme, beğeni, yorum, kaydetme, paylaşım,
      izlenme süresi gibi alanları bul; `get_data` ile video başına oku.
    Rakamları kod ile hesapla (dosyaya kaydet, toplam/ortalama/sıralama), tahmin etme.
+   - **Zaman aşımı:** Windsor `get_data` "timed out" hatası verirse 30 sn bekleyip en fazla 3 kez yeniden dene; alan listesini
+     küçült (ör. YouTube için önce yalnızca video_title, views, average_view_percentage). Hâlâ okunamazsa raporda o platformu
+     "okunamadı" diye belirt, diğerleriyle devam et.
+   - **YouTube gecikmesi:** YouTube istatistikleri 2-3 gün gecikmeli gelir. Son 3 günde yayınlanan videolar listede yoksa ya da
+     çok düşük görünüyorsa bunu "henüz veri gelmedi" diye işaretle; düşük performans gibi yorumlama. Bir sonraki raporda tekrar bak.
 3. Raporu bir doküman olarak hazırla (Docs türü varsa onunla): 
    - Haftanın özeti: toplam görüntülenme, etkileşim, takipçi değişimi (varsa), en iyi ve en zayıf video ve platform.
    - Video başına tablo (konu × platform × görüntülenme/beğeni/yorum/kaydetme).
