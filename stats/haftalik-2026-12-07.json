@@ -1,0 +1,45 @@
+{
+ "period": "2026-11-30..2026-12-06",
+ "measured_at": "2026-12-07T05:55Z",
+ "sources": {
+  "instagram": "Windsor.ai instagram (hesap 17841477361585882), kümülatif",
+  "tiktok": "Windsor.ai tiktok_organic, kümülatif",
+  "youtube": "Buffer get_post metrikleri (metricsUpdatedAt 2026-12-06T19:29Z); Windsor YouTube okunamadı: günlük API kotası dolu (2 deneme)"
+ },
+ "followers": {"instagram_new_by_day": {"2026-11-30":0,"2026-12-01":1,"2026-12-02":0,"2026-12-03":0,"2026-12-04":0,"2026-12-05":1,"2026-12-06":0},
+               "instagram_prev_week_new": 2,
+               "tiktok_total_followers_2026-12-07": 2, "tiktok_video_new_followers": {"006-kenarortay": 2},
+               "youtube": null},
+ "videos": [
+  {"ep":"001-aciortay","platform":"instagram","views":22,"likes":2,"comments":0,"saves":0,"shares":0,"avg_watch_s":13.112},
+  {"ep":"001-aciortay","platform":"instagram_carousel","views":27,"likes":1,"comments":0,"saves":0,"shares":0},
+  {"ep":"001-aciortay","platform":"tiktok","views":2,"likes":0,"comments":0,"saves":0,"shares":0,"avg_watch_s":19.86,"full_watch":0.1667},
+  {"ep":"001-aciortay","platform":"youtube","views":440,"likes":3,"comments":2},
+  {"ep":"002-on-bir-ile-carpma","platform":"instagram","views":1233,"likes":3,"comments":0,"saves":7,"shares":4,"avg_watch_s":7.311},
+  {"ep":"002-on-bir-ile-carpma","platform":"instagram_carousel","views":49,"likes":4,"comments":0,"saves":0,"shares":0},
+  {"ep":"002-on-bir-ile-carpma","platform":"tiktok","views":101,"likes":2,"comments":0,"saves":0,"shares":0,"avg_watch_s":3.09,"full_watch":0.0},
+  {"ep":"002-on-bir-ile-carpma","platform":"youtube","views":1134,"likes":7,"comments":5},
+  {"ep":"_ozel-hamambocegi","platform":"instagram","views":21,"likes":1,"comments":0,"saves":0,"shares":0,"avg_watch_s":6.197},
+  {"ep":"_ozel-hamambocegi","platform":"youtube","views":1156,"likes":10,"comments":0},
+  {"ep":"004-dogum-gunu","platform":"instagram","views":21,"likes":2,"comments":0,"saves":0,"shares":0,"avg_watch_s":3.885},
+  {"ep":"004-dogum-gunu","platform":"tiktok","views":323,"likes":8,"comments":0,"saves":2,"shares":1,"avg_watch_s":4.83,"full_watch":0.0044},
+  {"ep":"004-dogum-gunu","platform":"youtube","views":1172,"likes":5,"comments":2},
+  {"ep":"005-her-gun-yuzde-bir","platform":"instagram","views":1245,"likes":11,"comments":0,"saves":2,"shares":0,"avg_watch_s":12.111},
+  {"ep":"005-her-gun-yuzde-bir","platform":"tiktok","views":258,"likes":3,"comments":0,"saves":0,"shares":0,"avg_watch_s":2.28,"full_watch":0.0},
+  {"ep":"005-her-gun-yuzde-bir","platform":"youtube","views":1059,"likes":3,"comments":0},
+  {"ep":"006-kenarortay","platform":"instagram","views":1356,"likes":11,"comments":1,"saves":11,"shares":4,"avg_watch_s":10.625},
+  {"ep":"006-kenarortay","platform":"tiktok","views":283,"likes":7,"comments":0,"saves":0,"shares":0,"avg_watch_s":4.06,"full_watch":0.0072},
+  {"ep":"006-kenarortay","platform":"youtube","views":359,"likes":6,"comments":0,"note":"yayından ~6 saat sonra ölçüldü"},
+  {"ep":"eşleşmeyen DgZwnt2sr4d (2026-12-01)","platform":"instagram","views":281,"likes":3,"comments":1,"saves":0,"shares":0,"avg_watch_s":3.485},
+  {"ep":"eşleşmeyen DgZtv7cs7Nj (2026-12-01)","platform":"instagram","views":171,"likes":2,"comments":1,"saves":0,"shares":0,"avg_watch_s":4.31}
+ ],
+ "prev_week_instagram": [
+  {"ep":"DgLBaLFMvEh (2026-11-25)","views":1721,"likes":5,"comments":1,"saves":1,"shares":1,"avg_watch_s":4.932},
+  {"ep":"DgSsqMds_2E (2026-11-28)","views":1754,"likes":5,"comments":2,"saves":4,"shares":1,"avg_watch_s":5.651},
+  {"ep":"DgVRTxbMml6 (2026-11-29)","views":3559,"likes":7,"comments":10,"saves":6,"shares":2,"avg_watch_s":5.826}
+ ],
+ "buffer_aggregates_week": {"instagram":{"posts":14,"views":3192,"reactions":28,"comments":2,"saves":9,"shares":4,"metricsUpdatedAt":"2026-12-06T11:53Z"},
+   "tiktok":{"posts":4,"views":682,"reactions":13,"comments":0,"shares":1},
+   "youtube":{"posts":6,"views":5320,"reactions":34,"comments":9}},
+ "comments": {"congratulated_total": 3, "congratulated_platforms": {"youtube":3}, "topic_requests": 0}
+}
