@@ -154,7 +154,11 @@
    "youtube": "6b11df19c42a27d9c336a89f",
    "tiktok": "6b11df1a6a9b7568446a8f6f"
   },
-  "posts": {},
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/Dgpf1gAMrgP/",
+   "youtube": "https://www.youtube.com/shorts/YTYUkaucEJY",
+   "tiktok": "https://tiktok.com/@matematik.atolyesi_/video/7716547249383263494"
+  },
   "hook_style": "hikaye",
   "duration": 39.82,
   "style": "story",
@@ -166,7 +170,8 @@
    "yüzde yirmi beş",
    "25%"
   ],
-  "solution": "1,5 × 0,5 = 0,75 → %25 düşer"
+  "solution": "1,5 × 0,5 = 0,75 → %25 düşer",
+  "published": "2026-12-07"
  },
  "008-tek-sayilar-kare": {
   "format": "ispat",
