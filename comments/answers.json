@@ -182,7 +182,11 @@
    "youtube": "6b11df29d821610a5dac7518",
    "tiktok": "6b11df29d821610a5dac7552"
   },
-  "posts": {},
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgsEi9oMSLI/",
+   "youtube": "https://www.youtube.com/shorts/dt8UaQnjsX0",
+   "tiktok": "https://tiktok.com/@matematik.atolyesi_/video/7716918723377958152"
+  },
   "hook_style": "hikaye",
   "duration": 31.83,
   "style": "story",
@@ -193,7 +197,8 @@
    "10²",
    "10^2"
   ],
-  "solution": "1'den 19'a 10 tek sayı var → 10² = 100"
+  "solution": "1'den 19'a 10 tek sayı var → 10² = 100",
+  "published": "2026-12-08"
  },
  "009-bes-ile-biten-kare": {
   "format": "hile",
