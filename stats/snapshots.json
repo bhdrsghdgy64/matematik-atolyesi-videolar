@@ -1399,6 +1399,259 @@
           "saves": 0
         }
       }
+    },
+    {
+      "timestamp": "2026-12-08T08:48:00+00:00",
+      "source": "windsor.ai last_30dT",
+      "notes": {
+        "youtube": "11:47 ölçümü (tek get_data çağrısı, ilk denemede başarılı); 005 YouTube ilk kez veri geldi (1.059 izlenme, önceki YouTube ölçümünde yoktu — 3 günde birikmiş, alarm verilmedi); 006/007 henüz veri gelmedi (2-3 gün gecikme); karşılaştırma 2026-12-07T08:48 YouTube ölçümüne göre",
+        "instagram": "cache_age boş; son 12 saatte yeni yorum yok (önceki rapordan sonra 1 yorum: toygarr_wyx04 19:08 UTC, 006)",
+        "tiktok": "tüm videolarda yorum sayısı 0; yorum tablosu boş; 007 TikTok 128→307"
+      },
+      "videos": {
+        "instagram:DgLBaLFMvEh": {
+          "platform": "instagram",
+          "episode": "eşleşmeyen (DgLBaLFMvEh)",
+          "type": "REELS",
+          "views": 1721,
+          "likes": 5,
+          "comments": 1,
+          "shares": 1,
+          "saves": 1
+        },
+        "instagram:DgSsqMds_2E": {
+          "platform": "instagram",
+          "episode": "eşleşmeyen (DgSsqMds_2E)",
+          "type": "REELS",
+          "views": 1754,
+          "likes": 5,
+          "comments": 2,
+          "shares": 1,
+          "saves": 4
+        },
+        "instagram:DgVRTxbMml6": {
+          "platform": "instagram",
+          "episode": "eşleşmeyen (DgVRTxbMml6)",
+          "type": "REELS",
+          "views": 3559,
+          "likes": 7,
+          "comments": 10,
+          "shares": 2,
+          "saves": 6
+        },
+        "instagram:DgaXE72lvml": {
+          "platform": "instagram",
+          "episode": "001-aciortay (kart serisi)",
+          "type": "CAROUSEL_ALBUM",
+          "views": 31,
+          "likes": 1,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "instagram:DgaL_8_pFNH": {
+          "platform": "instagram",
+          "episode": "001-aciortay",
+          "type": "REELS",
+          "views": 24,
+          "likes": 2,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "instagram:DgZwnt2sr4d": {
+          "platform": "instagram",
+          "episode": "eşleşmeyen (DgZwnt2sr4d)",
+          "type": "REELS",
+          "views": 281,
+          "likes": 3,
+          "comments": 1,
+          "shares": 0,
+          "saves": 0
+        },
+        "instagram:DgZtv7cs7Nj": {
+          "platform": "instagram",
+          "episode": "eşleşmeyen (DgZtv7cs7Nj)",
+          "type": "REELS",
+          "views": 171,
+          "likes": 2,
+          "comments": 1,
+          "shares": 0,
+          "saves": 0
+        },
+        "instagram:Dgc8CImoJxd": {
+          "platform": "instagram",
+          "episode": "002-on-bir-ile-carpma (kart serisi)",
+          "type": "CAROUSEL_ALBUM",
+          "views": 57,
+          "likes": 4,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "instagram:DgcnQqNSeHO": {
+          "platform": "instagram",
+          "episode": "002-on-bir-ile-carpma",
+          "type": "REELS",
+          "views": 1234,
+          "likes": 3,
+          "comments": 0,
+          "shares": 4,
+          "saves": 7
+        },
+        "instagram:DgfQEbBhzbI": {
+          "platform": "instagram",
+          "episode": "_ozel-hamambocegi",
+          "type": "REELS",
+          "views": 21,
+          "likes": 1,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "instagram:DghxHPphs0X": {
+          "platform": "instagram",
+          "episode": "004-dogum-gunu",
+          "type": "REELS",
+          "views": 21,
+          "likes": 2,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "instagram:DgkV9mxhRj2": {
+          "platform": "instagram",
+          "episode": "005-her-gun-yuzde-bir",
+          "type": "REELS",
+          "views": 1246,
+          "likes": 11,
+          "comments": 0,
+          "shares": 0,
+          "saves": 2
+        },
+        "instagram:Dgm6vDOMSto": {
+          "platform": "instagram",
+          "episode": "006-kenarortay",
+          "type": "REELS",
+          "views": 1369,
+          "likes": 11,
+          "comments": 3,
+          "shares": 4,
+          "saves": 11
+        },
+        "instagram:Dgpf1gAMrgP": {
+          "platform": "instagram",
+          "episode": "007-zam-indirim-tuzagi",
+          "type": "REELS",
+          "views": 1211,
+          "likes": 5,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "tiktok:7714341397477838098": {
+          "platform": "tiktok",
+          "episode": "001-aciortay",
+          "views": 2,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "tiktok:7714690802831641863": {
+          "platform": "tiktok",
+          "episode": "002-on-bir-ile-carpma",
+          "views": 105,
+          "likes": 2,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "tiktok:7715433532960689429": {
+          "platform": "tiktok",
+          "episode": "004-dogum-gunu",
+          "views": 323,
+          "likes": 8,
+          "comments": 0,
+          "shares": 1,
+          "saves": 2
+        },
+        "tiktok:7715804185198923060": {
+          "platform": "tiktok",
+          "episode": "005-her-gun-yuzde-bir",
+          "views": 259,
+          "likes": 3,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "tiktok:7716175973602872597": {
+          "platform": "tiktok",
+          "episode": "006-kenarortay",
+          "views": 285,
+          "likes": 7,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "tiktok:7716547249383263494": {
+          "platform": "tiktok",
+          "episode": "007-zam-indirim-tuzagi",
+          "views": 307,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0
+        },
+        "youtube:StYXvGrD_GE": {
+          "platform": "youtube",
+          "episode": "eşleşmeyen (26 Ekim 2025)",
+          "views": 4,
+          "likes": -1,
+          "comments": 0,
+          "avg_view_pct": 4.85
+        },
+        "youtube:Eq0a3_Pt6hk": {
+          "platform": "youtube",
+          "episode": "001-aciortay",
+          "views": 438,
+          "likes": 3,
+          "comments": 1,
+          "avg_view_pct": 30.0462
+        },
+        "youtube:X0kPUBXSkTk": {
+          "platform": "youtube",
+          "episode": "002-on-bir-ile-carpma",
+          "views": 1121,
+          "likes": 7,
+          "comments": 3,
+          "avg_view_pct": 47.173
+        },
+        "youtube:Jw1J-S8PRXU": {
+          "platform": "youtube",
+          "episode": "_ozel-hamambocegi",
+          "views": 1157,
+          "likes": 10,
+          "comments": 0,
+          "avg_view_pct": 55.1716
+        },
+        "youtube:CuYHiYhIPjE": {
+          "platform": "youtube",
+          "episode": "004-dogum-gunu",
+          "views": 1173,
+          "likes": 5,
+          "comments": 2,
+          "avg_view_pct": 48.7215
+        },
+        "youtube:aYTF4_vFmto": {
+          "platform": "youtube",
+          "episode": "005-her-gun-yuzde-bir",
+          "views": 1059,
+          "likes": 3,
+          "comments": 0,
+          "avg_view_pct": 45.41
+        }
+      }
     }
   ],
   "alerts": [
