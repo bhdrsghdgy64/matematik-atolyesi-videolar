@@ -209,7 +209,11 @@
    "youtube": "6b11df37c42a27d9c336b7ba",
    "tiktok": "6b11df38e5d10bc955e44384"
   },
-  "posts": {},
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgupVpchnKw/",
+   "youtube": "https://www.youtube.com/shorts/qke7NTjTeJI",
+   "tiktok": "https://tiktok.com/@matematik.atolyesi_/video/7717289660275379464"
+  },
   "hook_style": "hikaye",
   "duration": 35.97,
   "style": "story",
@@ -219,7 +223,8 @@
    "4.225",
    "dört bin iki yüz yirmi beş"
   ],
-  "solution": "6 × 7 = 42, sonuna 25 → 4225"
+  "solution": "6 × 7 = 42, sonuna 25 → 4225",
+  "published": "2026-12-09"
  },
  "003-sonsuz-toplam": {
   "format": "paradoks",
