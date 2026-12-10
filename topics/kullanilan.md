@@ -9,5 +9,5 @@
 | 2026-12-06 | kural | Kenarortay (yayınlandı 2026-12-06) | 006-kenarortay |
 | 2026-12-07 | tuzak | Zam ve İndirim Tuzağı (yayınlandı 2026-12-07) | 007-zam-indirim-tuzagi |
 | 2026-12-08 | ispat | Tek Sayılar ve Kareler (yayınlandı 2026-12-08) | 008-tek-sayilar-kare |
-| 2026-12-09 | hile | 5 ile Biten Sayının Karesi — planlandı (haftalık toplu onay) | 009-bes-ile-biten-kare |
+| 2026-12-09 | hile | 5 ile Biten Sayının Karesi (yayınlandı 2026-12-09) | 009-bes-ile-biten-kare |
 | 2026-12-10 | paradoks | Sonsuz Toplam — planlandı (haftalık toplu onay) | 003-sonsuz-toplam |
