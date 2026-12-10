@@ -235,9 +235,14 @@
    "youtube": "6b11df478cdd9fb636f889e0",
    "tiktok": "6b11df47002cc6624da63d5f"
   },
-  "posts": {},
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgxONTvgUzq/",
+   "youtube": "https://www.youtube.com/shorts/_iIx9zgbiQg",
+   "tiktok": "https://tiktok.com/@matematik.atolyesi_/video/7717660686788218130"
+  },
   "hook_style": "hikaye",
   "duration": 49.39,
-  "style": "story"
+  "style": "story",
+  "published": "2026-12-10"
  }
 }
