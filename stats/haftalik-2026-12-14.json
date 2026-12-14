@@ -1,0 +1,457 @@
+{
+ "period": "2026-12-07..2026-12-13",
+ "measured_at": "2026-12-14T06:10Z",
+ "report": "https://claude.ai/artifact/Ny7RaHp8h9aQ6doEGyZiL2",
+ "sources": {
+  "instagram": "Buffer get_post metrikleri (metricsUpdatedAt 2026-12-13T23:54Z); Windsor instagram 1. deneme zaman aşımı, 2. denemede views/shares/izlenme süresi 0 döndü (kullanılmadı)",
+  "tiktok": "Windsor.ai tiktok_organic, kümülatif",
+  "youtube": "Windsor.ai youtube video bazlı, 2026-11-30..2026-12-14"
+ },
+ "followers": {
+  "instagram_new_week": 2,
+  "instagram_new_prev_week": 4,
+  "youtube_subs_gained_2026-12-07..11": 3,
+  "tiktok_total_2026-12-07": 2,
+  "tiktok_total_2026-12-14": 3
+ },
+ "summary": {
+  "week": {
+   "ig": {
+    "views": 5876,
+    "likes": 37,
+    "comments": 7,
+    "saves": 13,
+    "shares": 1,
+    "n": 4
+   },
+   "tt": {
+    "views": 1194,
+    "likes": 16,
+    "comments": 2,
+    "saves": 5,
+    "shares": 0,
+    "n": 4
+   },
+   "yt": {
+    "views": 4823,
+    "likes": 39,
+    "comments": 9,
+    "saves": 0,
+    "shares": 0,
+    "n": 4
+   },
+   "all": {
+    "views": 11893,
+    "likes": 92,
+    "comments": 18,
+    "saves": 18,
+    "shares": 1,
+    "eng": 129
+   },
+   "n_eps": 4,
+   "views_per_ep": 2973
+  },
+  "prev": {
+   "ig": {
+    "views": 3935,
+    "likes": 31,
+    "comments": 3,
+    "saves": 20,
+    "shares": 8,
+    "n": 6
+   },
+   "tt": {
+    "views": 1000,
+    "likes": 20,
+    "comments": 0,
+    "saves": 2,
+    "shares": 1,
+    "n": 5
+   },
+   "yt": {
+    "views": 5566,
+    "likes": 39,
+    "comments": 8,
+    "saves": 0,
+    "shares": 2,
+    "n": 6
+   },
+   "all": {
+    "views": 10501,
+    "likes": 90,
+    "comments": 11,
+    "saves": 22,
+    "shares": 11,
+    "eng": 134
+   },
+   "n_eps": 6,
+   "views_per_ep": 1750
+  },
+  "hook": {
+   "soru": {
+    "n": 2,
+    "eps": [
+     "001-aciortay",
+     "_ozel-hamambocegi"
+    ],
+    "avg_total_views": 830,
+    "avg_yt_views": 803,
+    "avg_yt_avp": 43.0,
+    "avg_yt_avd": 23.4,
+    "avg_ig_views": 26,
+    "avg_ig_avg_s": 9.1,
+    "avg_comments": 1
+   },
+   "okul": {
+    "n": 1,
+    "eps": [
+     "002-on-bir-ile-carpma"
+    ],
+    "avg_total_views": 2498,
+    "avg_yt_views": 1153,
+    "avg_yt_avp": 46.9,
+    "avg_yt_avd": 17.6,
+    "avg_ig_views": 1234,
+    "avg_ig_avg_s": 7.3,
+    "avg_comments": 3
+   },
+   "hikaye": {
+    "n": 7,
+    "eps": [
+     "004-dogum-gunu",
+     "005-her-gun-yuzde-bir",
+     "006-kenarortay",
+     "007-zam-indirim-tuzagi",
+     "008-tek-sayilar-kare",
+     "009-bes-ile-biten-kare",
+     "003-sonsuz-toplam"
+    ],
+    "avg_total_views": 2605,
+    "avg_yt_views": 1090,
+    "avg_yt_avp": 54.1,
+    "avg_yt_avd": 24.9,
+    "avg_ig_views": 1218,
+    "avg_ig_avg_s": 12.8,
+    "avg_comments": 3.4
+   }
+  },
+  "dur_yt_avp_corr": -0.7,
+  "dur_yt_avp_corr_excl001": -0.1,
+  "week_yt_avp": 59.6,
+  "prev_yt_avp": 45.6,
+  "week_ig_avg_watch": 15.8,
+  "prev_ig_avg_watch_big": 10.0
+ },
+ "videos": [
+  {
+   "ep": "001-aciortay",
+   "platform": "instagram",
+   "views": 27,
+   "likes": 2,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "avg_s": 11.57
+  },
+  {
+   "ep": "001-aciortay",
+   "platform": "tiktok",
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "avg_s": 1.67,
+   "full": 0.1667
+  },
+  {
+   "ep": "001-aciortay",
+   "platform": "youtube",
+   "views": 450,
+   "likes": 4,
+   "comments": 2,
+   "shares": 1,
+   "avg_s": 23.8775,
+   "avp": 30.9159
+  },
+  {
+   "ep": "002-on-bir-ile-carpma",
+   "platform": "instagram",
+   "views": 1234,
+   "likes": 3,
+   "comments": 0,
+   "saves": 7,
+   "shares": 4,
+   "avg_s": 7.31
+  },
+  {
+   "ep": "002-on-bir-ile-carpma",
+   "platform": "tiktok",
+   "views": 111,
+   "likes": 2,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "avg_s": 1.96,
+   "full": 0
+  },
+  {
+   "ep": "002-on-bir-ile-carpma",
+   "platform": "youtube",
+   "views": 1153,
+   "likes": 7,
+   "comments": 3,
+   "shares": 0,
+   "avg_s": 17.6296,
+   "avp": 46.8814
+  },
+  {
+   "ep": "_ozel-hamambocegi",
+   "platform": "instagram",
+   "views": 26,
+   "likes": 2,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "avg_s": 6.62
+  },
+  {
+   "ep": "_ozel-hamambocegi",
+   "platform": "youtube",
+   "views": 1156,
+   "likes": 10,
+   "comments": 0,
+   "shares": 0,
+   "avg_s": 22.987,
+   "avp": 55.1716
+  },
+  {
+   "ep": "004-dogum-gunu",
+   "platform": "instagram",
+   "views": 21,
+   "likes": 2,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "avg_s": 3.89
+  },
+  {
+   "ep": "004-dogum-gunu",
+   "platform": "tiktok",
+   "views": 329,
+   "likes": 8,
+   "comments": 0,
+   "saves": 2,
+   "shares": 1,
+   "avg_s": 3.21,
+   "full": 0.0041
+  },
+  {
+   "ep": "004-dogum-gunu",
+   "platform": "youtube",
+   "views": 1176,
+   "likes": 5,
+   "comments": 2,
+   "shares": 0,
+   "avg_s": 24.1341,
+   "avp": 48.9445
+  },
+  {
+   "ep": "005-her-gun-yuzde-bir",
+   "platform": "instagram",
+   "views": 1251,
+   "likes": 11,
+   "comments": 0,
+   "saves": 2,
+   "shares": 0,
+   "avg_s": 12.1
+  },
+  {
+   "ep": "005-her-gun-yuzde-bir",
+   "platform": "tiktok",
+   "views": 261,
+   "likes": 3,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "avg_s": 2.41,
+   "full": 0
+  },
+  {
+   "ep": "005-her-gun-yuzde-bir",
+   "platform": "youtube",
+   "views": 1072,
+   "likes": 3,
+   "comments": 0,
+   "shares": 0,
+   "avg_s": 21.9617,
+   "avp": 45.7043
+  },
+  {
+   "ep": "006-kenarortay",
+   "platform": "instagram",
+   "views": 1376,
+   "likes": 11,
+   "comments": 3,
+   "saves": 11,
+   "shares": 4,
+   "avg_s": 10.6
+  },
+  {
+   "ep": "006-kenarortay",
+   "platform": "tiktok",
+   "views": 297,
+   "likes": 7,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "avg_s": 4.4,
+   "full": 0.007
+  },
+  {
+   "ep": "006-kenarortay",
+   "platform": "youtube",
+   "views": 559,
+   "likes": 10,
+   "comments": 1,
+   "shares": 1,
+   "avg_s": 21.1454,
+   "avp": 46.0168
+  },
+  {
+   "ep": "007-zam-indirim-tuzagi",
+   "platform": "instagram",
+   "views": 1232,
+   "likes": 5,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "avg_s": 17.98
+  },
+  {
+   "ep": "007-zam-indirim-tuzagi",
+   "platform": "tiktok",
+   "views": 309,
+   "likes": 0,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "avg_s": 1.87,
+   "full": 0.0063
+  },
+  {
+   "ep": "007-zam-indirim-tuzagi",
+   "platform": "youtube",
+   "views": 1011,
+   "likes": 4,
+   "comments": 0,
+   "shares": 0,
+   "avg_s": 25.9873,
+   "avp": 56.8555
+  },
+  {
+   "ep": "008-tek-sayilar-kare",
+   "platform": "instagram",
+   "views": 1340,
+   "likes": 5,
+   "comments": 0,
+   "saves": 2,
+   "shares": 1,
+   "avg_s": 12.39
+  },
+  {
+   "ep": "008-tek-sayilar-kare",
+   "platform": "tiktok",
+   "views": 285,
+   "likes": 3,
+   "comments": 2,
+   "saves": 1,
+   "shares": 0,
+   "avg_s": 3.66,
+   "full": 0.0117
+  },
+  {
+   "ep": "008-tek-sayilar-kare",
+   "platform": "youtube",
+   "views": 1340,
+   "likes": 7,
+   "comments": 3,
+   "shares": 0,
+   "avg_s": 22.4571,
+   "avp": 60.4768
+  },
+  {
+   "ep": "009-bes-ile-biten-kare",
+   "platform": "instagram",
+   "views": 1650,
+   "likes": 11,
+   "comments": 7,
+   "saves": 9,
+   "shares": 0,
+   "avg_s": 11.86
+  },
+  {
+   "ep": "009-bes-ile-biten-kare",
+   "platform": "tiktok",
+   "views": 329,
+   "likes": 6,
+   "comments": 0,
+   "saves": 3,
+   "shares": 0,
+   "avg_s": 4.2,
+   "full": 0.0062
+  },
+  {
+   "ep": "009-bes-ile-biten-kare",
+   "platform": "youtube",
+   "views": 1271,
+   "likes": 13,
+   "comments": 6,
+   "shares": 0,
+   "avg_s": 26.0665,
+   "avp": 62.0272
+  },
+  {
+   "ep": "003-sonsuz-toplam",
+   "platform": "instagram",
+   "views": 1654,
+   "likes": 16,
+   "comments": 0,
+   "saves": 2,
+   "shares": 0,
+   "avg_s": 20.87
+  },
+  {
+   "ep": "003-sonsuz-toplam",
+   "platform": "tiktok",
+   "views": 271,
+   "likes": 7,
+   "comments": 0,
+   "saves": 1,
+   "shares": 0,
+   "avg_s": 4.44,
+   "full": 0.0148
+  },
+  {
+   "ep": "003-sonsuz-toplam",
+   "platform": "youtube",
+   "views": 1201,
+   "likes": 15,
+   "comments": 0,
+   "shares": 0,
+   "avg_s": 32.709,
+   "avp": 58.9824
+  }
+ ],
+ "comments": {
+  "congratulated_total": 7,
+  "congratulated_platforms": {
+   "youtube": 4,
+   "instagram": 2,
+   "tiktok": 1
+  },
+  "questions_answered": 1,
+  "topic_requests": 0
+ },
+ "buffer_queue_2026-12-14": "boş (planlı gönderi yok); son yayın 2026-12-10"
+}
