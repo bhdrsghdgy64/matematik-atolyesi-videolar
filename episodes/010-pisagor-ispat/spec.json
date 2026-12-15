@@ -1,0 +1,162 @@
+{
+ "style": "story",
+ "theme": "light",
+ "silent": true,
+ "renderer": "render.py",
+ "topic": "Pisagor: Görsel İspat",
+ "format": "ispat",
+ "publish_date": "2026-12-15",
+ "hook_style": "merak",
+ "caption": "a² + b² = c²… Peki neden? 🤯 Formülü herkes ezbere biliyor, nedenini izle!\n\nBüyük bir karenin içine 4 eş dik üçgen koy: ortada kalan boşluk c². Şimdi yalnızca üçgenleri kaydır: boşluk bu kez a² + b². Kare aynı, üçgenler aynı, demek ki boşluk da aynı: a² + b² = c² ✅\n\nBunu daha önce görmüş müydün? Yorumlara yaz, arkadaşına gönder, kaydetmeyi unutma 📌",
+ "hashtags": [
+  "#matematik",
+  "#geometri",
+  "#yks",
+  "#tyt",
+  "#ayt",
+  "#kpss",
+  "#lgs",
+  "#reels",
+  "#keşfet",
+  "#pisagor",
+  "#görselispat"
+ ],
+ "yt_title": "Pisagor teoremi NEDEN doğru? Görsel ispat 🤯 #shorts",
+ "tt_title": "Pisagor neden doğru? İzle",
+ "geometry": {
+  "a": 230,
+  "b": 410,
+  "tri": [
+   {
+    "pts": [
+     [
+      0,
+      0
+     ],
+     [
+      230,
+      0
+     ],
+     [
+      0,
+      410
+     ]
+    ],
+    "move": [
+     0,
+     230
+    ],
+    "mt": [
+     11.6,
+     12.6
+    ]
+   },
+   {
+    "pts": [
+     [
+      640,
+      0
+     ],
+     [
+      640,
+      230
+     ],
+     [
+      230,
+      0
+     ]
+    ],
+    "move": [
+     0,
+     0
+    ],
+    "mt": [
+     0,
+     0
+    ]
+   },
+   {
+    "pts": [
+     [
+      640,
+      640
+     ],
+     [
+      410,
+      640
+     ],
+     [
+      640,
+      230
+     ]
+    ],
+    "move": [
+     -410,
+     0
+    ],
+    "mt": [
+     10.4,
+     11.4
+    ]
+   },
+   {
+    "pts": [
+     [
+      0,
+      640
+     ],
+     [
+      0,
+      410
+     ],
+     [
+      410,
+      640
+     ]
+    ],
+    "move": [
+     230,
+     -410
+    ],
+    "mt": [
+     9.0,
+     10.2
+    ]
+   }
+  ],
+  "show": [
+   3.9,
+   4.3,
+   4.7,
+   5.1
+  ]
+ },
+ "total": 24.0,
+ "captions": [
+  [
+   3.2,
+   6.2,
+   "4 tane eş *dik* *üçgen*"
+  ],
+  [
+   6.2,
+   8.8,
+   "Ortadaki boşluk: *c²*"
+  ],
+  [
+   8.8,
+   12.7,
+   "Şimdi üçgenleri *kaydır*"
+  ],
+  [
+   12.7,
+   15.6,
+   "Boşluk artık: *a²* + *b²*"
+  ],
+  [
+   15.6,
+   18.4,
+   "Kare aynı, üçgenler aynı…"
+  ]
+ ]
+}
