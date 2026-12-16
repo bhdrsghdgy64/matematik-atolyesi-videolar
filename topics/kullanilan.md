@@ -12,5 +12,4 @@
 | 2026-12-09 | hile | 5 ile Biten Sayının Karesi (yayınlandı 2026-12-09) | 009-bes-ile-biten-kare |
 | 2026-12-10 | paradoks | Sonsuz Toplam (yayınlandı 2026-12-10) | 003-sonsuz-toplam |
 | 2026-12-15 | ispat | Pisagor: Görsel İspat (konuşmasız) — onay bekliyor | 010-pisagor-ispat |
-
 | 2026-12-16 | hile | Yüzdeyi Ters Çevir — taslak, ElevenLabs anahtarı bekliyor (video üretilmedi) | 011-yuzde-hilesi |
