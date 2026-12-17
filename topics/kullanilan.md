@@ -13,3 +13,4 @@
 | 2026-12-10 | paradoks | Sonsuz Toplam (yayınlandı 2026-12-10) | 003-sonsuz-toplam |
 | 2026-12-15 | ispat | Pisagor: Görsel İspat (konuşmasız) — onay bekliyor | 010-pisagor-ispat |
 | 2026-12-16 | hile | Yüzdeyi Ters Çevir — taslak, ElevenLabs anahtarı bekliyor (video üretilmedi) | 011-yuzde-hilesi |
+| 2026-12-17 | paradoks | Monty Hall: 3 Kapı — taslak, ElevenLabs anahtarı bekliyor (video üretilmedi) | 012-monty-hall |
