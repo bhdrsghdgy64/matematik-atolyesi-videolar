@@ -8,7 +8,7 @@ Format: 5 kural + mini soru + cevap. Çıkış ekranında "Sıradaki video" bir 
 | 0 | Üçgende Açılar | yayınlandı (kullanıcının kendi videosu) |
 | 1 | Üçgende Açıortay | yayınlandı (2026-12-01) |
 | 2 | Kenarortay | yayınlandı (2026-12-06) |
-| 3 | Dik Üçgen ve Pisagor | bekliyor |
+| 3 | Dik Üçgen ve Pisagor | taslak (2026-12-18, 013-dik-ucgen-pisagor) — ElevenLabs anahtarı bekliyor, video üretilmedi |
 | 4 | Özel Dik Üçgenler (30-60-90, 45-45-90) | bekliyor |
 | 5 | İkizkenar ve Eşkenar Üçgen | bekliyor |
 | 6 | Üçgende Eşlik | bekliyor |

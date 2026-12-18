@@ -14,3 +14,4 @@
 | 2026-12-15 | ispat | Pisagor: Görsel İspat (konuşmasız) — onay bekliyor | 010-pisagor-ispat |
 | 2026-12-16 | hile | Yüzdeyi Ters Çevir — taslak, ElevenLabs anahtarı bekliyor (video üretilmedi) | 011-yuzde-hilesi |
 | 2026-12-17 | paradoks | Monty Hall: 3 Kapı — taslak, ElevenLabs anahtarı bekliyor (video üretilmedi) | 012-monty-hall |
+| 2026-12-18 | kural | Dik Üçgen ve Pisagor — taslak, ElevenLabs anahtarı bekliyor (video üretilmedi) | 013-dik-ucgen-pisagor |
