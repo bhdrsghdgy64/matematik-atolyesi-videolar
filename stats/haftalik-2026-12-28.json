@@ -1,0 +1,823 @@
+{
+ "period": "2026-12-21..2026-12-27",
+ "week": {
+  "instagram": {
+   "views": 8,
+   "likes": 0,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0
+  },
+  "tiktok": {
+   "views": 26,
+   "likes": 0,
+   "comments": 0,
+   "saves": null,
+   "shares": 0
+  },
+  "youtube": {
+   "views": 19,
+   "likes": 0,
+   "comments": 0,
+   "saves": null,
+   "shares": null
+  },
+  "all": {
+   "views": 53,
+   "likes": 0,
+   "comments": 0,
+   "saves": null,
+   "shares": null
+  }
+ },
+ "prev": {
+  "instagram": {
+   "views": 46,
+   "likes": 0,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0
+  },
+  "tiktok": {
+   "views": 46,
+   "likes": 0,
+   "comments": 0,
+   "saves": null,
+   "shares": 0
+  },
+  "youtube": {
+   "views": 204,
+   "likes": 4,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0
+  },
+  "all": {
+   "views": 296,
+   "likes": 4,
+   "comments": 0,
+   "saves": null,
+   "shares": 0
+  }
+ },
+ "episodes": [
+  {
+   "ep": "001-aciortay",
+   "topic": "001-aciortay",
+   "published": "2026-12-01",
+   "hook": "soru",
+   "format": null,
+   "duration": 69.2,
+   "instagram": {
+    "views": 28,
+    "likes": 2,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 11.144,
+    "avp": null
+   },
+   "tiktok": {
+    "views": 2,
+    "likes": 0,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": 0
+    },
+    "avg_s": 1.67,
+    "avp": null
+   },
+   "youtube": {
+    "views": 457,
+    "likes": 4,
+    "comments": 2,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 2,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 30.764
+   },
+   "total_views": 487,
+   "week_views": 2,
+   "total_eng": 8,
+   "carousel": {
+    "views": 45,
+    "likes": 2,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    }
+   }
+  },
+  {
+   "ep": "002-on-bir-ile-carpma",
+   "topic": "002-on-bir-ile-carpma",
+   "published": "2026-12-02",
+   "hook": "okul",
+   "format": "hile",
+   "duration": 32.7,
+   "instagram": {
+    "views": 1236,
+    "likes": 3,
+    "comments": 0,
+    "saves": 7,
+    "shares": 4,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 7.295,
+    "avp": null
+   },
+   "tiktok": {
+    "views": 120,
+    "likes": 2,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 7,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": 0
+    },
+    "avg_s": 1.92,
+    "avp": null
+   },
+   "youtube": {
+    "views": 1161,
+    "likes": 7,
+    "comments": 3,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 5,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 46.7043
+   },
+   "total_views": 2517,
+   "week_views": 12,
+   "total_eng": 26,
+   "carousel": {
+    "views": 59,
+    "likes": 4,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    }
+   }
+  },
+  {
+   "ep": "_ozel-hamambocegi",
+   "topic": "_ozel-hamambocegi",
+   "published": "2026-12-03",
+   "hook": "soru",
+   "format": "gunluk",
+   "duration": 36.6,
+   "instagram": {
+    "views": 29,
+    "likes": 3,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 6.087,
+    "avp": null
+   },
+   "youtube": {
+    "views": 1158,
+    "likes": 10,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 55.1716
+   },
+   "total_views": 1187,
+   "week_views": 0,
+   "total_eng": 13
+  },
+  {
+   "ep": "004-dogum-gunu",
+   "topic": "Doğum Günü Paradoksu",
+   "published": "2026-12-04",
+   "hook": "hikaye",
+   "format": "paradoks",
+   "duration": 43.02,
+   "instagram": {
+    "views": 26,
+    "likes": 2,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 3.847,
+    "avp": null
+   },
+   "tiktok": {
+    "views": 341,
+    "likes": 8,
+    "comments": 0,
+    "saves": 3,
+    "shares": 1,
+    "week": {
+     "views": 6,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": 0
+    },
+    "avg_s": 3.11,
+    "avp": null
+   },
+   "youtube": {
+    "views": 1180,
+    "likes": 5,
+    "comments": 2,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 3,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 49.0474
+   },
+   "total_views": 1547,
+   "week_views": 9,
+   "total_eng": 21
+  },
+  {
+   "ep": "005-her-gun-yuzde-bir",
+   "topic": "Her Gün %1",
+   "published": "2026-12-05",
+   "hook": "hikaye",
+   "format": "gunluk",
+   "duration": 41.26,
+   "instagram": {
+    "views": 1253,
+    "likes": 11,
+    "comments": 0,
+    "saves": 2,
+    "shares": 0,
+    "week": {
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 12.111,
+    "avp": null
+   },
+   "tiktok": {
+    "views": 263,
+    "likes": 3,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": 0
+    },
+    "avg_s": 1.49,
+    "avp": null
+   },
+   "youtube": {
+    "views": 1082,
+    "likes": 3,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 3,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 45.2773
+   },
+   "total_views": 2598,
+   "week_views": 4,
+   "total_eng": 19
+  },
+  {
+   "ep": "006-kenarortay",
+   "topic": "Kenarortay",
+   "published": "2026-12-06",
+   "hook": "hikaye",
+   "format": "kural",
+   "duration": 41.12,
+   "instagram": {
+    "views": 1383,
+    "likes": 11,
+    "comments": 3,
+    "saves": 11,
+    "shares": 4,
+    "week": {
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 10.561,
+    "avp": null
+   },
+   "tiktok": {
+    "views": 314,
+    "likes": 7,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 3,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": 0
+    },
+    "avg_s": 3.08,
+    "avp": null
+   },
+   "youtube": {
+    "views": 559,
+    "likes": 10,
+    "comments": 1,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 46.0168
+   },
+   "total_views": 2256,
+   "week_views": 4,
+   "total_eng": 47
+  },
+  {
+   "ep": "007-zam-indirim-tuzagi",
+   "topic": "Zam ve İndirim Tuzağı",
+   "published": "2026-12-07",
+   "hook": "hikaye",
+   "format": "tuzak",
+   "duration": 39.82,
+   "instagram": {
+    "views": 1234,
+    "likes": 5,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 17.983,
+    "avp": null
+   },
+   "tiktok": {
+    "views": 310,
+    "likes": 0,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": 0
+    },
+    "avg_s": 1.23,
+    "avp": null
+   },
+   "youtube": {
+    "views": 1015,
+    "likes": 4,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 56.8565
+   },
+   "total_views": 2559,
+   "week_views": 1,
+   "total_eng": 9
+  },
+  {
+   "ep": "008-tek-sayilar-kare",
+   "topic": "Tek Sayılar ve Kareler",
+   "published": "2026-12-08",
+   "hook": "hikaye",
+   "format": "ispat",
+   "duration": 31.83,
+   "instagram": {
+    "views": 1349,
+    "likes": 5,
+    "comments": 0,
+    "saves": 2,
+    "shares": 1,
+    "week": {
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 12.422,
+    "avp": null
+   },
+   "tiktok": {
+    "views": 285,
+    "likes": 3,
+    "comments": 2,
+    "saves": 1,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": 0
+    },
+    "avg_s": 2.41,
+    "avp": null
+   },
+   "youtube": {
+    "views": 1347,
+    "likes": 7,
+    "comments": 3,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 60.4112
+   },
+   "total_views": 2981,
+   "week_views": 1,
+   "total_eng": 24
+  },
+  {
+   "ep": "009-bes-ile-biten-kare",
+   "topic": "5 ile Biten Sayının Karesi",
+   "published": "2026-12-09",
+   "hook": "hikaye",
+   "format": "hile",
+   "duration": 35.97,
+   "instagram": {
+    "views": 1656,
+    "likes": 11,
+    "comments": 7,
+    "saves": 9,
+    "shares": 0,
+    "week": {
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 11.875,
+    "avp": null
+   },
+   "tiktok": {
+    "views": 360,
+    "likes": 6,
+    "comments": 0,
+    "saves": 3,
+    "shares": 0,
+    "week": {
+     "views": 7,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": 0
+    },
+    "avg_s": 2.52,
+    "avp": null
+   },
+   "youtube": {
+    "views": 1305,
+    "likes": 13,
+    "comments": 6,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 5,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 61.7487
+   },
+   "total_views": 3321,
+   "week_views": 13,
+   "total_eng": 55
+  },
+  {
+   "ep": "003-sonsuz-toplam",
+   "topic": "Sonsuz Toplam",
+   "published": "2026-12-10",
+   "hook": "hikaye",
+   "format": "paradoks",
+   "duration": 49.39,
+   "instagram": {
+    "views": 1661,
+    "likes": 16,
+    "comments": 0,
+    "saves": 2,
+    "shares": 0,
+    "week": {
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "saves": 0,
+     "shares": 0
+    },
+    "avg_s": 20.838,
+    "avp": null
+   },
+   "tiktok": {
+    "views": 273,
+    "likes": 7,
+    "comments": 0,
+    "saves": 1,
+    "shares": 0,
+    "week": {
+     "views": 2,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": 0
+    },
+    "avg_s": 2.52,
+    "avp": null
+   },
+   "youtube": {
+    "views": 1356,
+    "likes": 19,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "week": {
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "saves": null,
+     "shares": null
+    },
+    "avg_s": null,
+    "avp": 59.3173
+   },
+   "total_views": 3290,
+   "week_views": 4,
+   "total_eng": 45
+  }
+ ],
+ "hook": {
+  "soru": {
+   "n": 2,
+   "eps": [
+    "001-aciortay",
+    "_ozel-hamambocegi"
+   ],
+   "avg_total_views": 837,
+   "avg_yt_avp": 43.0,
+   "avg_ig_avg_s": 8.6,
+   "avg_comments": 1
+  },
+  "okul": {
+   "n": 1,
+   "eps": [
+    "002-on-bir-ile-carpma"
+   ],
+   "avg_total_views": 2517,
+   "avg_yt_avp": 46.7,
+   "avg_ig_avg_s": 7.3,
+   "avg_comments": 3
+  },
+  "hikaye": {
+   "n": 7,
+   "eps": [
+    "004-dogum-gunu",
+    "005-her-gun-yuzde-bir",
+    "006-kenarortay",
+    "007-zam-indirim-tuzagi",
+    "008-tek-sayilar-kare",
+    "009-bes-ile-biten-kare",
+    "003-sonsuz-toplam"
+   ],
+   "avg_total_views": 2650,
+   "avg_yt_avp": 54.1,
+   "avg_ig_avg_s": 12.8,
+   "avg_comments": 3.4
+  }
+ },
+ "dur_yt_avp_corr": -0.69,
+ "dur_yt_avp_corr_excl001": -0.09,
+ "dur_ig_watchpct_corr": -0.26,
+ "ig_watch_pct": {
+  "001-aciortay": 16.1,
+  "002-on-bir-ile-carpma": 22.3,
+  "_ozel-hamambocegi": 16.6,
+  "004-dogum-gunu": 8.9,
+  "005-her-gun-yuzde-bir": 29.4,
+  "006-kenarortay": 25.7,
+  "007-zam-indirim-tuzagi": 45.2,
+  "008-tek-sayilar-kare": 39.0,
+  "009-bes-ile-biten-kare": 33.0,
+  "003-sonsuz-toplam": 42.2
+ },
+ "unmatched": [
+  {
+   "id": "instagram:DgVRTxbMml6",
+   "views": 3569,
+   "likes": 6,
+   "comments": 10,
+   "saves": 5,
+   "shares": 2,
+   "week": {
+    "views": 3,
+    "likes": 0,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0
+   }
+  },
+  {
+   "id": "instagram:DgZwnt2sr4d",
+   "views": 282,
+   "likes": 3,
+   "comments": 1,
+   "saves": 0,
+   "shares": 0,
+   "week": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0
+   }
+  },
+  {
+   "id": "instagram:DgZtv7cs7Nj",
+   "views": 172,
+   "likes": 2,
+   "comments": 1,
+   "saves": 0,
+   "shares": 0,
+   "week": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0
+   }
+  },
+  {
+   "id": "youtube:StYXvGrD_GE",
+   "views": 4,
+   "likes": -1,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "week": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "saves": null,
+    "shares": null
+   }
+  }
+ ],
+ "all_time": {
+  "instagram": 13982,
+  "tiktok": 2268,
+  "youtube": 10624
+ },
+ "all_time_matched": {
+  "instagram": 9855,
+  "tiktok": 2268,
+  "youtube": 10620
+ },
+ "ig_account": {
+  "views_week": 7,
+  "views_prev": 47,
+  "reach_1d_sum_week": 6,
+  "reach_1d_sum_prev": 18,
+  "new_followers_week": 0
+ },
+ "tt_followers": {
+  "2026-12-20": 3,
+  "2026-12-28": 4
+ },
+ "buffer": {
+  "posts_sent_week": 0,
+  "scheduled_or_draft_14d": 0
+ },
+ "youtube_note": "Windsor YouTube kotası doldu (28 Ara 08:55); 2026-12-27T08:49 snapshot − 2026-12-20T08:50 snapshot",
+ "measured_at": "2026-12-28T06:00Z",
+ "report": "https://claude.ai/artifact/PhfmfmRrnmLbc4U8TJTpne",
+ "sources": {
+  "instagram": "Windsor.ai canlı (2026-12-28), fark 2026-12-21T08:50 snapshot",
+  "tiktok": "Windsor.ai canlı (2026-12-28, video_views_count), fark 2026-12-21T08:50 snapshot; kaydetme farkı hesaplanamadı",
+  "youtube": "Windsor YouTube kotası doldu; 2026-12-27T08:49 snapshot − 2026-12-20T08:50 snapshot",
+  "buffer": "21-27 Ara yayınlanan gönderi: 0"
+ },
+ "comments": {
+  "new_comments_week": 0,
+  "congratulated_week": 0,
+  "topic_requests": 0,
+  "youtube_comments": "okunamadı (kota)"
+ }
+}
